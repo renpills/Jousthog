@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://cvt5tdu4hedsd"]
+
+[ext_resource type="PackedScene" uid="uid://d03fcck24wj8j" path="res://scenes/PlayerJouster.tscn" id="1_2gju5"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bg3va"]
+size = Vector2(461, 20)
+
+[node name="TestScene" type="Node2D" unique_id=876304654]
+
+[node name="PlayerJouster" parent="." unique_id=368579454 instance=ExtResource("1_2gju5")]
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1514125126]
+zoom = Vector2(2.5, 2.5)
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=1750468052]
+position = Vector2(0, 128)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=72660548]
+shape = SubResource("RectangleShape2D_bg3va")
