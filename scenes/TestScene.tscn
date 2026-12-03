@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://cvt5tdu4hedsd"]
 
-[ext_resource type="PackedScene" uid="uid://bl3ckmj8dgxps" path="res://objects/jousters/JousterPlayer1.tscn" id="1_rlkm5"]
-[ext_resource type="PackedScene" uid="uid://brpfnwb48gfq1" path="res://objects/jousters/JousterPlayer2.tscn" id="2_n77mx"]
+[ext_resource type="PackedScene" uid="uid://bl3ckmj8dgxps" path="res://scenes/jousters/JousterPlayer1.tscn" id="1_rlkm5"]
+[ext_resource type="PackedScene" uid="uid://brpfnwb48gfq1" path="res://scenes/jousters/JousterPlayer2.tscn" id="2_n77mx"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_bg3va"]
 size = Vector2(2880, 16)

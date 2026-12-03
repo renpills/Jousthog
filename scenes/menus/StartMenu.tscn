@@ -23,18 +23,31 @@ anchor_bottom = 0.5
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="PlayerVsPlayer" type="Button" parent="VBoxContainer" unique_id=91245822]
-layout_mode = 2
-text = "Player vs. Player"
-
 [node name="PlayerVsCpu" type="Button" parent="VBoxContainer" unique_id=1480042432]
 layout_mode = 2
+size_flags_horizontal = 4
 text = "Player vs. CPU"
 
 [node name="CpuVsPlayer" type="Button" parent="VBoxContainer" unique_id=1128353911]
 layout_mode = 2
+size_flags_horizontal = 4
 text = "CPU vs. Player"
+
+[node name="PlayerVsPlayer" type="Button" parent="VBoxContainer" unique_id=91245822]
+layout_mode = 2
+size_flags_horizontal = 4
+text = "Player vs. Player"
 
 [node name="CpuVsCpu" type="Button" parent="VBoxContainer" unique_id=776175739]
 layout_mode = 2
+size_flags_horizontal = 4
 text = "CPU vs. CPU"
+
+[node name="Spacer" type="Control" parent="VBoxContainer" unique_id=105369939]
+custom_minimum_size = Vector2(0, 4)
+layout_mode = 2
+
+[node name="GoBack" type="Button" parent="VBoxContainer" unique_id=784648083]
+layout_mode = 2
+size_flags_horizontal = 4
+text = "Go back"

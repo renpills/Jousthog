@@ -21,7 +21,7 @@ public partial class StartMenu : Control
 
     public override void _Ready()
     {
-        Visible = true;
+        Visible = false;
 
         _playerVsPlayer = GetNode<Button>(_playerVsPlayerPath);
         _playerVsCpu = GetNode<Button>(_playerVsCpuPath);
@@ -36,30 +36,38 @@ public partial class StartMenu : Control
         _goBack.Pressed += PressedGoBack;
     }
 
-    // TODO: implement start buttons
-
     private void PressedPlayerVsPlayer()
     {
         
+        ChangeToGameplayScene();
     }
 
     private void PressedPlayerVsCpu()
     {
         
+        ChangeToGameplayScene();
     }
 
     private void PressedCpuVsPlayer()
     {
         
+        ChangeToGameplayScene();
     }
 
     private void PressedCpuVsCpu()
     {
         
+        ChangeToGameplayScene();
     }
 
     private void PressedGoBack()
     {
-        
+        Visible = false;
+        EmitSignal(SignalName.Closed);
+    }
+
+    private void ChangeToGameplayScene()
+    {
+        GetTree().ChangeSceneToFile("uid://bev31b44jfrni");
     }
 }

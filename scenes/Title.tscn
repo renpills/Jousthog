@@ -8,7 +8,9 @@
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=631107394]
 
-[node name="MainMenu" parent="CanvasLayer" unique_id=1229770456 instance=ExtResource("1_2sdm5")]
+[node name="MainMenu" parent="CanvasLayer" unique_id=1229770456 node_paths=PackedStringArray("_startMenu", "_optionsMenu") instance=ExtResource("1_2sdm5")]
+_startMenu = NodePath("../StartMenu")
+_optionsMenu = NodePath("../OptionsMenu")
 
 [node name="StartMenu" parent="CanvasLayer" unique_id=795282511 instance=ExtResource("2_iyajp")]
 visible = false

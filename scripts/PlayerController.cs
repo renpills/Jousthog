@@ -24,14 +24,14 @@ public partial class PlayerController : Node
 
     private int GetDirection()
     {
-        string leftAction = $"left_p{_playerIndex}";
-        string rightAction = $"right_p{_playerIndex}";
+        string rightAction = $"player_{_playerIndex}_right";
+        string leftAction = $"player_{_playerIndex}_left";
         return Mathf.RoundToInt(Input.GetAxis(leftAction, rightAction));
     }
 
     private bool IsFlapPressed()
     {
-        string flapAction = $"flap_p{_playerIndex}";
+        string flapAction = $"player_{_playerIndex}_flap";
         return Input.IsActionPressed(flapAction);
     }
 

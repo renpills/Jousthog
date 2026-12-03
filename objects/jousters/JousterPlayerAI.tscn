@@ -1,9 +1,0 @@
-[gd_scene format=3 uid="uid://csqd2fi0buhws"]
-
-[ext_resource type="PackedScene" uid="uid://d03fcck24wj8j" path="res://objects/jousters/JousterBase.tscn" id="1_p86am"]
-[ext_resource type="SpriteFrames" uid="uid://bsv5aj3hvn2a0" path="res://sprites/jouster_player_c.tres" id="3_e6ekh"]
-
-[node name="JousterPlayerAI" unique_id=368579454 instance=ExtResource("1_p86am")]
-
-[node name="AnimatedSprite2D" parent="." index="1" unique_id=53577229]
-sprite_frames = ExtResource("3_e6ekh")

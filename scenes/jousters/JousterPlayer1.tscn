@@ -1,8 +1,8 @@
 [gd_scene format=3 uid="uid://bl3ckmj8dgxps"]
 
-[ext_resource type="PackedScene" uid="uid://d03fcck24wj8j" path="res://objects/jousters/JousterBase.tscn" id="1_s4b87"]
+[ext_resource type="PackedScene" uid="uid://d03fcck24wj8j" path="res://scenes/jousters/JousterBase.tscn" id="1_s4b87"]
 [ext_resource type="Script" uid="uid://cbyae6aq223ul" path="res://scripts/PlayerController.cs" id="2_lyd5m"]
-[ext_resource type="SpriteFrames" uid="uid://vlhp0o5r4pp4" path="res://sprites/jouster_player_y.tres" id="3_rvxir"]
+[ext_resource type="SpriteFrames" uid="uid://vlhp0o5r4pp4" path="res://resources/sprites/jouster_player_y.tres" id="3_rvxir"]
 
 [node name="JousterPlayer1" unique_id=368579454 instance=ExtResource("1_s4b87")]
 

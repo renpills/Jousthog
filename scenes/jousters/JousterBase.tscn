@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://d03fcck24wj8j"]
 
 [ext_resource type="Script" uid="uid://h16j230qrhn8" path="res://scripts/Jouster.cs" id="1_6etss"]
-[ext_resource type="SpriteFrames" uid="uid://d3by14uulox24" path="res://sprites/jouster_enemy_w.tres" id="2_xr8cj"]
+[ext_resource type="SpriteFrames" uid="uid://d3by14uulox24" path="res://resources/sprites/jouster_enemy_w.tres" id="2_xr8cj"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_bg3va"]
 size = Vector2(8, 24)
@@ -14,6 +14,7 @@ shape = SubResource("RectangleShape2D_bg3va")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=53577229]
 sprite_frames = ExtResource("2_xr8cj")
+animation = &"grounded"
 
 [node name="RayCast2D" type="RayCast2D" parent="." unique_id=629245924]
 position = Vector2(0, -8)

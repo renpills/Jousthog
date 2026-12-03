@@ -11,13 +11,14 @@ config_version=5
 [application]
 
 config/name="Jousting"
-run/main_scene="uid://cvt5tdu4hedsd"
+run/main_scene="uid://bgbh8yyh3ta1l"
 config/features=PackedStringArray("4.7", "C#", "GL Compatibility")
 boot_splash/show_image=false
 config/icon="res://icon.svg"
 
 [autoload]
 
+ConfigSettings="*uid://bri175tgd06mu"
 EventBus="*uid://dgyr2xiqxha27"
 ObjectPool="*uid://c6kmjbdpikjx4"
 

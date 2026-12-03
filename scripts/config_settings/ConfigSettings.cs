@@ -52,7 +52,9 @@ public partial class ConfigSettings : Node
         }
 
         ResolutionScale = value;
-        DisplayServer.WindowSetSize(BaseResolution * ResolutionScale);
+
+        if (Engine.IsEditorHint())
+            DisplayServer.WindowSetSize(BaseResolution * ResolutionScale);
     }
 
     public static void SetSoundVolume(int value)

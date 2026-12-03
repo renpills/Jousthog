@@ -42,7 +42,7 @@ public partial class Jouster : CharacterBody2D, IKillable
     // State variables
     private int _direction = 1;
     private bool _canJump = false;
-    private bool _grounded = false;
+    private bool _grounded = true;
     private Vector2 _velocity = Vector2.Zero;
 
     #region Lifecycle
@@ -58,6 +58,9 @@ public partial class Jouster : CharacterBody2D, IKillable
 
         // Exclude self from the attack raycast
         _raycast.AddException(this);
+        
+        UpdateSprite();
+        UpdateShapes();
     }
 
     public override void _PhysicsProcess(double delta)
