@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://c6kmjbdpikjx4"]
+
+[ext_resource type="Script" uid="uid://d1ngx7c8ni70l" path="res://scripts/object_pool/ObjectPool.cs" id="1_j83gr"]
+
+[node name="ObjectPool" type="Node" unique_id=1385187209]
+script = ExtResource("1_j83gr")

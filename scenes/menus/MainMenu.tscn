@@ -1,0 +1,44 @@
+[gd_scene format=3 uid="uid://de48jg1f5lv2k"]
+
+[ext_resource type="Theme" uid="uid://dtbos068khwld" path="res://theme/menu_theme.tres" id="1_bqojv"]
+[ext_resource type="Script" uid="uid://bph2sqq1fevk0" path="res://scripts/menus/MainMenu.cs" id="2_6tlib"]
+
+[node name="MainMenu" type="Control" unique_id=1229770456]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_bqojv")
+script = ExtResource("2_6tlib")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1686272094]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="StartGame" type="Button" parent="VBoxContainer" unique_id=1126606417]
+layout_mode = 2
+size_flags_horizontal = 4
+text = "Start game"
+
+[node name="Options" type="Button" parent="VBoxContainer" unique_id=944020176]
+layout_mode = 2
+size_flags_horizontal = 4
+text = "Options"
+
+[node name="HowToPlay" type="Button" parent="VBoxContainer" unique_id=1441335123]
+layout_mode = 2
+size_flags_horizontal = 4
+text = "How to play"
+
+[node name="QuitGame" type="Button" parent="VBoxContainer" unique_id=781214696]
+layout_mode = 2
+size_flags_horizontal = 4
+text = "Quit game"

@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://bev31b44jfrni"]
+
+[ext_resource type="Script" uid="uid://dhjxx25cw0j7w" path="res://scripts/Gameplay.cs" id="1_75vxi"]
+[ext_resource type="Script" uid="uid://c6fxh02ya1bbs" path="res://scripts/PlayerSpawnpoint.cs" id="2_5sdaa"]
+
+[node name="Gameplay" type="Node2D" unique_id=1752682602]
+script = ExtResource("1_75vxi")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=690543807]
+
+[node name="SpawnPlayer1" type="Marker2D" parent="." unique_id=234046413]
+position = Vector2(52, 79)
+script = ExtResource("2_5sdaa")
+
+[node name="SpawnPlayer2" type="Marker2D" parent="." unique_id=2142021693]
+position = Vector2(215, 74)

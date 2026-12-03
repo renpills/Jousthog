@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://bgbh8yyh3ta1l"]
+
+[ext_resource type="PackedScene" uid="uid://de48jg1f5lv2k" path="res://scenes/menus/MainMenu.tscn" id="1_2sdm5"]
+[ext_resource type="PackedScene" uid="uid://bnmqnenavdye2" path="res://scenes/menus/StartMenu.tscn" id="2_iyajp"]
+[ext_resource type="PackedScene" uid="uid://d4m7xi14cfxyt" path="res://scenes/menus/OptionsMenu.tscn" id="3_aa56r"]
+
+[node name="Title" type="Node2D" unique_id=1597938806]
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=631107394]
+
+[node name="MainMenu" parent="CanvasLayer" unique_id=1229770456 instance=ExtResource("1_2sdm5")]
+
+[node name="StartMenu" parent="CanvasLayer" unique_id=795282511 instance=ExtResource("2_iyajp")]
+visible = false
+
+[node name="OptionsMenu" parent="CanvasLayer" unique_id=2000925398 instance=ExtResource("3_aa56r")]
+visible = false

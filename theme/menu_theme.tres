@@ -1,0 +1,129 @@
+[gd_resource type="Theme" format=3 uid="uid://dtbos068khwld"]
+
+[ext_resource type="FontFile" uid="uid://dfl56sowbm6j4" path="res://theme/fonts/ModernDOS8x8.ttf" id="1_j5wol"]
+[ext_resource type="Texture2D" uid="uid://djkvga12j6kp4" path="res://theme/textures/slider_grabber.png" id="2_cji0w"]
+[ext_resource type="Texture2D" uid="uid://dj74bfge081k2" path="res://theme/textures/dropdown_arrow.png" id="2_sfu1c"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_sfu1c"]
+content_margin_left = 4.0
+content_margin_top = 2.0
+content_margin_right = 4.0
+content_margin_bottom = 2.0
+bg_color = Color(0, 0, 0, 1)
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_sfu1c"]
+
+[sub_resource type="ImageTexture" id="ImageTexture_gi0vf"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_cji0w"]
+content_margin_left = 1.0
+content_margin_top = 1.0
+content_margin_right = 1.0
+content_margin_bottom = 1.0
+bg_color = Color(1, 1, 0.6666667, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_vhw3a"]
+content_margin_left = 1.0
+content_margin_top = 1.0
+content_margin_right = 1.0
+content_margin_bottom = 1.0
+bg_color = Color(1, 1, 0.33333334, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_g3ybl"]
+content_margin_left = 1.0
+content_margin_top = 1.0
+content_margin_right = 1.0
+content_margin_bottom = 1.0
+bg_color = Color(1, 1, 1, 1)
+
+[sub_resource type="ImageTexture" id="ImageTexture_vi8o2"]
+
+[sub_resource type="ImageTexture" id="ImageTexture_sfu1c"]
+
+[sub_resource type="ImageTexture" id="ImageTexture_cji0w"]
+
+[sub_resource type="ImageTexture" id="ImageTexture_cgws2"]
+
+[sub_resource type="ImageTexture" id="ImageTexture_nt88x"]
+
+[sub_resource type="ImageTexture" id="ImageTexture_gwpb3"]
+
+[sub_resource type="ImageTexture" id="ImageTexture_kpjs0"]
+
+[sub_resource type="ImageTexture" id="ImageTexture_p0e36"]
+
+[sub_resource type="ImageTexture" id="ImageTexture_vhw3a"]
+
+[sub_resource type="ImageTexture" id="ImageTexture_g3ybl"]
+
+[sub_resource type="ImageTexture" id="ImageTexture_0kv32"]
+
+[sub_resource type="ImageTexture" id="ImageTexture_drj1s"]
+
+[sub_resource type="ImageTexture" id="ImageTexture_0fta2"]
+
+[sub_resource type="StyleBoxLine" id="StyleBoxLine_vi8o2"]
+color = Color(1, 1, 1, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_gi0vf"]
+content_margin_left = 0.0
+content_margin_top = 2.0
+content_margin_bottom = 2.0
+bg_color = Color(0, 0, 0, 1)
+
+[resource]
+Button/colors/font_color = Color(1, 1, 1, 1)
+Button/colors/font_disabled_color = Color(1, 1, 1, 0.5019608)
+Button/colors/font_focus_color = Color(1, 1, 0.6666667, 1)
+Button/colors/font_hover_color = Color(1, 1, 0.6666667, 1)
+Button/colors/font_hover_pressed_color = Color(1, 1, 0.33333334, 1)
+Button/colors/font_pressed_color = Color(1, 1, 0.33333334, 1)
+Button/fonts/font = ExtResource("1_j5wol")
+Button/styles/disabled = SubResource("StyleBoxFlat_sfu1c")
+Button/styles/focus = SubResource("StyleBoxEmpty_sfu1c")
+Button/styles/hover = SubResource("StyleBoxFlat_sfu1c")
+Button/styles/normal = SubResource("StyleBoxFlat_sfu1c")
+Button/styles/pressed = SubResource("StyleBoxFlat_sfu1c")
+HBoxContainer/constants/separation = 4
+HSlider/icons/grabber = ExtResource("2_cji0w")
+HSlider/icons/grabber_disabled = ExtResource("2_cji0w")
+HSlider/icons/grabber_highlight = ExtResource("2_cji0w")
+HSlider/icons/tick = SubResource("ImageTexture_gi0vf")
+HSlider/styles/grabber_area = SubResource("StyleBoxFlat_cji0w")
+HSlider/styles/grabber_area_highlight = SubResource("StyleBoxFlat_vhw3a")
+HSlider/styles/slider = SubResource("StyleBoxFlat_g3ybl")
+Label/colors/font_color = Color(1, 1, 1, 1)
+Label/fonts/font = ExtResource("1_j5wol")
+Label/styles/focus = SubResource("StyleBoxEmpty_sfu1c")
+Label/styles/normal = SubResource("StyleBoxEmpty_sfu1c")
+MarginContainer/constants/margin_bottom = 4
+MarginContainer/constants/margin_left = 4
+MarginContainer/constants/margin_right = 4
+MarginContainer/constants/margin_top = 4
+OptionButton/icons/arrow = ExtResource("2_sfu1c")
+PopupMenu/colors/font_color = Color(1, 1, 1, 1)
+PopupMenu/colors/font_disabled_color = Color(1, 1, 1, 0.5019608)
+PopupMenu/colors/font_hover_color = Color(1, 1, 0.6666667, 1)
+PopupMenu/colors/font_separator_color = Color(1, 1, 1, 1)
+PopupMenu/fonts/font = ExtResource("1_j5wol")
+PopupMenu/fonts/font_separator = ExtResource("1_j5wol")
+PopupMenu/fonts/title_font = ExtResource("1_j5wol")
+PopupMenu/icons/checked = SubResource("ImageTexture_vi8o2")
+PopupMenu/icons/checked_disabled = SubResource("ImageTexture_sfu1c")
+PopupMenu/icons/close = SubResource("ImageTexture_cji0w")
+PopupMenu/icons/close_pressed = SubResource("ImageTexture_cgws2")
+PopupMenu/icons/radio_checked = SubResource("ImageTexture_nt88x")
+PopupMenu/icons/radio_checked_disabled = SubResource("ImageTexture_gwpb3")
+PopupMenu/icons/radio_unchecked = SubResource("ImageTexture_kpjs0")
+PopupMenu/icons/radio_unchecked_disabled = SubResource("ImageTexture_p0e36")
+PopupMenu/icons/search = SubResource("ImageTexture_vhw3a")
+PopupMenu/icons/submenu = SubResource("ImageTexture_g3ybl")
+PopupMenu/icons/submenu_mirrored = SubResource("ImageTexture_0kv32")
+PopupMenu/icons/unchecked = SubResource("ImageTexture_drj1s")
+PopupMenu/icons/unchecked_disabled = SubResource("ImageTexture_0fta2")
+PopupMenu/styles/hover = SubResource("StyleBoxFlat_sfu1c")
+PopupMenu/styles/labeled_separator_left = SubResource("StyleBoxLine_vi8o2")
+PopupMenu/styles/labeled_separator_right = SubResource("StyleBoxLine_vi8o2")
+PopupMenu/styles/panel = SubResource("StyleBoxFlat_gi0vf")
+PopupMenu/styles/separator = SubResource("StyleBoxLine_vi8o2")
+VBoxContainer/constants/separation = 2

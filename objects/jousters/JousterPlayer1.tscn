@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://bl3ckmj8dgxps"]
+
+[ext_resource type="PackedScene" uid="uid://d03fcck24wj8j" path="res://objects/jousters/JousterBase.tscn" id="1_s4b87"]
+[ext_resource type="Script" uid="uid://cbyae6aq223ul" path="res://scripts/PlayerController.cs" id="2_lyd5m"]
+[ext_resource type="SpriteFrames" uid="uid://vlhp0o5r4pp4" path="res://sprites/jouster_player_y.tres" id="3_rvxir"]
+
+[node name="JousterPlayer1" unique_id=368579454 instance=ExtResource("1_s4b87")]
+
+[node name="PlayerController" type="Node" parent="." index="0" unique_id=195211831]
+script = ExtResource("2_lyd5m")
+_playerIndex = 1
+
+[node name="AnimatedSprite2D" parent="." index="2" unique_id=53577229]
+sprite_frames = ExtResource("3_rvxir")

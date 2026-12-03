@@ -1,0 +1,254 @@
+[gd_scene format=3 uid="uid://d4m7xi14cfxyt"]
+
+[ext_resource type="Theme" uid="uid://dtbos068khwld" path="res://theme/menu_theme.tres" id="1_dfv8g"]
+[ext_resource type="Script" uid="uid://bx4uqjekk6c1j" path="res://scripts/menus/components/SliderLabel.cs" id="2_dfv8g"]
+[ext_resource type="Script" uid="uid://dbu5que7bthex" path="res://scripts/menus/OptionsMenu.cs" id="2_iy18p"]
+[ext_resource type="Script" uid="uid://dcpypmeux8tg" path="res://scripts/menus/components/RebindButton.cs" id="4_rf3ep"]
+
+[node name="OptionsMenu" type="MarginContainer" unique_id=2000925398]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_dfv8g")
+script = ExtResource("2_iy18p")
+
+[node name="Settings" type="VBoxContainer" parent="." unique_id=2092726533]
+layout_mode = 2
+alignment = 1
+
+[node name="ResolutionScale" type="HBoxContainer" parent="Settings" unique_id=173135691]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Settings/ResolutionScale" unique_id=2025562903]
+custom_minimum_size = Vector2(128, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Resolution Scale"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="OptionButton" type="OptionButton" parent="Settings/ResolutionScale" unique_id=2021979699]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+selected = 0
+item_count = 6
+popup/item_0/text = "1x"
+popup/item_0/id = 0
+popup/item_1/text = "2x"
+popup/item_1/id = 0
+popup/item_2/text = "3x"
+popup/item_2/id = 0
+popup/item_3/text = "4x"
+popup/item_3/id = 0
+popup/item_4/text = "5x"
+popup/item_4/id = 4
+popup/item_5/text = "6x"
+popup/item_5/id = 5
+
+[node name="Control" type="Control" parent="Settings/ResolutionScale" unique_id=955873556]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Spacer_1" type="Control" parent="Settings" unique_id=962243425]
+custom_minimum_size = Vector2(0, 4)
+layout_mode = 2
+
+[node name="SoundVolume" type="HBoxContainer" parent="Settings" unique_id=132367667]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Settings/SoundVolume" unique_id=1565629472]
+custom_minimum_size = Vector2(128, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Sound Volume"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="HSlider" type="HSlider" parent="Settings/SoundVolume" unique_id=808145922]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+
+[node name="SliderLabel" type="Label" parent="Settings/SoundVolume" unique_id=403313705]
+custom_minimum_size = Vector2(16, 0)
+layout_mode = 2
+text = "0"
+script = ExtResource("2_dfv8g")
+metadata/_custom_type_script = "uid://bx4uqjekk6c1j"
+
+[node name="MusicVolume" type="HBoxContainer" parent="Settings" unique_id=897593897]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Settings/MusicVolume" unique_id=64704357]
+custom_minimum_size = Vector2(128, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Music Volume"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="HSlider" type="HSlider" parent="Settings/MusicVolume" unique_id=1724195558]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+
+[node name="SliderLabel" type="Label" parent="Settings/MusicVolume" unique_id=182775249]
+custom_minimum_size = Vector2(16, 0)
+layout_mode = 2
+text = "0"
+script = ExtResource("2_dfv8g")
+metadata/_custom_type_script = "uid://bx4uqjekk6c1j"
+
+[node name="Spacer_2" type="Control" parent="Settings" unique_id=803338508]
+custom_minimum_size = Vector2(0, 4)
+layout_mode = 2
+
+[node name="RebindInputs" type="Button" parent="Settings" unique_id=1272334416]
+layout_mode = 2
+size_flags_horizontal = 4
+text = "Rebind Inputs"
+
+[node name="Spacer_3" type="Control" parent="Settings" unique_id=1380023090]
+custom_minimum_size = Vector2(0, 4)
+layout_mode = 2
+
+[node name="SaveAndReturn" type="Button" parent="Settings" unique_id=1136351144]
+layout_mode = 2
+size_flags_horizontal = 4
+text = "Save and return"
+
+[node name="SetToDefaults" type="Button" parent="Settings" unique_id=1732888720]
+layout_mode = 2
+size_flags_horizontal = 4
+text = "Set to defaults"
+
+[node name="Rebinds" type="VBoxContainer" parent="." unique_id=466567688]
+visible = false
+layout_mode = 2
+alignment = 1
+
+[node name="InputDevice" type="OptionButton" parent="Rebinds" unique_id=2012238554]
+custom_minimum_size = Vector2(96, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+selected = 0
+item_count = 2
+popup/item_0/text = "Keyboard"
+popup/item_0/id = 0
+popup/item_1/text = "Gamepad"
+popup/item_1/id = 1
+
+[node name="Spacer_1" type="Control" parent="Rebinds" unique_id=978371856]
+custom_minimum_size = Vector2(0, 4)
+layout_mode = 2
+
+[node name="Player1_Right" type="HBoxContainer" parent="Rebinds" unique_id=877467601]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Rebinds/Player1_Right" unique_id=506228945]
+layout_mode = 2
+text = "Player 1 Right "
+vertical_alignment = 1
+
+[node name="RebindButton" type="Button" parent="Rebinds/Player1_Right" unique_id=2032684048]
+layout_mode = 2
+text = "Unbound"
+script = ExtResource("4_rf3ep")
+_inputAction = "player_1_right"
+metadata/_custom_type_script = "uid://dcpypmeux8tg"
+
+[node name="Player1_Left" type="HBoxContainer" parent="Rebinds" unique_id=613707183]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Rebinds/Player1_Left" unique_id=753878862]
+layout_mode = 2
+text = "Player 1  Left "
+vertical_alignment = 1
+
+[node name="RebindButton" type="Button" parent="Rebinds/Player1_Left" unique_id=380498442]
+layout_mode = 2
+text = "Unbound"
+script = ExtResource("4_rf3ep")
+_inputAction = "player_1_left"
+metadata/_custom_type_script = "uid://dcpypmeux8tg"
+
+[node name="Player1_Flap" type="HBoxContainer" parent="Rebinds" unique_id=495037804]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Rebinds/Player1_Flap" unique_id=1748025032]
+layout_mode = 2
+text = "Player 1  Flap "
+vertical_alignment = 1
+
+[node name="RebindButton" type="Button" parent="Rebinds/Player1_Flap" unique_id=593214472]
+layout_mode = 2
+text = "Unbound"
+script = ExtResource("4_rf3ep")
+_inputAction = "player_1_flap"
+metadata/_custom_type_script = "uid://dcpypmeux8tg"
+
+[node name="Spacer_2" type="Control" parent="Rebinds" unique_id=1684404369]
+custom_minimum_size = Vector2(0, 4)
+layout_mode = 2
+
+[node name="Player2_Right" type="HBoxContainer" parent="Rebinds" unique_id=1760937703]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Rebinds/Player2_Right" unique_id=1390653427]
+layout_mode = 2
+text = "Player 2 Right "
+vertical_alignment = 1
+
+[node name="RebindButton" type="Button" parent="Rebinds/Player2_Right" unique_id=1137306099]
+layout_mode = 2
+text = "Unbound"
+script = ExtResource("4_rf3ep")
+_inputAction = "player_2_right"
+metadata/_custom_type_script = "uid://dcpypmeux8tg"
+
+[node name="Player2_Left" type="HBoxContainer" parent="Rebinds" unique_id=504880679]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Rebinds/Player2_Left" unique_id=1975369264]
+layout_mode = 2
+text = "Player 2  Left "
+vertical_alignment = 1
+
+[node name="RebindButton" type="Button" parent="Rebinds/Player2_Left" unique_id=1018304767]
+layout_mode = 2
+text = "Unbound"
+script = ExtResource("4_rf3ep")
+_inputAction = "player_2_left"
+metadata/_custom_type_script = "uid://dcpypmeux8tg"
+
+[node name="Player2_Flap" type="HBoxContainer" parent="Rebinds" unique_id=465208101]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Rebinds/Player2_Flap" unique_id=1085486847]
+layout_mode = 2
+text = "Player 2  Flap "
+vertical_alignment = 1
+
+[node name="RebindButton" type="Button" parent="Rebinds/Player2_Flap" unique_id=1831434069]
+layout_mode = 2
+text = "Unbound"
+script = ExtResource("4_rf3ep")
+_inputAction = "player_2_flap"
+metadata/_custom_type_script = "uid://dcpypmeux8tg"
+
+[node name="Spacer_3" type="Control" parent="Rebinds" unique_id=851762756]
+custom_minimum_size = Vector2(0, 4)
+layout_mode = 2
+
+[node name="GoBack" type="Button" parent="Rebinds" unique_id=929877574]
+layout_mode = 2
+size_flags_horizontal = 4
+text = "Go back"
+
+[node name="Reset" type="Button" parent="Rebinds" unique_id=49341036]
+layout_mode = 2
+size_flags_horizontal = 4
+text = "Reset"
