@@ -234,11 +234,11 @@ public partial class ConfigSettings : Node
             InputEvent[] inputEvents = new InputEvent[deviceCount];
             foreach (InputEvent evt in InputMap.ActionGetEvents(action))
             {
-                if (inputEvents.Length >= deviceCount)
+                int index = (int)DeviceOf(evt);
+                if (inputEvents[index] != null)
                     continue;
                 
-                InputDevice device = DeviceOf(evt);
-                inputEvents[(int)device] = evt;
+                inputEvents[index] = evt;
             }
 
             _defaults[action] = inputEvents;
