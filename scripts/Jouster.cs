@@ -237,9 +237,11 @@ public partial class Jouster : CharacterBody2D, IKillable
         if (_grounded)
         {
             if (_shape.Size != _colliderBoundsGrounded)
+            {
                 _shape.Size = _colliderBoundsGrounded;
-            if (_collider.Position != _colliderOffsetGrounded)
                 _collider.Position = _colliderOffsetGrounded;
+                
+            }
         }
         else
         {
