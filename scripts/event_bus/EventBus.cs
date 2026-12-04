@@ -3,17 +3,17 @@ using Godot.Collections;
 
 namespace Jousting;
 
-public partial class EventBus : Node
+public partial class Event : Node
 {
-    public static EventBus Singleton { get; private set; } = null;
+    public static Event Singleton { get; private set; } = null;
 
-    private static readonly Dictionary<string, Array<Callable>> _events = [];
+    private static readonly Dictionary<Route, Array<Callable>> _events = [];
 
     #region External
     /// <summary>
     /// Send an event payload to all Callables subscribed to the provided route.
     /// </summary>
-    public static void Trigger(string route, Variant? payload = null)
+    public static void Trigger(Route route, Variant? payload = null)
     {
         if (!_events.TryGetValue(route, out Array<Callable> subscribers))
         {
@@ -38,7 +38,7 @@ public partial class EventBus : Node
     /// <summary>
     /// Subscribes a Callable to the provided route.
     /// </summary>
-    public static void Listen(string route, Callable callable)
+    public static void Listen(Route route, Callable callable)
     {
         // Add the given route if it doesn't exist
         if (!_events.TryGetValue(route, out Array<Callable> subscribers))
@@ -59,7 +59,7 @@ public partial class EventBus : Node
     /// <summary>
     /// Unsubscribes a Callable from the provided route.
     /// </summary>
-    public static void Forget(string route, Callable callable)
+    public static void Forget(Route route, Callable callable)
     {
         if (!_events.TryGetValue(route, out Array<Callable> subscribers))
         {

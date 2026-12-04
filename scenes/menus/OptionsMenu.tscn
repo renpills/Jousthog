@@ -112,7 +112,7 @@ size_flags_horizontal = 4
 text = "Rebind Inputs"
 
 [node name="Spacer_3" type="Control" parent="Settings" unique_id=1380023090]
-custom_minimum_size = Vector2(0, 4)
+custom_minimum_size = Vector2(0, 8)
 layout_mode = 2
 
 [node name="SaveAndReturn" type="Button" parent="Settings" unique_id=1136351144]
@@ -240,7 +240,7 @@ _inputAction = "player_2_flap"
 metadata/_custom_type_script = "uid://dcpypmeux8tg"
 
 [node name="Spacer_3" type="Control" parent="Rebinds" unique_id=851762756]
-custom_minimum_size = Vector2(0, 4)
+custom_minimum_size = Vector2(0, 8)
 layout_mode = 2
 
 [node name="GoBack" type="Button" parent="Rebinds" unique_id=929877574]

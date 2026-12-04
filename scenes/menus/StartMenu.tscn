@@ -23,6 +23,10 @@ anchor_bottom = 0.5
 grow_horizontal = 2
 grow_vertical = 2
 
+[node name="Spacer_1" type="Control" parent="VBoxContainer" unique_id=1480381781]
+custom_minimum_size = Vector2(0, 16)
+layout_mode = 2
+
 [node name="PlayerVsCpu" type="Button" parent="VBoxContainer" unique_id=1480042432]
 layout_mode = 2
 size_flags_horizontal = 4
@@ -43,7 +47,7 @@ layout_mode = 2
 size_flags_horizontal = 4
 text = "CPU vs. CPU"
 
-[node name="Spacer" type="Control" parent="VBoxContainer" unique_id=105369939]
+[node name="Spacer_2" type="Control" parent="VBoxContainer" unique_id=105369939]
 custom_minimum_size = Vector2(0, 4)
 layout_mode = 2
 

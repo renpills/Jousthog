@@ -44,7 +44,7 @@ public partial class ObjectPool : Node
         }
 
         objectPool.ActiveObjects.Add(node);
-        ActivateNode(node);
+        EnableObject(node);
 
         return node;
     }
@@ -65,7 +65,7 @@ public partial class ObjectPool : Node
             return;
         }
 
-        DeactivateNode(node);
+        DisableObject(node);
         objectPool.PooledObjects.Enqueue(node);
     }
 
@@ -167,40 +167,35 @@ public partial class ObjectPool : Node
     #endregion
 
     #region Internal
-    private static void ActivateNode(Node node)
+    private static void EnableObject(Node node) => ToggleObject(node, true);
+    private static void DisableObject(Node node) => ToggleObject(node, false);
+    private static void ToggleObject(Node node, bool? enabled = null)
     {
-        node.SetProcess(true);
-        node.SetPhysicsProcess(true);
+        bool isEnabled = enabled ?? !node.IsProcessing();
+
+        node.SetProcess(isEnabled);
+        node.SetProcessInput(isEnabled);
+        node.SetProcessShortcutInput(isEnabled);
+        node.SetProcessUnhandledInput(isEnabled);
+        node.SetProcessUnhandledKeyInput(isEnabled);
+        node.SetPhysicsProcess(isEnabled);
 
         if (node is Node2D node2d)
-            node2d.Show();
+            node2d.Visible = isEnabled;
         
         if (node is Node3D node3d)
-            node3d.Show();
+            node3d.Visible = isEnabled;
         
         if (node is Control control)
-            control.Show();
+            control.Visible = isEnabled;
         
         if (node is IPooledObject pooledObject)
-            pooledObject.EnableObject();
-    }
-
-    private static void DeactivateNode(Node node)
-    {
-        node.SetProcess(false);
-        node.SetPhysicsProcess(false);
-
-        if (node is Node2D node2d)
-            node2d.Show();
-        
-        if (node is Node3D node3d)
-            node3d.Show();
-        
-        if (node is Control control)
-            control.Show();
-        
-        if (node is IPooledObject pooledObject)
-            pooledObject.EnableObject();
+        {
+            if (isEnabled)
+                pooledObject.EnableObject();
+            else
+                pooledObject.DisableObject();
+        }
     }
 
     private static Node CreateObject(string key, ObjectPoolInstance objectPool, bool enqueue = true)
@@ -209,7 +204,7 @@ public partial class ObjectPool : Node
         node.SetMeta("object_pool_key", key);
         objectPool.Parent.AddChild(node);
 
-        DeactivateNode(node);
+        DisableObject(node);
 
         if (enqueue)
             objectPool.PooledObjects.Enqueue(node);

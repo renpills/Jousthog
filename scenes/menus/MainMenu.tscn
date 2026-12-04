@@ -2,6 +2,11 @@
 
 [ext_resource type="Theme" uid="uid://dtbos068khwld" path="res://theme/menu_theme.tres" id="1_bqojv"]
 [ext_resource type="Script" uid="uid://bph2sqq1fevk0" path="res://scripts/menus/MainMenu.cs" id="2_6tlib"]
+[ext_resource type="FontFile" uid="uid://bt62u8xurfa30" path="res://theme/fonts/NicerNightie.ttf" id="3_ldf1p"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_bg3va"]
+font = ExtResource("3_ldf1p")
+font_size = 48
 
 [node name="MainMenu" type="Control" unique_id=1229770456]
 layout_mode = 3
@@ -20,8 +25,22 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
+offset_left = -48.0
+offset_top = -27.0
+offset_right = 48.0
+offset_bottom = 27.0
 grow_horizontal = 2
 grow_vertical = 2
+
+[node name="Label" type="Label" parent="VBoxContainer" unique_id=1580543266]
+layout_mode = 2
+text = "Jousting"
+label_settings = SubResource("LabelSettings_bg3va")
+horizontal_alignment = 1
+
+[node name="Control" type="Control" parent="VBoxContainer" unique_id=1569665645]
+custom_minimum_size = Vector2(0, 16)
+layout_mode = 2
 
 [node name="StartGame" type="Button" parent="VBoxContainer" unique_id=1126606417]
 layout_mode = 2

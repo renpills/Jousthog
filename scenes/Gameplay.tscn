@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://bev31b44jfrni"]
 
 [ext_resource type="Script" uid="uid://dhjxx25cw0j7w" path="res://scripts/Gameplay.cs" id="1_75vxi"]
+[ext_resource type="Script" uid="uid://b4axowedp6l7p" path="res://scripts/Camera.cs" id="2_5sdaa"]
 [ext_resource type="PackedScene" uid="uid://n18run1q625s" path="res://scenes/stages/Stage0.tscn" id="2_75vxi"]
 
 [node name="Gameplay" type="Node2D" unique_id=1752682602]
@@ -8,7 +9,8 @@ script = ExtResource("1_75vxi")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=690543807]
 
-[node name="Camera2D" type="Camera2D" parent="." unique_id=34696004]
+[node name="Camera" type="Camera2D" parent="." unique_id=34696004]
 position = Vector2(128, 96)
+script = ExtResource("2_5sdaa")
 
 [node name="Stage0" parent="." unique_id=517530557 instance=ExtResource("2_75vxi")]

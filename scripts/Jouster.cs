@@ -5,6 +5,8 @@ namespace Jousting;
 [GlobalClass]
 public partial class Jouster : CharacterBody2D, IKillable
 {
+    [Signal] public delegate void DiedEventHandler();
+
     [Export] private int _acceleration = 10;
     [Export] private int _airAcceleration = 6;
     [Export] private int _maximumSpeed = 192;
@@ -45,6 +47,10 @@ public partial class Jouster : CharacterBody2D, IKillable
     private bool _grounded = true;
     private Vector2 _velocity = Vector2.Zero;
 
+    // Out of bounds
+    private bool _outOfBounds = false;
+    public const int LoopingMargin = 8;
+
     #region Lifecycle
     public override void _Ready()
     {
@@ -58,9 +64,9 @@ public partial class Jouster : CharacterBody2D, IKillable
 
         // Exclude self from the attack raycast
         _raycast.AddException(this);
-        
-        UpdateSprite();
-        UpdateShapes();
+
+        InitializeSpriteAnimation();
+        InitializeCollisionShape();
     }
 
     public override void _PhysicsProcess(double delta)
@@ -79,11 +85,12 @@ public partial class Jouster : CharacterBody2D, IKillable
 
         Velocity = _velocity;
         MoveAndSlide();
+        ProcessOutOfBounds();
 
         Attack();
 
-        UpdateSprite();
-        UpdateShapes();
+        ProcessSpriteAnimation();
+        ProcessCollisionShape();
     }
     #endregion
 
@@ -143,6 +150,21 @@ public partial class Jouster : CharacterBody2D, IKillable
     }
     #endregion
 
+    #region Off screen
+    private void ProcessOutOfBounds()
+    {
+        Vector2 position = GetViewport().CanvasTransform.AffineInverse() * GlobalPosition;
+        Rect2 screenRect = GetViewport().GetVisibleRect().Grow(LoopingMargin * 2f);
+
+        bool isOffScreen = screenRect.HasPoint(position);
+        if (!_outOfBounds && isOffScreen)
+            Event.Trigger(Route.OutOfBounds, this);
+
+        _outOfBounds = isOffScreen;
+    }
+
+    #endregion
+
     #region Attacking
     private void Attack()
     {
@@ -155,14 +177,36 @@ public partial class Jouster : CharacterBody2D, IKillable
 
     public void Kill()
     {
-        // TODO: Replace kill with object pooling
-        QueueFree();
+        DisableProcess();
+
+        EmitSignal(SignalName.Died);
     }
 
+    public bool IsNodeEnabled { get; private set; } = true;
+    public void EnableProcess(bool affectVisibility = true) => ToggleProcess(true, affectVisibility);
+    public void DisableProcess(bool affectVisibility = true) => ToggleProcess(true, affectVisibility);
+    private void ToggleProcess(bool? enabled = null, bool affectVisibility = true)
+    {
+        bool isNodeEnabled = enabled ?? !IsNodeEnabled;
+
+        SetProcess(isNodeEnabled);
+        SetPhysicsProcess(isNodeEnabled);
+        SetProcessInput(isNodeEnabled);
+        SetProcessShortcutInput(isNodeEnabled);
+        SetProcessUnhandledInput(isNodeEnabled);
+        SetProcessUnhandledKeyInput(isNodeEnabled);
+
+        Visible = affectVisibility ? isNodeEnabled : Visible;
+    }
     #endregion
 
     #region Sprite/Shape
-    private void UpdateSprite()
+    private void InitializeSpriteAnimation()
+    {
+        _sprite.Play("grounded");
+    }
+
+    private void ProcessSpriteAnimation()
     {
         string newAnimation;
 
@@ -182,7 +226,13 @@ public partial class Jouster : CharacterBody2D, IKillable
             _sprite.Play(newAnimation);
     }
 
-    private void UpdateShapes()
+    private void InitializeCollisionShape()
+    {
+        _shape.Size = _colliderBoundsGrounded;
+        _collider.Position = _colliderOffsetGrounded;
+    }
+
+    private void ProcessCollisionShape()
     {
         if (_grounded)
         {
@@ -200,5 +250,4 @@ public partial class Jouster : CharacterBody2D, IKillable
         }
     }
     #endregion
-
 }
