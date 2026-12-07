@@ -157,14 +157,16 @@ public partial class Jouster : CharacterBody2D, IKillable
     #region Off screen
     private void ProcessOutOfBounds()
     {
+        // FIXME: this is broken. it does not trigger the event properly.
+
         Vector2 position = GetViewport().CanvasTransform.AffineInverse() * GlobalPosition;
         Rect2 screenRect = GetViewport().GetVisibleRect().Grow(LoopingMargin * 2f);
 
-        bool isOffScreen = screenRect.HasPoint(position);
-        if (!_outOfBounds && isOffScreen)
+        bool isOnScreen = screenRect.HasPoint(position);
+        if (!_outOfBounds && !isOnScreen)
             Event.Trigger(Route.OutOfBounds, this);
 
-        _outOfBounds = isOffScreen;
+        _outOfBounds = !isOnScreen;
     }
 
     #endregion

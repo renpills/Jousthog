@@ -28,6 +28,8 @@ public partial class Camera : Camera2D
     public override void _ExitTree()
     {
         Event.Forget(Route.OutOfBounds, Callable.From<Node2D>(NodeOutOfBounds));
+        Event.Forget(Route.Player1_Died, Callable.From(On_Player1_Died));
+        Event.Forget(Route.Player2_Died, Callable.From(On_Player2_Died));
     }
 
     private void On_Player1_Died() => _gameState = State.AwaitExitLeft;
@@ -35,12 +37,6 @@ public partial class Camera : Camera2D
 
     private void NodeOutOfBounds(Node2D node)
     {
-        if (_gameState == State.Jousting)
-        {
-            LoopNodePosition(node);
-            return;
-        }
-
         switch (_gameState)
         {
             case State.Jousting:
@@ -62,6 +58,7 @@ public partial class Camera : Camera2D
         float sign = Mathf.Sign(GlobalPosition.X - node.GlobalPosition.X);
         float xpos = (GetViewportRect().Size.X / 2) + Jouster.LoopingMargin / 2;
         node.GlobalPosition = new(xpos * sign, node.GlobalPosition.Y);
+        GD.Print($"Looped {node.Name} to {xpos * sign}.");
     }
 
     private async void StartCameraTween(int direction)
