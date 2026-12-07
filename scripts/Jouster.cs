@@ -29,13 +29,15 @@ public partial class Jouster : CharacterBody2D, IKillable
     [ExportGroup("Node Paths")]
     [Export] private NodePath _colliderPath = "CollisionShape2D";
     [Export] private NodePath _spritePath = "AnimatedSprite2D";
-    [Export] private NodePath _raycastPath = "RayCast2D";
+    [Export] private NodePath _raycastDownPath = "RayCast2D_1";
+    [Export] private NodePath _raycastForwardPath = "RayCast2D_2";
 
     // Node references
     private CollisionShape2D _collider = null;
     private RectangleShape2D _shape = null;
     private AnimatedSprite2D _sprite = null;
-    private RayCast2D _raycast = null;
+    private RayCast2D _raycastDown = null;
+    private RayCast2D _raycastForward = null;
 
     // Input variables
     public int WishDirection = 0;
@@ -56,14 +58,16 @@ public partial class Jouster : CharacterBody2D, IKillable
     {
         _collider = GetNode<CollisionShape2D>(_colliderPath);
         _sprite = GetNode<AnimatedSprite2D>(_spritePath);
-        _raycast = GetNode<RayCast2D>(_raycastPath);
+        _raycastDown = GetNode<RayCast2D>(_raycastDownPath);
+        _raycastForward = GetNode<RayCast2D>(_raycastForwardPath);
 
         // Make rectangle shape unique to self
         _shape = new RectangleShape2D();
         _collider.Shape = _shape;
 
-        // Exclude self from the attack raycast
-        _raycast.AddException(this);
+        // Exclude self from the raycasts
+        _raycastDown.AddException(this);
+        _raycastForward.AddException(this);
 
         InitializeSpriteAnimation();
         InitializeCollisionShape();
@@ -168,10 +172,10 @@ public partial class Jouster : CharacterBody2D, IKillable
     #region Attacking
     private void Attack()
     {
-        if (!_raycast.IsColliding())
+        if (!_raycastForward.IsColliding())
             return;
 
-        if (_raycast.GetCollider() is Jouster jouster && GlobalPosition.Y > jouster.GlobalPosition.Y)
+        if (_raycastForward.GetCollider() is Jouster jouster && GlobalPosition.Y > jouster.GlobalPosition.Y)
             jouster.Kill();
     }
 
@@ -234,21 +238,27 @@ public partial class Jouster : CharacterBody2D, IKillable
 
     private void ProcessCollisionShape()
     {
-        if (_grounded)
+        if (_grounded || _raycastDown.IsColliding())
         {
             if (_shape.Size != _colliderBoundsGrounded)
             {
                 _shape.Size = _colliderBoundsGrounded;
                 _collider.Position = _colliderOffsetGrounded;
-                
+
+                if (_raycastDown.IsColliding())
+                    GlobalPosition += (_raycastDown.GetCollisionPoint().Y - GlobalPosition.Y - (_colliderBoundsGrounded.Y - _colliderBoundsAirborne.Y)) * Vector2.Up;
+                else
+                    GlobalPosition += (_colliderBoundsGrounded.Y - _colliderBoundsAirborne.Y) * Vector2.Up;
             }
+            
         }
         else
         {
             if (_shape.Size != _colliderBoundsAirborne)
+            {
                 _shape.Size = _colliderBoundsAirborne;
-            if (_collider.Position != _colliderOffsetAirborne)
                 _collider.Position = _colliderOffsetAirborne;
+            }
         }
     }
     #endregion

@@ -7,6 +7,7 @@
 size = Vector2(8, 24)
 
 [node name="JousterBase" type="CharacterBody2D" unique_id=368579454]
+collision_layer = 2
 script = ExtResource("1_6etss")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=543347717]
@@ -16,6 +17,10 @@ shape = SubResource("RectangleShape2D_bg3va")
 sprite_frames = ExtResource("2_xr8cj")
 animation = &"grounded"
 
-[node name="RayCast2D" type="RayCast2D" parent="." unique_id=629245924]
+[node name="RayCast2D_1" type="RayCast2D" parent="." unique_id=1207799993]
+target_position = Vector2(0, 12)
+
+[node name="RayCast2D_2" type="RayCast2D" parent="." unique_id=629245924]
 position = Vector2(0, -8)
 target_position = Vector2(8, 0)
+collision_mask = 2

@@ -73,6 +73,11 @@ player_2_flap={
 ]
 }
 
+[layer_names]
+
+2d_physics/layer_1="solid"
+2d_physics/layer_2="character"
+
 [physics]
 
 3d/physics_engine="Jolt Physics"

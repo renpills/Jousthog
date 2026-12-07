@@ -96,9 +96,6 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_67jlu")
-}, {
-"duration": 1.0,
 "texture": SubResource("AtlasTexture_g77dw")
 }, {
 "duration": 1.0,
@@ -106,6 +103,9 @@ animations = [{
 }, {
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_7mijn")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_67jlu")
 }],
 "loop": 1,
 "name": &"walking",
