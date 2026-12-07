@@ -147,8 +147,9 @@ public partial class ConfigSettings : Node
                 string inputString = i < inputStrings.Length ? inputStrings[i].Trim() : "";
                 if (!InputSerializer.TryParse(inputString, out var inputEvent) || DeviceOf(inputEvent) != (InputDevice)i)
                 {
-                    GD.PrintErr($"Cannot parse the saved bind '{inputString}' for input action '{action}'.");
                     inputEvent = null;
+                    if (!string.IsNullOrWhiteSpace(inputString))
+                        GD.PrintErr($"Cannot parse the saved bind '{inputString}' for input action '{action}'.");
                 }
 
                 inputEvents[i] = inputEvent;

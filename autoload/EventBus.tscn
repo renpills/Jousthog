@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://dgyr2xiqxha27"]
 
-[ext_resource type="Script" uid="uid://cdh5vddii53hg" path="res://scripts/event_bus/EventBus.cs" id="1_u25pd"]
+[ext_resource type="Script" uid="uid://cdh5vddii53hg" path="res://scripts/event_bus/Event.cs" id="1_u25pd"]
 
 [node name="EventBus" type="Node" unique_id=838833255]
 script = ExtResource("1_u25pd")
