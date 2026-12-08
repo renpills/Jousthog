@@ -21,6 +21,6 @@ animation = &"grounded"
 target_position = Vector2(0, 12)
 
 [node name="RayCast2D_2" type="RayCast2D" parent="." unique_id=629245924]
-position = Vector2(0, -8)
+position = Vector2(0, -6)
 target_position = Vector2(8, 0)
 collision_mask = 2

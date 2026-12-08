@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://d3xmvhs24m6r0"]
 
+[ext_resource type="Theme" uid="uid://dtbos068khwld" path="res://theme/menu_theme.tres" id="1_i7533"]
 [ext_resource type="Script" uid="uid://ktjlw3d8p5yw" path="res://scripts/menus/PauseMenu.cs" id="1_wgnbc"]
 
 [node name="PauseMenu" type="Control" unique_id=913099967]
@@ -9,4 +10,38 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+theme = ExtResource("1_i7533")
 script = ExtResource("1_wgnbc")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1119615868]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label" type="Label" parent="VBoxContainer" unique_id=899875067]
+layout_mode = 2
+text = "-PAUSED-"
+
+[node name="Control" type="Control" parent="VBoxContainer" unique_id=1035256927]
+custom_minimum_size = Vector2(0, 16)
+layout_mode = 2
+
+[node name="Resume" type="Button" parent="VBoxContainer" unique_id=2122786652]
+layout_mode = 2
+size_flags_horizontal = 4
+text = "Resume"
+
+[node name="Options" type="Button" parent="VBoxContainer" unique_id=2035858754]
+layout_mode = 2
+size_flags_horizontal = 4
+text = "Options"
+
+[node name="Forfeit" type="Button" parent="VBoxContainer" unique_id=38835786]
+layout_mode = 2
+size_flags_horizontal = 4
+text = "Forfeit"

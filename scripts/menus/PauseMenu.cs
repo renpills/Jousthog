@@ -15,9 +15,15 @@ public partial class PauseMenu : Control
     private Button _options = null;
     private Button _forfeit = null;
 
+    public override void _EnterTree()
+    {
+        Event.Listen(Route.GamePaused, Callable.From(GamePaused));
+    }
+
     public override void _Ready()
     {
-        Visible = true;
+        ProcessMode = ProcessModeEnum.Always;
+        Visible = false;
 
         _resume = GetNode<Button>(_resumePath);
         _options = GetNode<Button>(_optionsPath);
@@ -33,11 +39,22 @@ public partial class PauseMenu : Control
             _optionsMenu.Closed += Show;
     }
 
+    public override void _ExitTree()
+    {
+        Event.Forget(Route.GamePaused, Callable.From(GamePaused));
+    }
+
+    private void GamePaused()
+    {
+        GD.Print("Called paused from event bus");
+        Visible = true;
+        GetTree().Paused = true;
+    }
+
     private void PressedResume()
     {
         Visible = false;
-
-        // TODO: resume the game
+        GetTree().Paused = false;
     }
 
     private void PressedOptions()
@@ -48,6 +65,7 @@ public partial class PauseMenu : Control
 
     private void PressedForfeit()
     {
+        GetTree().Paused = false;
         GetTree().ChangeSceneToFile("uid://bgbh8yyh3ta1l");
     }
 }

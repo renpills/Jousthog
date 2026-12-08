@@ -15,18 +15,31 @@ public partial class Event : Node
     /// </summary>
     public static void Trigger(Route route, Variant? payload = null)
     {
-        if (!_events.TryGetValue(route, out Array<Callable> subscribers))
+        if (!_events.TryGetValue(route, out Array<Callable> listeners))
         {
             GD.PushWarning($"Cannot trigger the event '{route}' because it does not exist");
             return;
         }
 
-        for (int i = subscribers.Count - 1; i < 0; i--)
+        for (int i = listeners.Count - 1; i >= 0; i--)
         {
-            if (IsInstanceValid(subscribers[i].Target))
+            Callable listener = listeners[i];
+            bool stale = listener.Delegate?.Target is GodotObject obj && !IsInstanceValid(obj);
+            if (listener.Delegate == null)
             {
-                if (payload == null) subscribers[i].Call();
-                else subscribers[i].Call((Variant)payload);
+                stale = !IsInstanceValid(listener.Target);
+            }
+
+            if (!stale)
+            {
+                if (payload == null)
+                {
+                    listener.Call();
+                }
+                else
+                {
+                    listener.Call((Variant)payload);
+                }
             }
             else
             {
@@ -49,7 +62,8 @@ public partial class Event : Node
         
         if (subscribers.Contains(callable))
         {
-            GD.PushWarning($"'{callable.Method}' cannot subscribe to the event '{route}' because is has already subscribed");
+            string methodName = callable.Delegate?.Method.Name ?? callable.Method?.ToString();
+            GD.PushWarning($"'{methodName}' cannot subscribe to the event '{route}' because is has already subscribed");
             return;
         }
 
@@ -63,13 +77,16 @@ public partial class Event : Node
     {
         if (!_events.TryGetValue(route, out Array<Callable> subscribers))
         {
-            GD.PushWarning($"'{callable.Method}' cannot unsubscribe from the event '{route}' because it does not exist");
+            string methodName = callable.Delegate?.Method.Name ?? callable.Method?.ToString();
+            GD.PushWarning($"'{methodName}' cannot unsubscribe from the event '{route}' because it does not exist");
             return;
         }
 
         subscribers.Remove(callable);
         if (subscribers.Count <= 0)
+        {
             _events.Remove(route);
+        }
     }
     #endregion
 
@@ -89,14 +106,18 @@ public partial class Event : Node
     public override void _Ready()
     {
         if (Singleton != this)
+        {
             return;
+        }
         
     }
 
     public override void _ExitTree()
     {
         if (Singleton != this)
+        {
             return;
+        }
         
         Singleton = null;
     }

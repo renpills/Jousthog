@@ -31,6 +31,9 @@ public partial class Gameplay : Node2D
 
         _player1 = _player1Scene.Instantiate<Jouster>();
         _player2 = _player2Scene.Instantiate<Jouster>();
+
+        _player1.Died += () => Event.Trigger(Route.Player1_Died);
+        _player2.Died += () => Event.Trigger(Route.Player2_Died);
         
         _player1.GlobalPosition = _stage0.Player1Spawnpoint.GlobalPosition;
         _player2.GlobalPosition = _stage0.Player2Spawnpoint.GlobalPosition;

@@ -22,6 +22,28 @@ public partial class PlayerController : Node
         _jouster.WishFlapping = IsFlapPressed(); // up pressed
     }
 
+    public override void _Input(InputEvent @event)
+    {
+        if (IsInputEventEscape(@event) || IsInputEventStart(@event))
+            Event.Trigger(Route.GamePaused);
+    }
+
+    private static bool IsInputEventEscape(InputEvent evt)
+    {
+        return evt is InputEventKey escape
+            && escape.IsPressed()
+            && !escape.IsEcho()
+            && escape.Keycode == Key.Escape;
+    }
+
+    private static bool IsInputEventStart(InputEvent evt)
+    {
+        return evt is InputEventJoypadButton start
+            && start.IsPressed()
+            && !start.IsEcho()
+            && start.ButtonIndex == JoyButton.Start;
+    }
+
     private int GetDirection()
     {
         string rightAction = $"player_{_playerIndex}_right";

@@ -51,6 +51,7 @@ public partial class OptionsMenu : Control
     #region Initialization
     public override void _Ready()
     {
+        ProcessMode = ProcessModeEnum.Always;
         Visible = false;
 
         _settings = GetNode<Control>(_settingsPath);

@@ -21,6 +21,7 @@ public partial class MainMenu : Control
 
     public override void _Ready()
     {
+        ProcessMode = ProcessModeEnum.Always;
         Visible = true;
 
         _start = GetNode<Button>(_startPath);

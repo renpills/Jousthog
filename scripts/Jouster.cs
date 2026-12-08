@@ -15,6 +15,17 @@ public partial class Jouster : CharacterBody2D, IKillable
     [Export] private int _gravityWhileJumping = 4;
     [Export] private int _maximumFallSpeed = 192;
     [Export] private int _jumpSpeed = 80;
+    [Export] private int _clankForce = 80;
+
+    [ExportGroup("Animation Settings")]
+    [Export] private float _skiddingThreshold = 0.9f;
+
+    [ExportSubgroup("Animation Names")]
+    [Export] private string _animationNameFlapping = "flapping";
+    [Export] private string _animationNameAirborne = "airborne";
+    [Export] private string _animationNameWalking = "walking";
+    [Export] private string _animationNameSkidding = "skidding";
+    [Export] private string _animationNameGrounded = "grounded";
 
     [ExportGroup("Collision Shapes")]
 
@@ -44,18 +55,41 @@ public partial class Jouster : CharacterBody2D, IKillable
     public bool WishFlapping = false;
 
     // State variables
-    private int _direction = 1;
+    public int Direction { get; private set; } = 1;
+    public bool IsEnabled { get; private set; } = true;
     private bool _canJump = false;
-    private bool _grounded = true;
+    private bool _isOnFloor = true;
+    private bool _isLanding = false;
     private Vector2 _velocity = Vector2.Zero;
 
     // Out of bounds
     private bool _outOfBounds = false;
     public const int LoopingMargin = 8;
 
+    #region Enabling
+    public void Enable(bool affectVisibility = true) => ToggleProcess(true, affectVisibility);
+    public void Disable(bool affectVisibility = true) => ToggleProcess(false, affectVisibility);
+
+    private void ToggleProcess(bool? enabled = null, bool affectVisibility = true)
+    {
+        IsEnabled = enabled ?? !IsEnabled;
+
+        SetProcessUnhandledKeyInput(IsEnabled);
+        SetProcessUnhandledInput(IsEnabled);
+        SetProcessShortcutInput(IsEnabled);
+        SetProcessInput(IsEnabled);
+        SetPhysicsProcess(IsEnabled);
+        SetProcess(IsEnabled);
+
+        Visible = affectVisibility ? IsEnabled : Visible;
+    }
+    #endregion
+
     #region Lifecycle
     public override void _Ready()
     {
+        AddToGroup("Wrappable");
+
         _collider = GetNode<CollisionShape2D>(_colliderPath);
         _sprite = GetNode<AnimatedSprite2D>(_spritePath);
         _raycastDown = GetNode<RayCast2D>(_raycastDownPath);
@@ -68,6 +102,7 @@ public partial class Jouster : CharacterBody2D, IKillable
         // Exclude self from the raycasts
         _raycastDown.AddException(this);
         _raycastForward.AddException(this);
+        _raycastForward.AddException(this);
 
         InitializeSpriteAnimation();
         InitializeCollisionShape();
@@ -75,8 +110,7 @@ public partial class Jouster : CharacterBody2D, IKillable
 
     public override void _PhysicsProcess(double delta)
     {
-        _velocity = Velocity;
-        _grounded = IsOnFloor();
+        ForcePhysicsUpdate();
         SetDirection(WishDirection);
 
         Accelerate();
@@ -89,12 +123,23 @@ public partial class Jouster : CharacterBody2D, IKillable
 
         Velocity = _velocity;
         MoveAndSlide();
-        ProcessOutOfBounds();
+        ForcePhysicsUpdate();
 
         Attack();
 
         ProcessSpriteAnimation();
         ProcessCollisionShape();
+    }
+
+    private void ForcePhysicsUpdate()
+    {
+        _raycastForward.ForceRaycastUpdate();
+        _raycastForward.ForceRaycastUpdate();
+        _raycastDown.ForceRaycastUpdate();
+
+        _velocity = Velocity;
+        _isOnFloor = IsOnFloor();
+        _isLanding = Velocity.Y >= 0 && _raycastDown.IsColliding();
     }
     #endregion
 
@@ -104,8 +149,12 @@ public partial class Jouster : CharacterBody2D, IKillable
         if (WishDirection == 0)
             return;
 
-        _direction = direction;
+        Direction = direction;
         _sprite.FlipH = direction < 0;
+
+        Vector2 raycastTargetPosition = 8 * direction * Vector2.Right;
+        _raycastForward.TargetPosition = raycastTargetPosition;
+        _raycastForward.TargetPosition = raycastTargetPosition;
     }
 
     private void Accelerate()
@@ -113,7 +162,7 @@ public partial class Jouster : CharacterBody2D, IKillable
         if (WishDirection == 0)
             return;
 
-        _velocity.X += (_grounded ? _acceleration : _airAcceleration) * WishDirection;
+        _velocity.X += (_isOnFloor ? _acceleration : _airAcceleration) * WishDirection;
     }
 
     private void ClampSpeed()
@@ -123,7 +172,7 @@ public partial class Jouster : CharacterBody2D, IKillable
 
     private void ApplyFriction()
     {
-        if (!_grounded)
+        if (!_isOnFloor)
             return;
 
         _velocity.X = Mathf.MoveToward(_velocity.X, 0, _friction);
@@ -131,7 +180,7 @@ public partial class Jouster : CharacterBody2D, IKillable
 
     private void ApplyGravity()
     {
-        if (_grounded)
+        if (_isOnFloor)
             return;
 
         _velocity.Y += _velocity.Y < 0 && WishFlapping ? _gravityWhileJumping : _gravity;
@@ -154,84 +203,59 @@ public partial class Jouster : CharacterBody2D, IKillable
     }
     #endregion
 
-    #region Off screen
-    private void ProcessOutOfBounds()
-    {
-        // FIXME: this is broken. it does not trigger the event properly.
-
-        Vector2 position = GetViewport().CanvasTransform.AffineInverse() * GlobalPosition;
-        Rect2 screenRect = GetViewport().GetVisibleRect().Grow(LoopingMargin * 2f);
-
-        bool isOnScreen = screenRect.HasPoint(position);
-        if (!_outOfBounds && !isOnScreen)
-            Event.Trigger(Route.OutOfBounds, this);
-
-        _outOfBounds = !isOnScreen;
-    }
-
-    #endregion
-
     #region Attacking
-    private void Attack()
-    {
-        if (!_raycastForward.IsColliding())
-            return;
-
-        if (_raycastForward.GetCollider() is Jouster jouster && GlobalPosition.Y > jouster.GlobalPosition.Y)
-            jouster.Kill();
-    }
-
     public void Kill()
     {
-        DisableProcess();
-
         EmitSignal(SignalName.Died);
+        Disable();
     }
 
-    public bool IsNodeEnabled { get; private set; } = true;
-    public void EnableProcess(bool affectVisibility = true) => ToggleProcess(true, affectVisibility);
-    public void DisableProcess(bool affectVisibility = true) => ToggleProcess(true, affectVisibility);
-    private void ToggleProcess(bool? enabled = null, bool affectVisibility = true)
+    private void Attack()
     {
-        bool isNodeEnabled = enabled ?? !IsNodeEnabled;
+        if (_raycastForward.GetCollider() is not Jouster other || !other.IsEnabled)
+        {
+            return;
+        }
+        
+        if (_velocity.X * Direction < _maximumSpeed / 2f)
+        {
+            ApplyClankForce();
+            return;
+        }
+        
+        if (Direction == other.Direction)
+        {
+            other.Kill();
+        }
+        else
+        {
+            float advantage = other.GlobalPosition.Y - GlobalPosition.Y;
 
-        SetProcess(isNodeEnabled);
-        SetPhysicsProcess(isNodeEnabled);
-        SetProcessInput(isNodeEnabled);
-        SetProcessShortcutInput(isNodeEnabled);
-        SetProcessUnhandledInput(isNodeEnabled);
-        SetProcessUnhandledKeyInput(isNodeEnabled);
+            if (advantage >= 1)
+            {
+                other.Kill();
+            }
+            else if (advantage >= -1)
+            {
+                ApplyClankForce();
+            }
+        }
+    }
 
-        Visible = affectVisibility ? isNodeEnabled : Visible;
+    private void ApplyClankForce()
+    {
+        float speed = Mathf.Abs(Velocity.X);
+        if (speed == 0f)
+        {
+            return;
+        }
+
+        float force = Mathf.Max(speed, _clankForce) * -Direction;
+        Velocity = new Vector2(force, Velocity.Y);
     }
     #endregion
 
     #region Sprite/Shape
-    private void InitializeSpriteAnimation()
-    {
-        _sprite.Play("grounded");
-    }
-
-    private void ProcessSpriteAnimation()
-    {
-        string newAnimation;
-
-        if (_grounded)
-        {
-            newAnimation = WishDirection != 0
-                ? "walking" : Mathf.Abs(_velocity.X) > _maximumSpeed * 0.9f
-                ? "skidding" : "grounded";
-        }
-        else
-        {
-            newAnimation = WishFlapping
-                ? "flapping" : "airborne";
-        }
-
-        if (_sprite.Animation != newAnimation)
-            _sprite.Play(newAnimation);
-    }
-
     private void InitializeCollisionShape()
     {
         _shape.Size = _colliderBoundsGrounded;
@@ -240,27 +264,79 @@ public partial class Jouster : CharacterBody2D, IKillable
 
     private void ProcessCollisionShape()
     {
-        if (_grounded || _raycastDown.IsColliding())
+        if (_isOnFloor || _isLanding)
         {
-            if (_shape.Size != _colliderBoundsGrounded)
+            if (_shape.Size == _colliderBoundsGrounded)
             {
-                _shape.Size = _colliderBoundsGrounded;
-                _collider.Position = _colliderOffsetGrounded;
-
-                if (_raycastDown.IsColliding())
-                    GlobalPosition += (_raycastDown.GetCollisionPoint().Y - GlobalPosition.Y - (_colliderBoundsGrounded.Y - _colliderBoundsAirborne.Y)) * Vector2.Up;
-                else
-                    GlobalPosition += (_colliderBoundsGrounded.Y - _colliderBoundsAirborne.Y) * Vector2.Up;
+                return;
             }
             
+            float airborneBottom = _colliderOffsetAirborne.Y + _colliderBoundsAirborne.Y / 2f;
+            float groundedBottom = _colliderOffsetGrounded.Y + _colliderBoundsGrounded.Y / 2f;
+
+            float floor = _isOnFloor ? GlobalPosition.Y + airborneBottom : _raycastDown.GetCollisionPoint().Y;
+
+            GlobalPosition = new Vector2(GlobalPosition.X, floor - groundedBottom);
+
+            _shape.Size = _colliderBoundsGrounded;
+            _collider.Position = _colliderOffsetGrounded;
+        }
+        else if (_shape.Size != _colliderBoundsAirborne)
+        {
+            _shape.Size = _colliderBoundsAirborne;
+            _collider.Position = _colliderOffsetAirborne;
+        }
+    }
+
+    private void InitializeSpriteAnimation()
+    {
+        _sprite.Play("grounded");
+    }
+
+    private void ProcessSpriteAnimation()
+    {
+        string nextAnimation = GetAnimationName();
+        if (_sprite.Animation != nextAnimation)
+            _sprite.Play(nextAnimation);
+    }
+
+    private string GetAnimationName()
+    {
+        if (_isOnFloor)
+        {
+            return GetGroundedAnimationName();
         }
         else
         {
-            if (_shape.Size != _colliderBoundsAirborne)
-            {
-                _shape.Size = _colliderBoundsAirborne;
-                _collider.Position = _colliderOffsetAirborne;
-            }
+            return GetAirborneAnimationName();
+        }
+    }
+
+    private string GetGroundedAnimationName()
+    {
+        if (WishDirection != 0)
+        {
+            return _animationNameWalking;
+        }
+        else if (Mathf.Abs(Velocity.X) > _maximumSpeed * _skiddingThreshold)
+        {
+            return _animationNameSkidding;
+        }
+        else
+        {
+            return _animationNameGrounded;
+        }
+    }
+
+    private string GetAirborneAnimationName()
+    {
+        if (WishFlapping)
+        {
+            return _animationNameFlapping;
+        }
+        else
+        {
+            return _animationNameAirborne;
         }
     }
     #endregion

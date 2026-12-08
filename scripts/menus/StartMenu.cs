@@ -21,6 +21,7 @@ public partial class StartMenu : Control
 
     public override void _Ready()
     {
+        ProcessMode = ProcessModeEnum.Always;
         Visible = false;
 
         _playerVsPlayer = GetNode<Button>(_playerVsPlayerPath);
