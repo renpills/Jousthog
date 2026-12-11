@@ -1,7 +1,7 @@
-[gd_scene format=3 uid="uid://bgbh8yyh3ta1l"]
+[gd_scene format=4 uid="uid://bgbh8yyh3ta1l"]
 
 [ext_resource type="PackedScene" uid="uid://de48jg1f5lv2k" path="res://scenes/menus/MainMenu.tscn" id="1_2sdm5"]
-[ext_resource type="Resource" uid="uid://ddiujjvb8701g" path="res://resources/game_configs/active_config.tres" id="2_2sdm5"]
+[ext_resource type="TileSet" uid="uid://btewxfcfh5mls" path="res://resources/tilesets/stage_tileset.tres" id="3_2sdm5"]
 [ext_resource type="PackedScene" uid="uid://d4m7xi14cfxyt" path="res://scenes/menus/OptionsMenu.tscn" id="3_aa56r"]
 
 [node name="Title" type="Node2D" unique_id=1597938806]
@@ -9,8 +9,17 @@
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=631107394]
 
 [node name="MainMenu" parent="CanvasLayer" unique_id=1229770456 node_paths=PackedStringArray("_optionsMenu") instance=ExtResource("1_2sdm5")]
-_gameConfig = ExtResource("2_2sdm5")
 _optionsMenu = NodePath("../OptionsMenu")
 
 [node name="OptionsMenu" parent="CanvasLayer" unique_id=2000925398 instance=ExtResource("3_aa56r")]
 visible = false
+
+[node name="Background" type="ColorRect" parent="." unique_id=105387652]
+z_index = -24
+offset_right = 256.0
+offset_bottom = 192.0
+color = Color(0, 0, 0, 1)
+
+[node name="LavaLayer" type="TileMapLayer" parent="." unique_id=755933321]
+tile_map_data = PackedByteArray("AAAAABcAAAALAAYAAAABABcAAAALAAYAAAACABcAAAALAAYAAAADABcAAAAMAAYAAAAEABcAAAALAAYAAAAFABcAAAALAAYAAAAGABcAAAALAAYAAAAHABcAAAALAAYAAAAIABcAAAALAAYAAAAJABcAAAALAAYAAAAKABcAAAAMAAYAAAALABcAAAALAAYAAAAMABcAAAALAAYAAAANABcAAAALAAYAAAAOABcAAAALAAYAAAAPABcAAAALAAYAAAAQABcAAAALAAYAAAARABcAAAALAAYAAAASABcAAAAMAAYAAAATABcAAAALAAYAAAAUABcAAAALAAYAAAAVABcAAAAMAAYAAAAWABcAAAALAAYAAAAXABcAAAALAAYAAAAYABcAAAALAAYAAAAZABcAAAALAAYAAAAaABcAAAAMAAYAAAAbABcAAAALAAYAAAAcABcAAAALAAYAAAAdABcAAAALAAYAAAAeABcAAAAMAAYAAAAfABcAAAALAAYAAAAAABYAAAALAAUAAAABABYAAAALAAUAAAACABYAAAALAAUAAAADABYAAAALAAUAAAAEABYAAAALAAUAAAAFABYAAAAMAAUAAAAGABYAAAALAAUAAAAHABYAAAALAAUAAAAIABYAAAALAAUAAAAJABYAAAALAAUAAAAKABYAAAALAAUAAAALABYAAAALAAUAAAAMABYAAAAMAAUAAAANABYAAAALAAUAAAAOABYAAAALAAUAAAAPABYAAAALAAUAAAAQABYAAAALAAUAAAARABYAAAALAAUAAAASABYAAAALAAUAAAATABYAAAALAAUAAAAUABYAAAALAAUAAAAVABYAAAALAAUAAAAWABYAAAALAAUAAAAXABYAAAALAAUAAAAYABYAAAALAAUAAAAZABYAAAAMAAUAAAAaABYAAAALAAUAAAAbABYAAAALAAUAAAAcABYAAAALAAUAAAAdABYAAAALAAUAAAAeABYAAAALAAUAAAAfABYAAAALAAUAAAA=")
+tile_set = ExtResource("3_2sdm5")
