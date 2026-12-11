@@ -3,12 +3,12 @@
 importer="wav"
 type="AudioStreamWAV"
 uid="uid://qi2aehxyhlw"
-path="res://.godot/imported/BootSound.wav-c7ab4bbc963371cb49b3f24d23c0cfe1.sample"
+path="res://.godot/imported/BootDos.wav-853c1df3cc06a0f9542fd731bf6a381b.sample"
 
 [deps]
 
-source_file="res://sounds/BootSound.wav"
-dest_files=["res://.godot/imported/BootSound.wav-c7ab4bbc963371cb49b3f24d23c0cfe1.sample"]
+source_file="res://sounds/BootDos.wav"
+dest_files=["res://.godot/imported/BootDos.wav-853c1df3cc06a0f9542fd731bf6a381b.sample"]
 
 [params]
 
