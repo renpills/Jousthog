@@ -8,6 +8,7 @@
 size = Vector2(8, 24)
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_aut8v"]
+resource_local_to_scene = true
 shader = ExtResource("2_r0qp7")
 shader_parameter/active = false
 shader_parameter/speed = 2.0
@@ -22,7 +23,6 @@ shape = SubResource("RectangleShape2D_bg3va")
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=53577229]
 material = SubResource("ShaderMaterial_aut8v")
 sprite_frames = ExtResource("2_xr8cj")
-animation = &"airborne"
 
 [node name="RayCast2D_1" type="RayCast2D" parent="." unique_id=1207799993]
 target_position = Vector2(0, 12)

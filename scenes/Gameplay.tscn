@@ -86,15 +86,20 @@ position = Vector2(232, 0)
 shape = SubResource("RectangleShape2D_5sdaa")
 
 [node name="Stage2b" parent="." unique_id=243599162 instance=ExtResource("10_4j5yk")]
+z_index = -1
 position = Vector2(-512, 0)
 
 [node name="Stage1b" parent="." unique_id=1070630243 instance=ExtResource("9_hsn8a")]
+z_index = -1
 position = Vector2(-256, 0)
 
 [node name="Stage0" parent="." unique_id=517530557 instance=ExtResource("2_75vxi")]
+z_index = -1
 
 [node name="Stage1a" parent="." unique_id=2084688115 instance=ExtResource("8_xbw1n")]
+z_index = -1
 position = Vector2(256, 0)
 
 [node name="Stage2a" parent="." unique_id=1923989018 instance=ExtResource("11_l501g")]
+z_index = -1
 position = Vector2(512, 0)

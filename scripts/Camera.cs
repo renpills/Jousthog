@@ -57,9 +57,19 @@ public partial class Camera : Camera2D
                 WrapAcrossScreen(body);
                 break;
             case State.AwaitExitRight:
+                if (body.GlobalPosition.X < GlobalPosition.X)
+                {
+                    WrapAcrossScreen(body);
+                    break;
+                }
                 StartCameraTween(body, CreateTween(), 1);
                 break;
             case State.AwaitExitLeft:
+                if (body.GlobalPosition.X > GlobalPosition.X)
+                {
+                    WrapAcrossScreen(body);
+                    break;
+                }
                 StartCameraTween(body, CreateTween(), -1);
                 break;
             case State.Transitioning:
@@ -75,7 +85,6 @@ public partial class Camera : Camera2D
         float sign = Mathf.Sign(GlobalPosition.X - node.GlobalPosition.X);
         float xpos = (GetViewportRect().Size.X / 2) + Jouster.LoopingMargin / 2;
         node.GlobalPosition = new((xpos * sign) + GlobalPosition.X, node.GlobalPosition.Y);
-        GD.Print($"Wrapped {node.Name} to {xpos * sign}.");
     }
 
     private async void StartCameraTween(Node2D node, Tween tween, int direction)
@@ -88,7 +97,7 @@ public partial class Camera : Camera2D
 
         Event.Trigger(Route.Stage_Leave, _currentStage);
 
-        jouster.Disable(affectVisibility: false);
+        jouster.Disable();
 
         direction = Mathf.Sign(direction);
 
@@ -99,6 +108,8 @@ public partial class Camera : Camera2D
         tween.TweenProperty(this, "global_position", targetPosition, _transitionTime);
 
         _gameState = State.Transitioning;
+
+        GD.Print($"Leaving stage {_currentStage}");
         
         await ToSignal(tween, Tween.SignalName.Finished);
 
@@ -108,6 +119,7 @@ public partial class Camera : Camera2D
         jouster.Enable();
         
         Event.Trigger(Route.Stage_Enter, _currentStage);
+        GD.Print($"Entered stage {_currentStage}");
     }
 
 }

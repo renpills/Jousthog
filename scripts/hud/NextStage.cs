@@ -32,15 +32,15 @@ public partial class NextStage : Control
         ProcessMode = ProcessModeEnum.Always;
         Visible = false;
 
-        SetVisibilityRight(false);
-        SetVisibilityLeft(false);
-        StopAnimationRight();
-        StopAnimationLeft();
-
         _arrowR1 = GetNode<AnimatedSprite2D>(_arrowR1Path);
         _arrowR2 = GetNode<AnimatedSprite2D>(_arrowR2Path);
         _arrowL1 = GetNode<AnimatedSprite2D>(_arrowL1Path);
         _arrowL2 = GetNode<AnimatedSprite2D>(_arrowL2Path);
+
+        SetVisibilityRight(false);
+        SetVisibilityLeft(false);
+        StopAnimationRight();
+        StopAnimationLeft();
     }
 
     public override void _ExitTree()
@@ -58,10 +58,10 @@ public partial class NextStage : Control
     {
         Visible = true;
         
-        SetVisibilityRight(true);
+        SetVisibilityRight(false);
         PlayAnimationRight();
 
-        SetVisibilityLeft(false);
+        SetVisibilityLeft(true);
         StopAnimationLeft();
     }
 
@@ -69,10 +69,10 @@ public partial class NextStage : Control
     {
         Visible = true;
 
-        SetVisibilityRight(false);
+        SetVisibilityRight(true);
         StopAnimationRight();
 
-        SetVisibilityLeft(true);
+        SetVisibilityLeft(false);
         PlayAnimationLeft();
     }
 

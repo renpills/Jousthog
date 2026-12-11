@@ -2,7 +2,14 @@
 
 [ext_resource type="PackedScene" uid="uid://d03fcck24wj8j" path="res://scenes/jousters/JousterBase.tscn" id="1_32k0t"]
 [ext_resource type="Script" uid="uid://cbyae6aq223ul" path="res://scripts/PlayerController.cs" id="2_e7ixl"]
+[ext_resource type="Shader" uid="uid://b3erhyeovbt1m" path="res://shaders/sprite_blink.gdshader" id="3_43b1v"]
 [ext_resource type="SpriteFrames" uid="uid://bsv5aj3hvn2a0" path="res://resources/sprites/player_joust_c.tres" id="3_unhgn"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_43b1v"]
+resource_local_to_scene = true
+shader = ExtResource("3_43b1v")
+shader_parameter/active = false
+shader_parameter/speed = 2.0
 
 [node name="JousterPlayer2" unique_id=368579454 instance=ExtResource("1_32k0t")]
 
@@ -11,4 +18,5 @@ script = ExtResource("2_e7ixl")
 _playerIndex = 2
 
 [node name="AnimatedSprite2D" parent="." index="2" unique_id=53577229]
+material = SubResource("ShaderMaterial_43b1v")
 sprite_frames = ExtResource("3_unhgn")

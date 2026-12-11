@@ -48,6 +48,7 @@ public partial class Jouster : CharacterBody2D, IKillable
     private CollisionShape2D _collider = null;
     private RectangleShape2D _shape = null;
     private AnimatedSprite2D _sprite = null;
+    private ShaderMaterial _shader = null;
     private RayCast2D _raycastDown = null;
     private RayCast2D _raycastForward = null;
     private Timer _invulnerable = null;
@@ -70,10 +71,10 @@ public partial class Jouster : CharacterBody2D, IKillable
     public const int LoopingMargin = 8;
 
     #region Enabling
-    public void Enable(bool affectVisibility = true) => ToggleProcess(true, affectVisibility);
-    public void Disable(bool affectVisibility = true) => ToggleProcess(false, affectVisibility);
+    public void Enable() => ToggleProcess(true);
+    public void Disable() => ToggleProcess(false);
 
-    private void ToggleProcess(bool? enabled = null, bool affectVisibility = true)
+    private void ToggleProcess(bool? enabled = null)
     {
         IsEnabled = enabled ?? !IsEnabled;
 
@@ -83,24 +84,22 @@ public partial class Jouster : CharacterBody2D, IKillable
         SetProcessInput(IsEnabled);
         SetPhysicsProcess(IsEnabled);
         SetProcess(IsEnabled);
-
-        Visible = affectVisibility ? IsEnabled : Visible;
     }
     #endregion
 
     #region Invulnerable
-    public void SetInvulnerable(float seconds = 3f)
+    public void SetInvulnerable(float seconds = 2f)
     {
         Invulnerable = true;
         _invulnerable.Start(seconds);
-        _sprite.SetInstanceShaderParameter("active", true);
+        _shader.SetShaderParameter("active", true);
     }
 
     private void SetVulnerable()
     {
         Invulnerable = false;
         _invulnerable.Stop();
-        _sprite.SetInstanceShaderParameter("active", false);
+        _shader.SetShaderParameter("active", false);
     }
     #endregion
 
@@ -111,6 +110,7 @@ public partial class Jouster : CharacterBody2D, IKillable
 
         _collider = GetNode<CollisionShape2D>(_colliderPath);
         _sprite = GetNode<AnimatedSprite2D>(_spritePath);
+        _shader = _sprite.Material as ShaderMaterial;
         _raycastDown = GetNode<RayCast2D>(_raycastDownPath);
         _raycastForward = GetNode<RayCast2D>(_raycastForwardPath);
         _invulnerable = GetNode<Timer>(_invulnerablePath);
@@ -228,10 +228,16 @@ public partial class Jouster : CharacterBody2D, IKillable
     #endregion
 
     #region Attacking
-    public void Kill()
+    public async void Kill()
     {
         EmitSignal(SignalName.Died);
         Disable();
+
+        _sprite.Play("death");
+        
+        await ToSignal(_sprite, AnimatedSprite2D.SignalName.AnimationFinished);
+
+        Visible = false;
     }
 
     private void Attack()

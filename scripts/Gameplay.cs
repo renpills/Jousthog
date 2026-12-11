@@ -1,3 +1,4 @@
+using System.Threading.Tasks;
 using Godot;
 using Godot.Collections;
 
@@ -27,7 +28,7 @@ public partial class Gameplay : Node2D
         Event.Listen(Route.Stage_Enter, Callable.From<int>(On_Stage_Enter));
     }
 
-    public override void _Ready()
+    public override async void _Ready()
     {
         if (_stages.Count % 2 == 0 || _stages.Count <= 2)
         {
@@ -35,19 +36,20 @@ public partial class Gameplay : Node2D
             return;
         }
 
-        _centerStage = (_stages.Count + 1) / 2;
+        _centerStage = ((_stages.Count + 1) / 2) - 1;
 
         _player1 = _player1Scene.Instantiate<Jouster>();
         _player2 = _player2Scene.Instantiate<Jouster>();
 
         _player1.Died += () => Event.Trigger(Route.Player1_Died);
         _player2.Died += () => Event.Trigger(Route.Player2_Died);
-        
-        SpawnPlayer(_player1, _stages[_centerStage].Player1Spawnpoint.GlobalPosition, 1);
-        SpawnPlayer(_player2, _stages[_centerStage].Player2Spawnpoint.GlobalPosition, -1);
 
         AddChild(_player1);
         AddChild(_player2);
+
+        SpawnPlayer(_player1, _stages[_centerStage].Player1Spawnpoint.GlobalPosition, 1);
+        SpawnPlayer(_player2, _stages[_centerStage].Player2Spawnpoint.GlobalPosition, -1);
+
     }
 
     public override void _ExitTree()
@@ -57,7 +59,7 @@ public partial class Gameplay : Node2D
 
     private void On_Stage_Enter(int position)
     {
-        int stage = _centerStage - position;
+        int stage = _centerStage + position;
         if (_stagePosition == position)
         {
             GD.PushError("Tried entering the stage we are already in.");
@@ -65,25 +67,26 @@ public partial class Gameplay : Node2D
         }
         else if (_stagePosition > position)
         {
-            // Going to the right
-            // Player 2 died
-            SpawnPlayer(_player2, _stages[stage].Player2Spawnpoint.GlobalPosition, -1);
+            // Going to the left
+            // Player 1 died
+            SpawnPlayer(_player1, _stages[stage].Player1Spawnpoint.GlobalPosition, 1, invulnerable: 3f);
         }
         else if (_stagePosition < position)
         {
-            // Going to the left
-            // Player 1 died
-            SpawnPlayer(_player1, _stages[stage].Player1Spawnpoint.GlobalPosition, 1);
+            // Going to the right
+            // Player 2 died
+            SpawnPlayer(_player2, _stages[stage].Player2Spawnpoint.GlobalPosition, -1, invulnerable: 3f);
         }
 
         _stagePosition = position;
     }
 
-    private static void SpawnPlayer(Jouster player, Vector2 spawnpoint, int direction)
+    private static void SpawnPlayer(Jouster player, Vector2 spawnpoint, int direction, float invulnerable = 2f)
     {
+        player.Visible = true;
         player.GlobalPosition = spawnpoint;
         player.SetDirection(direction);
-        player.SetInvulnerable();
+        player.SetInvulnerable(invulnerable);
         player.Enable();
     }
 

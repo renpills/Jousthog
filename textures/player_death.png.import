@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://btgmc1a47us8i"
-path="res://.godot/imported/death_joust.png-f469072447855df2ed1df40498762aa0.ctex"
+uid="uid://c4qmorviyuhtn"
+path="res://.godot/imported/player_death.png-d7bf5e996ea69b00810ae965a65a2135.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://textures/death_joust.png"
-dest_files=["res://.godot/imported/death_joust.png-f469072447855df2ed1df40498762aa0.ctex"]
+source_file="res://textures/player_death.png"
+dest_files=["res://.godot/imported/player_death.png-d7bf5e996ea69b00810ae965a65a2135.ctex"]
 
 [params]
 
