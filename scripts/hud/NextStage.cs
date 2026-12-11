@@ -1,5 +1,6 @@
 using Godot;
-using Jousting;
+
+namespace Jousting;
 
 public partial class NextStage : Control
 {

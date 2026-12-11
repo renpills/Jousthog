@@ -1,7 +1,7 @@
 [gd_scene format=4 uid="uid://l266xftwj0q1"]
 
 [ext_resource type="TileSet" uid="uid://btewxfcfh5mls" path="res://resources/tilesets/stage_tileset.tres" id="1_2n8ee"]
-[ext_resource type="Script" uid="uid://b3ulbfnc4n3tb" path="res://scripts/Stage.cs" id="1_ihxoy"]
+[ext_resource type="Script" uid="uid://b3ulbfnc4n3tb" path="res://scripts/gameplay/Stage.cs" id="1_ihxoy"]
 [ext_resource type="Texture2D" uid="uid://cu486phhnw1s3" path="res://textures/podium.png" id="2_ihxoy"]
 
 [node name="Podium" type="Node2D" unique_id=1933529778 node_paths=PackedStringArray("Spawnpoint1", "Spawnpoint2")]

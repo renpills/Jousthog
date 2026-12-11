@@ -2,6 +2,8 @@ using Godot;
 using System.Collections.Generic;
 using System.Threading.Tasks;
 
+namespace Jousting;
+
 public partial class Boot : Control
 {
     private const string _ClearTextTag = "<CLEAR_TEXT>";

@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://bri175tgd06mu"]
 
-[ext_resource type="Script" uid="uid://dehhkl2x0hge0" path="res://scripts/config_settings/ConfigSettings.cs" id="1_2lgnd"]
+[ext_resource type="Script" uid="uid://dehhkl2x0hge0" path="res://scripts/autoload/config_settings/ConfigSettings.cs" id="1_2lgnd"]
 
 [node name="ConfigSettings" type="Node" unique_id=504032582]
 script = ExtResource("1_2lgnd")

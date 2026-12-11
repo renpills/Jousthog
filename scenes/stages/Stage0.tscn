@@ -1,8 +1,8 @@
 [gd_scene format=4 uid="uid://n18run1q625s"]
 
 [ext_resource type="TileSet" uid="uid://btewxfcfh5mls" path="res://resources/tilesets/stage_tileset.tres" id="1_nt8ly"]
-[ext_resource type="Script" uid="uid://b3ulbfnc4n3tb" path="res://scripts/Stage.cs" id="1_yf6dl"]
-[ext_resource type="Script" uid="uid://c6fxh02ya1bbs" path="res://scripts/PlayerSpawnpoint.cs" id="2_rmrp2"]
+[ext_resource type="Script" uid="uid://b3ulbfnc4n3tb" path="res://scripts/gameplay/Stage.cs" id="1_yf6dl"]
+[ext_resource type="Script" uid="uid://c6fxh02ya1bbs" path="res://scripts/gameplay/PlayerSpawnpoint.cs" id="2_rmrp2"]
 [ext_resource type="TileSet" uid="uid://ch38ttohcrt42" path="res://resources/tilesets/score_tileset.tres" id="3_kk16v"]
 
 [node name="Stage0" type="Node2D" unique_id=517530557 node_paths=PackedStringArray("Spawnpoint1", "Spawnpoint2")]

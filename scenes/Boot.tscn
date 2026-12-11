@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://c3t7vcortg3po"]
 
-[ext_resource type="Script" uid="uid://bifj6ga8nac4" path="res://scripts/Boot.cs" id="1_bq0a7"]
+[ext_resource type="Script" uid="uid://bifj6ga8nac4" path="res://scripts/menus/Boot.cs" id="1_bq0a7"]
 [ext_resource type="Theme" uid="uid://dtbos068khwld" path="res://theme/menu_theme.tres" id="1_f6jgv"]
 [ext_resource type="AudioStream" uid="uid://qi2aehxyhlw" path="res://sounds/BootSound.wav" id="3_wfhjv"]
 
