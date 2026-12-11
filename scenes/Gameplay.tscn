@@ -7,10 +7,15 @@
 [ext_resource type="PackedScene" uid="uid://d3xmvhs24m6r0" path="res://scenes/menus/PauseMenu.tscn" id="2_jfxgp"]
 [ext_resource type="PackedScene" uid="uid://d4m7xi14cfxyt" path="res://scenes/menus/OptionsMenu.tscn" id="3_gnmmn"]
 [ext_resource type="PackedScene" uid="uid://iuj8hq4c51do" path="res://scenes/hud/NextStage.tscn" id="4_gnmmn"]
+[ext_resource type="Theme" uid="uid://dtbos068khwld" path="res://theme/menu_theme.tres" id="6_hlv5w"]
+[ext_resource type="Texture2D" uid="uid://bx74en8qbsxvg" path="res://textures/skull_icon.png" id="7_e3rac"]
 [ext_resource type="PackedScene" uid="uid://nssxr1gl5yy2" path="res://scenes/stages/Stage1a.tscn" id="8_xbw1n"]
+[ext_resource type="PackedScene" uid="uid://l266xftwj0q1" path="res://scenes/stages/Podium.tscn" id="9_2hsy7"]
 [ext_resource type="PackedScene" uid="uid://c0s6axarxge8b" path="res://scenes/stages/Stage1b.tscn" id="9_hsn8a"]
 [ext_resource type="PackedScene" uid="uid://djr1m2rw750a5" path="res://scenes/stages/Stage2b.tscn" id="10_4j5yk"]
 [ext_resource type="PackedScene" uid="uid://cp5qetyeu0vbm" path="res://scenes/stages/Stage2a.tscn" id="11_l501g"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_7tuyn"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_bg3va"]
 size = Vector2(64, 224)
@@ -21,10 +26,12 @@ size = Vector2(512, 48)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_5sdaa"]
 size = Vector2(48, 224)
 
-[node name="Gameplay" type="Node2D" unique_id=1752682602 node_paths=PackedStringArray("_stages")]
+[node name="Gameplay" type="Node2D" unique_id=1752682602 node_paths=PackedStringArray("_stages", "_podiumLeft", "_podiumRight")]
 script = ExtResource("1_75vxi")
 _config = ExtResource("2_4rwr5")
 _stages = [NodePath("Stage2b"), NodePath("Stage1b"), NodePath("Stage0"), NodePath("Stage1a"), NodePath("Stage2a")]
+_podiumLeft = NodePath("PodiumL")
+_podiumRight = NodePath("PodiumR")
 
 [node name="Menu" type="CanvasLayer" parent="." unique_id=690543807]
 
@@ -38,6 +45,47 @@ visible = false
 [node name="Hud" type="CanvasLayer" parent="." unique_id=1033714808]
 
 [node name="NextStage" parent="Hud" unique_id=1021109696 instance=ExtResource("4_gnmmn")]
+
+[node name="KillCounter" type="Control" parent="Hud" unique_id=936541383]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("6_hlv5w")
+
+[node name="Player1" type="Label" parent="Hud/KillCounter" unique_id=2044252791]
+layout_mode = 0
+offset_left = 61.0
+offset_top = 176.0
+offset_right = 77.0
+offset_bottom = 184.0
+theme_override_styles/normal = SubResource("StyleBoxEmpty_7tuyn")
+text = "00"
+
+[node name="Player2" type="Label" parent="Hud/KillCounter" unique_id=1496359626]
+layout_mode = 0
+offset_left = 181.0
+offset_top = 176.0
+offset_right = 197.0
+offset_bottom = 184.0
+theme_override_styles/normal = SubResource("StyleBoxEmpty_7tuyn")
+text = "00"
+
+[node name="StagePosition" type="Control" parent="Hud" unique_id=163949255]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="TextureRect" type="TextureRect" parent="Hud/StagePosition" unique_id=471533048]
+layout_mode = 0
+offset_left = 125.0
+offset_top = 176.0
+offset_right = 133.0
+offset_bottom = 184.0
+texture = ExtResource("7_e3rac")
 
 [node name="Camera" type="Camera2D" parent="." unique_id=34696004]
 position = Vector2(128, 96)
@@ -85,6 +133,9 @@ position = Vector2(232, 0)
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Camera/StaticBody2D_4" unique_id=1986333129]
 shape = SubResource("RectangleShape2D_5sdaa")
 
+[node name="PodiumL" parent="." unique_id=1933529778 instance=ExtResource("9_2hsy7")]
+position = Vector2(-768, 0)
+
 [node name="Stage2b" parent="." unique_id=243599162 instance=ExtResource("10_4j5yk")]
 z_index = -1
 position = Vector2(-512, 0)
@@ -103,3 +154,6 @@ position = Vector2(256, 0)
 [node name="Stage2a" parent="." unique_id=1923989018 instance=ExtResource("11_l501g")]
 z_index = -1
 position = Vector2(512, 0)
+
+[node name="PodiumR" parent="." unique_id=421025281 instance=ExtResource("9_2hsy7")]
+position = Vector2(768, 0)

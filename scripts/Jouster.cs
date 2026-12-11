@@ -6,6 +6,7 @@ namespace Jousting;
 public partial class Jouster : CharacterBody2D, IKillable
 {
     [Signal] public delegate void DiedEventHandler();
+    [Signal] public delegate void KilledAnotherJousterEventHandler();
 
     [Export] private int _acceleration = 10;
     [Export] private int _airAcceleration = 6;
@@ -58,6 +59,7 @@ public partial class Jouster : CharacterBody2D, IKillable
     public bool WishFlapping = false;
 
     // State variables
+    public bool AtPodium { get; set; } = false;
     public bool IsEnabled { get; private set; } = true;
     public bool Invulnerable { get; private set; } = false;
     public int Direction { get; private set; } = 1;
@@ -136,6 +138,8 @@ public partial class Jouster : CharacterBody2D, IKillable
     {
         ForcePhysicsUpdate();
         SetDirection(WishDirection);
+
+        if (AtPodium) return;
 
         Accelerate();
         ClampSpeed();
@@ -256,6 +260,7 @@ public partial class Jouster : CharacterBody2D, IKillable
         if (Direction == other.Direction)
         {
             other.Kill();
+            EmitSignal(SignalName.KilledAnotherJouster);
         }
         else
         {
@@ -264,6 +269,7 @@ public partial class Jouster : CharacterBody2D, IKillable
             if (advantage >= 1)
             {
                 other.Kill();
+                EmitSignal(SignalName.KilledAnotherJouster);
             }
             else if (advantage >= -1)
             {

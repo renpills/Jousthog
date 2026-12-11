@@ -5,10 +5,10 @@
 [ext_resource type="TileSet" uid="uid://ch38ttohcrt42" path="res://resources/tilesets/score_tileset.tres" id="3_pigv5"]
 [ext_resource type="Script" uid="uid://c6fxh02ya1bbs" path="res://scripts/PlayerSpawnpoint.cs" id="4_e80sc"]
 
-[node name="Stage1b" type="Node2D" unique_id=517530557 node_paths=PackedStringArray("Player1Spawnpoint", "Player2Spawnpoint")]
+[node name="Stage1b" type="Node2D" unique_id=517530557 node_paths=PackedStringArray("Spawnpoint1", "Spawnpoint2")]
 script = ExtResource("1_ktk0f")
-Player1Spawnpoint = NodePath("PlayerSpawnpoint_1")
-Player2Spawnpoint = NodePath("PlayerSpawnpoint_2")
+Spawnpoint1 = NodePath("PlayerSpawnpoint_1")
+Spawnpoint2 = NodePath("PlayerSpawnpoint_2")
 
 [node name="Background" type="ColorRect" parent="." unique_id=564903547]
 z_index = -24

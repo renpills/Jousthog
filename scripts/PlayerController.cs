@@ -14,6 +14,7 @@ public partial class PlayerController : Node
     public override void _Ready()
     {
         _jouster = GetNode<Jouster>(_jousterPath);
+        _jouster.KilledAnotherJouster += IncreaseKillCount;
     }
 
     public override void _PhysicsProcess(double delta)
@@ -55,6 +56,19 @@ public partial class PlayerController : Node
     {
         string flapAction = $"player_{_playerIndex}_flap";
         return Input.IsActionPressed(flapAction);
+    }
+
+    private void IncreaseKillCount()
+    {
+        switch (_playerIndex)
+        {
+            case 1:
+                Event.Trigger(Route.Player1_GotKill);
+                break;
+            case 2:
+                Event.Trigger(Route.Player2_GotKill);
+                break;
+        }
     }
 
 }

@@ -1,0 +1,34 @@
+[gd_scene format=3 uid="uid://dflt15dgdratj"]
+
+[ext_resource type="Theme" uid="uid://dtbos068khwld" path="res://theme/menu_theme.tres" id="1_ytnfn"]
+[ext_resource type="Script" uid="uid://d0vmxloowugde" path="res://scripts/hud/KillCounter.cs" id="2_etr6m"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_7tuyn"]
+
+[node name="KillCounter" type="Control" unique_id=711045739]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_ytnfn")
+script = ExtResource("2_etr6m")
+
+[node name="Player1" type="Label" parent="." unique_id=1739108607]
+layout_mode = 0
+offset_left = 61.0
+offset_top = 176.0
+offset_right = 77.0
+offset_bottom = 184.0
+theme_override_styles/normal = SubResource("StyleBoxEmpty_7tuyn")
+text = "00"
+
+[node name="Player2" type="Label" parent="." unique_id=829663832]
+layout_mode = 0
+offset_left = 181.0
+offset_top = 176.0
+offset_right = 197.0
+offset_bottom = 184.0
+theme_override_styles/normal = SubResource("StyleBoxEmpty_7tuyn")
+text = "00"
