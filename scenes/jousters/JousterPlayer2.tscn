@@ -2,7 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://d03fcck24wj8j" path="res://scenes/jousters/JousterBase.tscn" id="1_32k0t"]
 [ext_resource type="Script" uid="uid://cbyae6aq223ul" path="res://scripts/PlayerController.cs" id="2_e7ixl"]
-[ext_resource type="SpriteFrames" uid="uid://bsv5aj3hvn2a0" path="res://resources/sprites/jouster_player_c.tres" id="3_unhgn"]
+[ext_resource type="SpriteFrames" uid="uid://bsv5aj3hvn2a0" path="res://resources/sprites/player_joust_c.tres" id="3_unhgn"]
 
 [node name="JousterPlayer2" unique_id=368579454 instance=ExtResource("1_32k0t")]
 

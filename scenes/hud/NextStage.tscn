@@ -1,0 +1,53 @@
+[gd_scene format=3 uid="uid://iuj8hq4c51do"]
+
+[ext_resource type="Theme" uid="uid://dtbos068khwld" path="res://theme/menu_theme.tres" id="1_y3x5w"]
+[ext_resource type="Script" uid="uid://54k5q8fpvhj1" path="res://scripts/hud/NextStage.cs" id="2_dqj4s"]
+[ext_resource type="SpriteFrames" uid="uid://b7b16oq6ubgq1" path="res://resources/sprites/arrow_next_stage.tres" id="3_3m0rt"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_xbw1n"]
+
+[node name="NextStage" type="Control" unique_id=1021109696]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_y3x5w")
+script = ExtResource("2_dqj4s")
+
+[node name="Label" type="Label" parent="." unique_id=1489732434]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 0.16
+anchor_right = 0.5
+anchor_bottom = 0.16
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/normal = SubResource("StyleBoxEmpty_xbw1n")
+text = "NEXT STAGE"
+
+[node name="ArrowR1" type="AnimatedSprite2D" parent="." unique_id=2017255377]
+position = Vector2(192, 31)
+sprite_frames = ExtResource("3_3m0rt")
+frame_progress = 0.94169545
+
+[node name="ArrowR2" type="AnimatedSprite2D" parent="." unique_id=1316347499]
+position = Vector2(216, 31)
+sprite_frames = ExtResource("3_3m0rt")
+frame_progress = 0.30733764
+
+[node name="ArrowL1" type="AnimatedSprite2D" parent="." unique_id=408714563]
+position = Vector2(64, 31)
+sprite_frames = ExtResource("3_3m0rt")
+frame_progress = 0.91885024
+flip_h = true
+flip_v = true
+
+[node name="ArrowL2" type="AnimatedSprite2D" parent="." unique_id=1695979799]
+position = Vector2(40, 31)
+sprite_frames = ExtResource("3_3m0rt")
+frame_progress = 0.5482248
+flip_h = true
+flip_v = true

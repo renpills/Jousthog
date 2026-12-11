@@ -1,6 +1,6 @@
-using System.Threading.Tasks;
 using Godot;
-using Jousting;
+
+namespace Jousting;
 
 public partial class Camera : Camera2D
 {
@@ -57,10 +57,10 @@ public partial class Camera : Camera2D
                 WrapAcrossScreen(body);
                 break;
             case State.AwaitExitRight:
-                StartCameraTween(1);
+                StartCameraTween(body, CreateTween(), 1);
                 break;
             case State.AwaitExitLeft:
-                StartCameraTween(-1);
+                StartCameraTween(body, CreateTween(), -1);
                 break;
             case State.Transitioning:
                 break;
@@ -78,16 +78,25 @@ public partial class Camera : Camera2D
         GD.Print($"Wrapped {node.Name} to {xpos * sign}.");
     }
 
-    private async void StartCameraTween(int direction)
+    private async void StartCameraTween(Node2D node, Tween tween, int direction)
     {
+        if (node is not Jouster jouster)
+        {
+            WrapAcrossScreen(node);
+            return;
+        }
+
+        Event.Trigger(Route.Stage_Leave, _currentStage);
+
+        jouster.Disable(affectVisibility: false);
+
         direction = Mathf.Sign(direction);
 
-        float target = GetViewportRect().Size.X * direction;
-        Vector2 targetPosition = new(target, GlobalPosition.Y);
+        float xposition = GlobalPosition.X + (GetViewportRect().Size.X * direction);
+        Vector2 targetPosition = new(xposition, GlobalPosition.Y);
 
-        Tween tween = CreateTween();
         tween.SetTrans(Tween.TransitionType.Linear);
-        tween.TweenProperty(this, "GlobalPosition", targetPosition, _transitionTime);
+        tween.TweenProperty(this, "global_position", targetPosition, _transitionTime);
 
         _gameState = State.Transitioning;
         
@@ -95,7 +104,10 @@ public partial class Camera : Camera2D
 
         _gameState = State.Jousting;
         _currentStage += direction;
-        Event.Trigger(Route.TransitionedToStage, _currentStage);
+
+        jouster.Enable();
+        
+        Event.Trigger(Route.Stage_Enter, _currentStage);
     }
 
 }

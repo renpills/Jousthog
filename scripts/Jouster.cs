@@ -42,6 +42,7 @@ public partial class Jouster : CharacterBody2D, IKillable
     [Export] private NodePath _spritePath = "AnimatedSprite2D";
     [Export] private NodePath _raycastDownPath = "RayCast2D_1";
     [Export] private NodePath _raycastForwardPath = "RayCast2D_2";
+    [Export] private NodePath _invulnerablePath = "Invulnerable";
 
     // Node references
     private CollisionShape2D _collider = null;
@@ -49,14 +50,16 @@ public partial class Jouster : CharacterBody2D, IKillable
     private AnimatedSprite2D _sprite = null;
     private RayCast2D _raycastDown = null;
     private RayCast2D _raycastForward = null;
+    private Timer _invulnerable = null;
 
     // Input variables
     public int WishDirection = 0;
     public bool WishFlapping = false;
 
     // State variables
-    public int Direction { get; private set; } = 1;
     public bool IsEnabled { get; private set; } = true;
+    public bool Invulnerable { get; private set; } = false;
+    public int Direction { get; private set; } = 1;
     private bool _canJump = false;
     private bool _isOnFloor = true;
     private bool _isLanding = false;
@@ -85,6 +88,22 @@ public partial class Jouster : CharacterBody2D, IKillable
     }
     #endregion
 
+    #region Invulnerable
+    public void SetInvulnerable(float seconds = 3f)
+    {
+        Invulnerable = true;
+        _invulnerable.Start(seconds);
+        _sprite.SetInstanceShaderParameter("active", true);
+    }
+
+    private void SetVulnerable()
+    {
+        Invulnerable = false;
+        _invulnerable.Stop();
+        _sprite.SetInstanceShaderParameter("active", false);
+    }
+    #endregion
+
     #region Lifecycle
     public override void _Ready()
     {
@@ -94,6 +113,7 @@ public partial class Jouster : CharacterBody2D, IKillable
         _sprite = GetNode<AnimatedSprite2D>(_spritePath);
         _raycastDown = GetNode<RayCast2D>(_raycastDownPath);
         _raycastForward = GetNode<RayCast2D>(_raycastForwardPath);
+        _invulnerable = GetNode<Timer>(_invulnerablePath);
 
         // Make rectangle shape unique to self
         _shape = new RectangleShape2D();
@@ -103,6 +123,10 @@ public partial class Jouster : CharacterBody2D, IKillable
         _raycastDown.AddException(this);
         _raycastForward.AddException(this);
         _raycastForward.AddException(this);
+
+        // Set invulnrable to false when timer finishes
+        _invulnerable.OneShot = true;
+        _invulnerable.Timeout += SetVulnerable;
 
         InitializeSpriteAnimation();
         InitializeCollisionShape();
@@ -212,7 +236,7 @@ public partial class Jouster : CharacterBody2D, IKillable
 
     private void Attack()
     {
-        if (_raycastForward.GetCollider() is not Jouster other || !other.IsEnabled)
+        if (_raycastForward.GetCollider() is not Jouster other || !other.IsEnabled || other.Invulnerable)
         {
             return;
         }

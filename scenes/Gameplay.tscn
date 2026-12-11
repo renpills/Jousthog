@@ -1,10 +1,16 @@
 [gd_scene format=3 uid="uid://bev31b44jfrni"]
 
 [ext_resource type="Script" uid="uid://dhjxx25cw0j7w" path="res://scripts/Gameplay.cs" id="1_75vxi"]
+[ext_resource type="Resource" uid="uid://ddiujjvb8701g" path="res://resources/game_configs/active_config.tres" id="2_4rwr5"]
 [ext_resource type="Script" uid="uid://b4axowedp6l7p" path="res://scripts/Camera.cs" id="2_5sdaa"]
 [ext_resource type="PackedScene" uid="uid://n18run1q625s" path="res://scenes/stages/Stage0.tscn" id="2_75vxi"]
 [ext_resource type="PackedScene" uid="uid://d3xmvhs24m6r0" path="res://scenes/menus/PauseMenu.tscn" id="2_jfxgp"]
 [ext_resource type="PackedScene" uid="uid://d4m7xi14cfxyt" path="res://scenes/menus/OptionsMenu.tscn" id="3_gnmmn"]
+[ext_resource type="PackedScene" uid="uid://iuj8hq4c51do" path="res://scenes/hud/NextStage.tscn" id="4_gnmmn"]
+[ext_resource type="PackedScene" uid="uid://nssxr1gl5yy2" path="res://scenes/stages/Stage1a.tscn" id="8_xbw1n"]
+[ext_resource type="PackedScene" uid="uid://c0s6axarxge8b" path="res://scenes/stages/Stage1b.tscn" id="9_hsn8a"]
+[ext_resource type="PackedScene" uid="uid://djr1m2rw750a5" path="res://scenes/stages/Stage2b.tscn" id="10_4j5yk"]
+[ext_resource type="PackedScene" uid="uid://cp5qetyeu0vbm" path="res://scenes/stages/Stage2a.tscn" id="11_l501g"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_bg3va"]
 size = Vector2(64, 224)
@@ -15,18 +21,23 @@ size = Vector2(512, 48)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_5sdaa"]
 size = Vector2(48, 224)
 
-[node name="Gameplay" type="Node2D" unique_id=1752682602]
+[node name="Gameplay" type="Node2D" unique_id=1752682602 node_paths=PackedStringArray("_stages")]
 script = ExtResource("1_75vxi")
+_config = ExtResource("2_4rwr5")
+_stages = [NodePath("Stage2b"), NodePath("Stage1b"), NodePath("Stage0"), NodePath("Stage1a"), NodePath("Stage2a")]
 
-[node name="MenuLayer" type="CanvasLayer" parent="." unique_id=690543807]
+[node name="Menu" type="CanvasLayer" parent="." unique_id=690543807]
 
-[node name="PauseMenu" parent="MenuLayer" unique_id=913099967 node_paths=PackedStringArray("_optionsMenu") instance=ExtResource("2_jfxgp")]
+[node name="PauseMenu" parent="Menu" unique_id=913099967 node_paths=PackedStringArray("_optionsMenu") instance=ExtResource("2_jfxgp")]
+visible = false
 _optionsMenu = NodePath("../OptionsMenu")
 
-[node name="OptionsMenu" parent="MenuLayer" unique_id=2000925398 instance=ExtResource("3_gnmmn")]
+[node name="OptionsMenu" parent="Menu" unique_id=2000925398 instance=ExtResource("3_gnmmn")]
 visible = false
 
-[node name="HudLayer" type="CanvasLayer" parent="." unique_id=1504387808]
+[node name="Hud" type="CanvasLayer" parent="." unique_id=1033714808]
+
+[node name="NextStage" parent="Hud" unique_id=1021109696 instance=ExtResource("4_gnmmn")]
 
 [node name="Camera" type="Camera2D" parent="." unique_id=34696004]
 position = Vector2(128, 96)
@@ -74,4 +85,16 @@ position = Vector2(232, 0)
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Camera/StaticBody2D_4" unique_id=1986333129]
 shape = SubResource("RectangleShape2D_5sdaa")
 
+[node name="Stage2b" parent="." unique_id=243599162 instance=ExtResource("10_4j5yk")]
+position = Vector2(-512, 0)
+
+[node name="Stage1b" parent="." unique_id=1070630243 instance=ExtResource("9_hsn8a")]
+position = Vector2(-256, 0)
+
 [node name="Stage0" parent="." unique_id=517530557 instance=ExtResource("2_75vxi")]
+
+[node name="Stage1a" parent="." unique_id=2084688115 instance=ExtResource("8_xbw1n")]
+position = Vector2(256, 0)
+
+[node name="Stage2a" parent="." unique_id=1923989018 instance=ExtResource("11_l501g")]
+position = Vector2(512, 0)

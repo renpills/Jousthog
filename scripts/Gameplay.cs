@@ -1,4 +1,5 @@
 using Godot;
+using Godot.Collections;
 
 namespace Jousting;
 
@@ -11,23 +12,30 @@ public partial class Gameplay : Node2D
 
     [Export] private GameConfig _config = null;
 
+    [Export] private Array<Stage> _stages = [];
+
+    private int _centerStage = 0;
+    private int _stagePosition = 0;
+
     private Jouster _player1 = null;
     private Jouster _player2 = null;
-
-
-    [ExportGroup("Node Paths")]
-    [Export] private NodePath _stage0Path = "Stage0";
-
-    private Stage _stage0;
 
     public override void _EnterTree()
     {
         _config ??= new();
+
+        Event.Listen(Route.Stage_Enter, Callable.From<int>(On_Stage_Enter));
     }
 
     public override void _Ready()
     {
-        _stage0 = GetNode<Stage>(_stage0Path);
+        if (_stages.Count % 2 == 0 || _stages.Count <= 2)
+        {
+            GD.PushError("Invalid array of stages. The number of stages must be greater than 2 and equal to an odd number.");
+            return;
+        }
+
+        _centerStage = (_stages.Count + 1) / 2;
 
         _player1 = _player1Scene.Instantiate<Jouster>();
         _player2 = _player2Scene.Instantiate<Jouster>();
@@ -35,14 +43,48 @@ public partial class Gameplay : Node2D
         _player1.Died += () => Event.Trigger(Route.Player1_Died);
         _player2.Died += () => Event.Trigger(Route.Player2_Died);
         
-        _player1.GlobalPosition = _stage0.Player1Spawnpoint.GlobalPosition;
-        _player2.GlobalPosition = _stage0.Player2Spawnpoint.GlobalPosition;
-
-        _player1.SetDirection(1);
-        _player2.SetDirection(-1);
+        SpawnPlayer(_player1, _stages[_centerStage].Player1Spawnpoint.GlobalPosition, 1);
+        SpawnPlayer(_player2, _stages[_centerStage].Player2Spawnpoint.GlobalPosition, -1);
 
         AddChild(_player1);
         AddChild(_player2);
+    }
+
+    public override void _ExitTree()
+    {
+        Event.Forget(Route.Stage_Enter, Callable.From<int>(On_Stage_Enter));
+    }
+
+    private void On_Stage_Enter(int position)
+    {
+        int stage = _centerStage - position;
+        if (_stagePosition == position)
+        {
+            GD.PushError("Tried entering the stage we are already in.");
+            return;
+        }
+        else if (_stagePosition > position)
+        {
+            // Going to the right
+            // Player 2 died
+            SpawnPlayer(_player2, _stages[stage].Player2Spawnpoint.GlobalPosition, -1);
+        }
+        else if (_stagePosition < position)
+        {
+            // Going to the left
+            // Player 1 died
+            SpawnPlayer(_player1, _stages[stage].Player1Spawnpoint.GlobalPosition, 1);
+        }
+
+        _stagePosition = position;
+    }
+
+    private static void SpawnPlayer(Jouster player, Vector2 spawnpoint, int direction)
+    {
+        player.GlobalPosition = spawnpoint;
+        player.SetDirection(direction);
+        player.SetInvulnerable();
+        player.Enable();
     }
 
 }

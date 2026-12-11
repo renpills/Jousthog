@@ -6,30 +6,46 @@
 [ext_resource type="Script" uid="uid://dcpypmeux8tg" path="res://scripts/menus/components/RebindButton.cs" id="4_rf3ep"]
 
 [node name="OptionsMenu" type="MarginContainer" unique_id=2000925398]
-anchors_preset = 15
+anchors_preset = -1
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 theme = ExtResource("1_dfv8g")
 script = ExtResource("2_iy18p")
+_resolutionScalePath = NodePath("Settings/ResolutionScale/HBoxContainer/OptionButton")
+_soundVolumePath = NodePath("Settings/SoundVolume/Panel/Container/HSlider")
+_musicVolumePath = NodePath("Settings/MusicVolume/Panel/Container/HSlider")
 
 [node name="Settings" type="VBoxContainer" parent="." unique_id=2092726533]
 layout_mode = 2
 alignment = 1
 
+[node name="Label" type="Label" parent="Settings" unique_id=450735413]
+layout_mode = 2
+size_flags_horizontal = 4
+text = "-Settings-"
+horizontal_alignment = 1
+
+[node name="Spacer" type="Control" parent="Settings" unique_id=408359476]
+custom_minimum_size = Vector2(0, 16)
+layout_mode = 2
+
 [node name="ResolutionScale" type="HBoxContainer" parent="Settings" unique_id=173135691]
 layout_mode = 2
+alignment = 2
 
 [node name="Label" type="Label" parent="Settings/ResolutionScale" unique_id=2025562903]
-custom_minimum_size = Vector2(128, 0)
 layout_mode = 2
-size_flags_horizontal = 3
 text = "Resolution Scale"
-horizontal_alignment = 2
 vertical_alignment = 1
 
-[node name="OptionButton" type="OptionButton" parent="Settings/ResolutionScale" unique_id=2021979699]
+[node name="HBoxContainer" type="HBoxContainer" parent="Settings/ResolutionScale" unique_id=1510371477]
+custom_minimum_size = Vector2(116, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="OptionButton" type="OptionButton" parent="Settings/ResolutionScale/HBoxContainer" unique_id=2021979699]
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
@@ -48,7 +64,7 @@ popup/item_4/id = 4
 popup/item_5/text = "6x"
 popup/item_5/id = 5
 
-[node name="Control" type="Control" parent="Settings/ResolutionScale" unique_id=955873556]
+[node name="Control" type="Control" parent="Settings/ResolutionScale/HBoxContainer" unique_id=955873556]
 layout_mode = 2
 size_flags_horizontal = 3
 
@@ -60,22 +76,30 @@ layout_mode = 2
 layout_mode = 2
 
 [node name="Label" type="Label" parent="Settings/SoundVolume" unique_id=1565629472]
-custom_minimum_size = Vector2(128, 0)
 layout_mode = 2
-size_flags_horizontal = 3
+size_flags_horizontal = 10
 text = "Sound Volume"
 horizontal_alignment = 2
 vertical_alignment = 1
 
-[node name="HSlider" type="HSlider" parent="Settings/SoundVolume" unique_id=808145922]
+[node name="Panel" type="PanelContainer" parent="Settings/SoundVolume" unique_id=1455379176]
+custom_minimum_size = Vector2(116, 0)
+layout_mode = 2
+
+[node name="Container" type="HBoxContainer" parent="Settings/SoundVolume/Panel" unique_id=964781162]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="HSlider" type="HSlider" parent="Settings/SoundVolume/Panel/Container" unique_id=808145922]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 4
 
-[node name="SliderLabel" type="Label" parent="Settings/SoundVolume" unique_id=403313705]
-custom_minimum_size = Vector2(16, 0)
+[node name="SliderLabel" type="Label" parent="Settings/SoundVolume/Panel/Container" unique_id=403313705]
+custom_minimum_size = Vector2(20, 0)
 layout_mode = 2
 text = "0"
+horizontal_alignment = 2
 script = ExtResource("2_dfv8g")
 metadata/_custom_type_script = "uid://bx4uqjekk6c1j"
 
@@ -83,22 +107,29 @@ metadata/_custom_type_script = "uid://bx4uqjekk6c1j"
 layout_mode = 2
 
 [node name="Label" type="Label" parent="Settings/MusicVolume" unique_id=64704357]
-custom_minimum_size = Vector2(128, 0)
 layout_mode = 2
-size_flags_horizontal = 3
+size_flags_horizontal = 10
 text = "Music Volume"
-horizontal_alignment = 2
 vertical_alignment = 1
 
-[node name="HSlider" type="HSlider" parent="Settings/MusicVolume" unique_id=1724195558]
+[node name="Panel" type="PanelContainer" parent="Settings/MusicVolume" unique_id=649555447]
+custom_minimum_size = Vector2(116, 0)
+layout_mode = 2
+
+[node name="Container" type="HBoxContainer" parent="Settings/MusicVolume/Panel" unique_id=2126367394]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="HSlider" type="HSlider" parent="Settings/MusicVolume/Panel/Container" unique_id=1724195558]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 4
 
-[node name="SliderLabel" type="Label" parent="Settings/MusicVolume" unique_id=182775249]
-custom_minimum_size = Vector2(16, 0)
+[node name="SliderLabel" type="Label" parent="Settings/MusicVolume/Panel/Container" unique_id=182775249]
+custom_minimum_size = Vector2(20, 0)
 layout_mode = 2
 text = "0"
+horizontal_alignment = 2
 script = ExtResource("2_dfv8g")
 metadata/_custom_type_script = "uid://bx4uqjekk6c1j"
 
@@ -130,8 +161,13 @@ visible = false
 layout_mode = 2
 alignment = 1
 
+[node name="Label_2" type="Label" parent="Rebinds" unique_id=1339987724]
+layout_mode = 2
+size_flags_horizontal = 4
+text = "-Controls-"
+
 [node name="InputDevice" type="OptionButton" parent="Rebinds" unique_id=2012238554]
-custom_minimum_size = Vector2(96, 0)
+custom_minimum_size = Vector2(84, 0)
 layout_mode = 2
 size_flags_horizontal = 4
 selected = 0
@@ -147,10 +183,11 @@ layout_mode = 2
 
 [node name="Player1_Right" type="HBoxContainer" parent="Rebinds" unique_id=877467601]
 layout_mode = 2
+theme_override_constants/separation = 8
 
 [node name="Label" type="Label" parent="Rebinds/Player1_Right" unique_id=506228945]
 layout_mode = 2
-text = "Player 1 Right "
+text = "Player 1 Right"
 vertical_alignment = 1
 
 [node name="RebindButton" type="Button" parent="Rebinds/Player1_Right" unique_id=2032684048]
@@ -162,10 +199,11 @@ metadata/_custom_type_script = "uid://dcpypmeux8tg"
 
 [node name="Player1_Left" type="HBoxContainer" parent="Rebinds" unique_id=613707183]
 layout_mode = 2
+theme_override_constants/separation = 8
 
 [node name="Label" type="Label" parent="Rebinds/Player1_Left" unique_id=753878862]
 layout_mode = 2
-text = "Player 1  Left "
+text = "Player 1  Left"
 vertical_alignment = 1
 
 [node name="RebindButton" type="Button" parent="Rebinds/Player1_Left" unique_id=380498442]
@@ -177,10 +215,11 @@ metadata/_custom_type_script = "uid://dcpypmeux8tg"
 
 [node name="Player1_Flap" type="HBoxContainer" parent="Rebinds" unique_id=495037804]
 layout_mode = 2
+theme_override_constants/separation = 8
 
 [node name="Label" type="Label" parent="Rebinds/Player1_Flap" unique_id=1748025032]
 layout_mode = 2
-text = "Player 1  Flap "
+text = "Player 1  Flap"
 vertical_alignment = 1
 
 [node name="RebindButton" type="Button" parent="Rebinds/Player1_Flap" unique_id=593214472]
@@ -196,10 +235,11 @@ layout_mode = 2
 
 [node name="Player2_Right" type="HBoxContainer" parent="Rebinds" unique_id=1760937703]
 layout_mode = 2
+theme_override_constants/separation = 8
 
 [node name="Label" type="Label" parent="Rebinds/Player2_Right" unique_id=1390653427]
 layout_mode = 2
-text = "Player 2 Right "
+text = "Player 2 Right"
 vertical_alignment = 1
 
 [node name="RebindButton" type="Button" parent="Rebinds/Player2_Right" unique_id=1137306099]
@@ -211,10 +251,11 @@ metadata/_custom_type_script = "uid://dcpypmeux8tg"
 
 [node name="Player2_Left" type="HBoxContainer" parent="Rebinds" unique_id=504880679]
 layout_mode = 2
+theme_override_constants/separation = 8
 
 [node name="Label" type="Label" parent="Rebinds/Player2_Left" unique_id=1975369264]
 layout_mode = 2
-text = "Player 2  Left "
+text = "Player 2  Left"
 vertical_alignment = 1
 
 [node name="RebindButton" type="Button" parent="Rebinds/Player2_Left" unique_id=1018304767]
@@ -226,10 +267,11 @@ metadata/_custom_type_script = "uid://dcpypmeux8tg"
 
 [node name="Player2_Flap" type="HBoxContainer" parent="Rebinds" unique_id=465208101]
 layout_mode = 2
+theme_override_constants/separation = 8
 
 [node name="Label" type="Label" parent="Rebinds/Player2_Flap" unique_id=1085486847]
 layout_mode = 2
-text = "Player 2  Flap "
+text = "Player 2  Flap"
 vertical_alignment = 1
 
 [node name="RebindButton" type="Button" parent="Rebinds/Player2_Flap" unique_id=1831434069]

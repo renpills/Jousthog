@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://btwfup3eeqvn0"
-path="res://.godot/imported/jouster_enemy_r.png-a005f87f2c23f8c107c023b2885ede82.ctex"
+path="res://.godot/imported/enemy_joust_r.png-5784de48fa69c21cda63c3fb6ad3911f.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://textures/jouster_enemy_r.png"
-dest_files=["res://.godot/imported/jouster_enemy_r.png-a005f87f2c23f8c107c023b2885ede82.ctex"]
+source_file="res://textures/enemy_joust_r.png"
+dest_files=["res://.godot/imported/enemy_joust_r.png-5784de48fa69c21cda63c3fb6ad3911f.ctex"]
 
 [params]
 

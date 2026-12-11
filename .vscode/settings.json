@@ -1,0 +1,8 @@
+{
+    "files.exclude": {
+        "**/.godot": true,
+        "**/.gdignore": true,
+        "**/*.import": true,
+        "**/*.uid": true,
+    }
+}

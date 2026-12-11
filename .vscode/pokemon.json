@@ -1,0 +1,34 @@
+[
+    {
+        "color": "default",
+        "type": "aipom",
+        "size": "medium",
+        "name": "AiAi",
+        "generation": "gen2",
+        "originalSpriteSize": 32
+    },
+    {
+        "color": "default",
+        "type": "duosion",
+        "size": "medium",
+        "name": "Duosis",
+        "generation": "gen5",
+        "originalSpriteSize": 32
+    },
+    {
+        "color": "default",
+        "type": "cyndaquil",
+        "size": "medium",
+        "name": "Exbo",
+        "generation": "gen2",
+        "originalSpriteSize": 32
+    },
+    {
+        "color": "default",
+        "type": "larvitar",
+        "size": "medium",
+        "name": "Clover",
+        "generation": "gen2",
+        "originalSpriteSize": 32
+    }
+]

@@ -13,9 +13,9 @@ public partial class OptionsMenu : Control
     [Export] private NodePath _rebindsPath = "Rebinds";
 
     [ExportSubgroup("Settings")]
-    [Export] private NodePath _resolutionScalePath = "Settings/ResolutionScale/OptionButton";
-    [Export] private NodePath _soundVolumePath = "Settings/SoundVolume/HSlider";
-    [Export] private NodePath _musicVolumePath = "Settings/MusicVolume/HSlider";
+    [Export] private NodePath _resolutionScalePath = "Settings/ResolutionScale/HBoxContainer/OptionButton";
+    [Export] private NodePath _soundVolumePath = "Settings/SoundVolume/Panel/Container/HSlider";
+    [Export] private NodePath _musicVolumePath = "Settings/MusicVolume/Panel/Container/HSlider";
     [Export] private NodePath _rebindInputsPath = "Settings/RebindInputs";
     [Export] private NodePath _saveAndReturnPath = "Settings/SaveAndReturn";
     [Export] private NodePath _setToDefaultsPath = "Settings/SetToDefaults";

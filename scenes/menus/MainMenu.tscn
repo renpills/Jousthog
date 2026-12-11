@@ -4,6 +4,13 @@
 [ext_resource type="Script" uid="uid://bph2sqq1fevk0" path="res://scripts/menus/MainMenu.cs" id="2_6tlib"]
 [ext_resource type="FontFile" uid="uid://bt62u8xurfa30" path="res://theme/fonts/NicerNightie.ttf" id="3_ldf1p"]
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ldf1p"]
+content_margin_left = 4.0
+content_margin_top = 2.0
+content_margin_right = 2.0
+content_margin_bottom = 0.0
+bg_color = Color(0, 0, 0, 1)
+
 [sub_resource type="LabelSettings" id="LabelSettings_bg3va"]
 font = ExtResource("3_ldf1p")
 font_size = 48
@@ -17,47 +24,81 @@ grow_horizontal = 2
 grow_vertical = 2
 theme = ExtResource("1_bqojv")
 script = ExtResource("2_6tlib")
+_startPath = NodePath("Container/MenuButtons/Multiplayer")
+_optionsPath = NodePath("Container/MenuButtons/Options")
+_howToPlayPath = NodePath("Container/MenuButtons/SinglePlayer")
+_quitPath = NodePath("Container/MenuButtons/QuitGame")
 
-[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1686272094]
+[node name="Container" type="VBoxContainer" parent="." unique_id=1670614743]
 layout_mode = 1
 anchors_preset = -1
 anchor_left = 0.5
-anchor_top = 0.5
+anchor_top = 0.2
 anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -48.0
-offset_top = -27.0
-offset_right = 48.0
-offset_bottom = 27.0
+anchor_bottom = 0.2
 grow_horizontal = 2
-grow_vertical = 2
 
-[node name="Label" type="Label" parent="VBoxContainer" unique_id=1580543266]
+[node name="Title" type="Label" parent="Container" unique_id=1580543266]
 layout_mode = 2
-text = "Jousting"
+theme_override_styles/normal = SubResource("StyleBoxFlat_ldf1p")
+text = "Jousthog"
 label_settings = SubResource("LabelSettings_bg3va")
-horizontal_alignment = 1
 
-[node name="Control" type="Control" parent="VBoxContainer" unique_id=1569665645]
-custom_minimum_size = Vector2(0, 16)
+[node name="Spacer" type="Control" parent="Container" unique_id=1569665645]
+custom_minimum_size = Vector2(0, 8)
 layout_mode = 2
 
-[node name="StartGame" type="Button" parent="VBoxContainer" unique_id=1126606417]
+[node name="MenuButtons" type="VBoxContainer" parent="Container" unique_id=1686272094]
+layout_mode = 2
+
+[node name="SinglePlayer" type="Button" parent="Container/MenuButtons" unique_id=1441335123]
 layout_mode = 2
 size_flags_horizontal = 4
-text = "Start game"
+text = "Single player"
 
-[node name="Options" type="Button" parent="VBoxContainer" unique_id=944020176]
+[node name="Multiplayer" type="Button" parent="Container/MenuButtons" unique_id=1126606417]
+layout_mode = 2
+size_flags_horizontal = 4
+text = "Multiplayer"
+
+[node name="Options" type="Button" parent="Container/MenuButtons" unique_id=944020176]
 layout_mode = 2
 size_flags_horizontal = 4
 text = "Options"
 
-[node name="HowToPlay" type="Button" parent="VBoxContainer" unique_id=1441335123]
+[node name="Spacer" type="Control" parent="Container/MenuButtons" unique_id=1060738660]
+custom_minimum_size = Vector2(0, 8)
 layout_mode = 2
-size_flags_horizontal = 4
-text = "How to play"
 
-[node name="QuitGame" type="Button" parent="VBoxContainer" unique_id=781214696]
+[node name="QuitGame" type="Button" parent="Container/MenuButtons" unique_id=781214696]
 layout_mode = 2
 size_flags_horizontal = 4
 text = "Quit game"
+
+[node name="PlayerSetup" type="VBoxContainer" parent="Container" unique_id=791678046]
+visible = false
+layout_mode = 2
+
+[node name="PlayerVsCpu" type="Button" parent="Container/PlayerSetup" unique_id=1722736101]
+layout_mode = 2
+size_flags_horizontal = 4
+text = "Player 1 vs. CPU"
+
+[node name="CpuVsPlayer" type="Button" parent="Container/PlayerSetup" unique_id=1849979179]
+layout_mode = 2
+size_flags_horizontal = 4
+text = "CPU vs. Player 2"
+
+[node name="CpuVsCpu" type="Button" parent="Container/PlayerSetup" unique_id=508851881]
+layout_mode = 2
+size_flags_horizontal = 4
+text = "CPU vs. CPU"
+
+[node name="Spacer" type="Control" parent="Container/PlayerSetup" unique_id=1167139039]
+custom_minimum_size = Vector2(0, 8)
+layout_mode = 2
+
+[node name="GoBack" type="Button" parent="Container/PlayerSetup" unique_id=876735522]
+layout_mode = 2
+size_flags_horizontal = 4
+text = "Go back"

@@ -1,10 +1,16 @@
 [gd_scene format=3 uid="uid://d03fcck24wj8j"]
 
 [ext_resource type="Script" uid="uid://h16j230qrhn8" path="res://scripts/Jouster.cs" id="1_6etss"]
-[ext_resource type="SpriteFrames" uid="uid://d3by14uulox24" path="res://resources/sprites/jouster_enemy_w.tres" id="2_xr8cj"]
+[ext_resource type="Shader" uid="uid://b3erhyeovbt1m" path="res://shaders/sprite_blink.gdshader" id="2_r0qp7"]
+[ext_resource type="SpriteFrames" uid="uid://d3by14uulox24" path="res://resources/sprites/enemy_joust_w.tres" id="2_xr8cj"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_bg3va"]
 size = Vector2(8, 24)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_aut8v"]
+shader = ExtResource("2_r0qp7")
+shader_parameter/active = false
+shader_parameter/speed = 2.0
 
 [node name="JousterBase" type="CharacterBody2D" unique_id=368579454]
 collision_layer = 2
@@ -14,8 +20,9 @@ script = ExtResource("1_6etss")
 shape = SubResource("RectangleShape2D_bg3va")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=53577229]
+material = SubResource("ShaderMaterial_aut8v")
 sprite_frames = ExtResource("2_xr8cj")
-animation = &"grounded"
+animation = &"airborne"
 
 [node name="RayCast2D_1" type="RayCast2D" parent="." unique_id=1207799993]
 target_position = Vector2(0, 12)
@@ -24,3 +31,5 @@ target_position = Vector2(0, 12)
 position = Vector2(0, -6)
 target_position = Vector2(8, 0)
 collision_mask = 2
+
+[node name="Invulnerable" type="Timer" parent="." unique_id=705294650]

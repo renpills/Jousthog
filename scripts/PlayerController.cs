@@ -25,7 +25,7 @@ public partial class PlayerController : Node
     public override void _Input(InputEvent @event)
     {
         if (IsInputEventEscape(@event) || IsInputEventStart(@event))
-            Event.Trigger(Route.GamePaused);
+            Event.Trigger(Route.Game_Paused);
     }
 
     private static bool IsInputEventEscape(InputEvent evt)

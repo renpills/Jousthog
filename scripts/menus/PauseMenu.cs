@@ -17,7 +17,7 @@ public partial class PauseMenu : Control
 
     public override void _EnterTree()
     {
-        Event.Listen(Route.GamePaused, Callable.From(GamePaused));
+        Event.Listen(Route.Game_Paused, Callable.From(GamePaused));
     }
 
     public override void _Ready()
@@ -41,7 +41,7 @@ public partial class PauseMenu : Control
 
     public override void _ExitTree()
     {
-        Event.Forget(Route.GamePaused, Callable.From(GamePaused));
+        Event.Forget(Route.Game_Paused, Callable.From(GamePaused));
     }
 
     private void GamePaused()
@@ -55,6 +55,7 @@ public partial class PauseMenu : Control
     {
         Visible = false;
         GetTree().Paused = false;
+        Event.Trigger(Route.Game_Resumed);
     }
 
     private void PressedOptions()
