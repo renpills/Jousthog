@@ -22,6 +22,9 @@ public partial class KillCounter : Control
 
     public override void _Ready()
     {
+        _player1Label = GetNode<Label>(_player1LabelPath);
+        _player2Label = GetNode<Label>(_player2LabelPath);
+
         _player1KillCount = 0;
         _player2KillCount = 0;
     }
@@ -35,13 +38,13 @@ public partial class KillCounter : Control
     private void On_Player1_GotKill()
     {
         _player1KillCount++;
-        _player1Label.Text = _player1KillCount.ToString("00");
+        _player1Label.Text = _player1KillCount.ToString("D2");
     }
 
     private void On_Player2_GotKill()
     {
         _player2KillCount++;
-        _player2Label.Text = _player2KillCount.ToString("00");
+        _player2Label.Text = _player2KillCount.ToString("D2");
     }
 
 }

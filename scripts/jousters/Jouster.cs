@@ -1,3 +1,4 @@
+using System.Linq;
 using Godot;
 
 namespace Jousting;
@@ -41,8 +42,8 @@ public partial class Jouster : CharacterBody2D, IKillable
     [ExportGroup("Node Paths")]
     [Export] private NodePath _colliderPath = "CollisionShape2D";
     [Export] private NodePath _spritePath = "AnimatedSprite2D";
-    [Export] private NodePath _raycastDownPath = "RayCast2D_1";
-    [Export] private NodePath _raycastForwardPath = "RayCast2D_2";
+    [Export] private NodePath _raycastDownPath = "RayCast2D";
+    [Export] private NodePath _attackHitboxPath = "Area2D";
     [Export] private NodePath _invulnerablePath = "Invulnerable";
 
     // Node references
@@ -51,7 +52,7 @@ public partial class Jouster : CharacterBody2D, IKillable
     private AnimatedSprite2D _sprite = null;
     private ShaderMaterial _shader = null;
     private RayCast2D _raycastDown = null;
-    private RayCast2D _raycastForward = null;
+    private Area2D _attackHitbox = null;
     private Timer _invulnerable = null;
 
     // Input variables
@@ -114,7 +115,7 @@ public partial class Jouster : CharacterBody2D, IKillable
         _sprite = GetNode<AnimatedSprite2D>(_spritePath);
         _shader = _sprite.Material as ShaderMaterial;
         _raycastDown = GetNode<RayCast2D>(_raycastDownPath);
-        _raycastForward = GetNode<RayCast2D>(_raycastForwardPath);
+        _attackHitbox = GetNode<Area2D>(_attackHitboxPath);
         _invulnerable = GetNode<Timer>(_invulnerablePath);
 
         // Make rectangle shape unique to self
@@ -123,8 +124,6 @@ public partial class Jouster : CharacterBody2D, IKillable
 
         // Exclude self from the raycasts
         _raycastDown.AddException(this);
-        _raycastForward.AddException(this);
-        _raycastForward.AddException(this);
 
         // Set invulnrable to false when timer finishes
         _invulnerable.OneShot = true;
@@ -161,8 +160,6 @@ public partial class Jouster : CharacterBody2D, IKillable
 
     private void ForcePhysicsUpdate()
     {
-        _raycastForward.ForceRaycastUpdate();
-        _raycastForward.ForceRaycastUpdate();
         _raycastDown.ForceRaycastUpdate();
 
         _velocity = Velocity;
@@ -174,15 +171,13 @@ public partial class Jouster : CharacterBody2D, IKillable
     #region Movement
     public void SetDirection(int direction)
     {
-        if (WishDirection == 0)
+        if (direction == 0)
             return;
 
         Direction = direction;
         _sprite.FlipH = direction < 0;
 
-        Vector2 raycastTargetPosition = 8 * direction * Vector2.Right;
-        _raycastForward.TargetPosition = raycastTargetPosition;
-        _raycastForward.TargetPosition = raycastTargetPosition;
+        _attackHitbox.Position = new Vector2(6 * direction, -6);
     }
 
     private void Accelerate()
@@ -246,12 +241,23 @@ public partial class Jouster : CharacterBody2D, IKillable
 
     private void Attack()
     {
-        if (_raycastForward.GetCollider() is not Jouster other || !other.IsEnabled || other.Invulnerable)
+        var bodies = _attackHitbox.GetOverlappingBodies();
+        Jouster other = null;
+        foreach (Node2D body in bodies)
+        {
+            if (body is Jouster jouster && jouster != this)
+            {
+                other = jouster;
+                break;
+            }
+        }
+
+        if (other == null || !other.IsEnabled || other.Invulnerable)
         {
             return;
         }
         
-        if (_velocity.X * Direction < _maximumSpeed / 2f)
+        if (_velocity.X * Direction < _maximumSpeed / 5f)
         {
             ApplyClankForce();
             return;

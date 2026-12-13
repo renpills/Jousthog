@@ -1,6 +1,7 @@
 [gd_scene format=4 uid="uid://bgbh8yyh3ta1l"]
 
 [ext_resource type="PackedScene" uid="uid://de48jg1f5lv2k" path="res://scenes/menus/MainMenu.tscn" id="1_2sdm5"]
+[ext_resource type="Resource" uid="uid://ddiujjvb8701g" path="res://resources/game_configs/active_config.tres" id="2_iyajp"]
 [ext_resource type="TileSet" uid="uid://btewxfcfh5mls" path="res://resources/tilesets/stage_tileset.tres" id="3_2sdm5"]
 [ext_resource type="PackedScene" uid="uid://d4m7xi14cfxyt" path="res://scenes/menus/OptionsMenu.tscn" id="3_aa56r"]
 
@@ -9,6 +10,7 @@
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=631107394]
 
 [node name="MainMenu" parent="CanvasLayer" unique_id=1229770456 node_paths=PackedStringArray("_optionsMenu") instance=ExtResource("1_2sdm5")]
+_gameConfig = ExtResource("2_iyajp")
 _optionsMenu = NodePath("../OptionsMenu")
 
 [node name="OptionsMenu" parent="CanvasLayer" unique_id=2000925398 instance=ExtResource("3_aa56r")]

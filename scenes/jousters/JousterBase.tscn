@@ -13,6 +13,9 @@ shader = ExtResource("2_r0qp7")
 shader_parameter/active = false
 shader_parameter/speed = 2.0
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_7tuyn"]
+size = Vector2(4, 8)
+
 [node name="JousterBase" type="CharacterBody2D" unique_id=368579454]
 collision_layer = 2
 script = ExtResource("1_6etss")
@@ -24,12 +27,16 @@ shape = SubResource("RectangleShape2D_bg3va")
 material = SubResource("ShaderMaterial_aut8v")
 sprite_frames = ExtResource("2_xr8cj")
 
-[node name="RayCast2D_1" type="RayCast2D" parent="." unique_id=1207799993]
+[node name="RayCast2D" type="RayCast2D" parent="." unique_id=1207799993]
 target_position = Vector2(0, 12)
 
-[node name="RayCast2D_2" type="RayCast2D" parent="." unique_id=629245924]
-position = Vector2(0, -6)
-target_position = Vector2(8, 0)
+[node name="Area2D" type="Area2D" parent="." unique_id=1760754155]
+position = Vector2(6, -6)
+collision_layer = 0
 collision_mask = 2
+monitorable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1283933172]
+shape = SubResource("RectangleShape2D_7tuyn")
 
 [node name="Invulnerable" type="Timer" parent="." unique_id=705294650]

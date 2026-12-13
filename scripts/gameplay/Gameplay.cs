@@ -109,6 +109,7 @@ public partial class Gameplay : Node2D
     {
         player.Visible = true;
         player.GlobalPosition = spawnpoint;
+        player.Velocity = Vector2.Zero;
         player.SetDirection(direction);
         player.SetInvulnerable(invulnerable);
         player.Enable();
@@ -119,6 +120,7 @@ public partial class Gameplay : Node2D
         player.AtPodium = true;
         player.Visible = true;
         player.GlobalPosition = podium;
+        player.Velocity = Vector2.Zero;
         player.Enable();
     }
 

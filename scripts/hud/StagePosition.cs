@@ -22,6 +22,7 @@ public partial class StagePosition : Control
 
     public override void _Ready()
     {
+        _texture = GetNode<TextureRect>(_texturePath);
         _origin = _texture.Position;
     }
 
