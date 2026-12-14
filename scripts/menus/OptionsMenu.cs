@@ -111,22 +111,31 @@ public partial class OptionsMenu : Control
     }
     #endregion
 
+    #region Visibility
+    public void Open()
+    {
+        Visible = true;
+        _saveAndReturn.GrabFocus();
+    }
+    #endregion
+
     #region Rebinds Page
     private void OpenRebindsPage()
     {
-        _inputDevice.Selected = 0;
-
+        _inputDevice.Selected = 1;
         _settings.Visible = false;
         _rebinds.Visible = true;
+        _goBack.GrabFocus();
     }
 
     private void CloseRebindsPage()
     {
         foreach (RebindButton rebindButton in _rebindButtons)
             rebindButton.PushChanges();
-
+        
         _settings.Visible = true;
         _rebinds.Visible = false;
+        _rebindInputs.GrabFocus();
     }
     #endregion
 

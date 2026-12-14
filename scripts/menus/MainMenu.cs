@@ -67,14 +67,28 @@ public partial class MainMenu : Control
         _singleplayer.Disabled = true;
 
         if (_optionsMenu == null)
+        {
             _options.Disabled = true;
+        }
         else
-            _optionsMenu.Closed += Show;
+        {
+            _optionsMenu.Closed += () => {
+                Visible = true;
+                _options.GrabFocus();
+            };
+        }
         
         _playerVsCpu = GetNode<Button>(_playerVsCpuPath);
         _cpuVsPlayer = GetNode<Button>(_cpuVsPlayerPath);
         _cpuVsCpu = GetNode<Button>(_cpuVsCpuPath);
         _goBack = GetNode<Button>(_goBackPath);
+
+        _playerVsCpu.Pressed += PressedPlayerVsCpu;
+        _cpuVsPlayer.Pressed += PressedCpuVsPlayer;
+        _cpuVsCpu.Pressed += PressedCpuVsCpu;
+        _goBack.Pressed += PressedGoBack;
+
+        _multiplayer.GrabFocus();
     }
     #endregion
 
@@ -83,6 +97,7 @@ public partial class MainMenu : Control
     {
         _menuButtons.Visible = false;
         _playerSetup.Visible = true;
+        _playerVsCpu.GrabFocus();
     }
 
     private void PressedMultiplayer()
@@ -94,7 +109,7 @@ public partial class MainMenu : Control
     private void PressedOptions()
     {
         Visible = false;
-        _optionsMenu.Visible = true;
+        _optionsMenu.Open();
     }
 
     private void PressedQuitGame()
@@ -127,6 +142,7 @@ public partial class MainMenu : Control
     {
         _playerSetup.Visible = false;
         _menuButtons.Visible = true;
+        _singleplayer.GrabFocus();
     }
     #endregion
 

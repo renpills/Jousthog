@@ -38,9 +38,16 @@ public partial class PauseMenu : Control
         _forfeit.Pressed += PressedForfeit;
         
         if (_optionsMenu == null)
+        {
             _options.Disabled = true;
+        }
         else
-            _optionsMenu.Closed += Show;
+        {
+            _optionsMenu.Closed += () => {
+                Visible = true;
+                _options.GrabFocus();
+            };
+        }
     }
 
     public override void _ExitTree()
@@ -53,6 +60,7 @@ public partial class PauseMenu : Control
         GD.Print("Called paused from event bus");
         Visible = true;
         GetTree().Paused = true;
+        _resume.GrabFocus();
     }
 
     private void PressedResume()
@@ -65,7 +73,7 @@ public partial class PauseMenu : Control
     private void PressedOptions()
     {
         Visible = false;
-        _optionsMenu.Visible = true;
+        _optionsMenu.Open();
     }
 
     private void PressedRestart()

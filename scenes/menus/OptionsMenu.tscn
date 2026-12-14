@@ -13,9 +13,6 @@ grow_horizontal = 2
 grow_vertical = 2
 theme = ExtResource("1_dfv8g")
 script = ExtResource("2_iy18p")
-_resolutionScalePath = NodePath("Settings/ResolutionScale/HBoxContainer/OptionButton")
-_soundVolumePath = NodePath("Settings/SoundVolume/Panel/Container/HSlider")
-_musicVolumePath = NodePath("Settings/MusicVolume/Panel/Container/HSlider")
 
 [node name="Settings" type="VBoxContainer" parent="." unique_id=2092726533]
 layout_mode = 2
