@@ -30,7 +30,6 @@ The default control scheme:
 
 | Input action   | Keyboard input  | Gamepad input |
 |----------------|-----------------|---------------|
-|                |                 |               |
 | Player 1 Right | D key           | D-pad right   |
 | Player 1 Left  | A key           | D-pad left    |
 | Player 1 Flap  | W key           | A button      |
@@ -38,7 +37,6 @@ The default control scheme:
 | Player 2 Right | Right arrow key | D-pad right   |
 | Player 2 Left  | Left arrow key  | D-pad left    |
 | Player 2 Flap  | Up arrow key    | A button      |
-|                |                 |               |
 
 ## Software links
 
