@@ -9,10 +9,12 @@ public partial class PauseMenu : Control
     [ExportGroup("Node Paths")]
     [Export] private NodePath _resumePath = "VBoxContainer/Resume";
     [Export] private NodePath _optionsPath = "VBoxContainer/Options";
+    [Export] private NodePath _restartPath = "VBoxContainer/Restart";
     [Export] private NodePath _forfeitPath = "VBoxContainer/Forfeit";
 
     private Button _resume = null;
     private Button _options = null;
+    private Button _restart = null;
     private Button _forfeit = null;
 
     public override void _EnterTree()
@@ -27,10 +29,12 @@ public partial class PauseMenu : Control
 
         _resume = GetNode<Button>(_resumePath);
         _options = GetNode<Button>(_optionsPath);
+        _restart = GetNode<Button>(_restartPath);
         _forfeit = GetNode<Button>(_forfeitPath);
 
         _resume.Pressed += PressedResume;
         _options.Pressed += PressedOptions;
+        _restart.Pressed += PressedRestart;
         _forfeit.Pressed += PressedForfeit;
         
         if (_optionsMenu == null)

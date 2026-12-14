@@ -99,4 +99,4 @@ anchor_bottom = 0.84
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_styles/normal = SubResource("StyleBoxEmpty_2ou5a")
-text = "* press FLAP to runback"
+text = "* press FLAPx4 to runback"

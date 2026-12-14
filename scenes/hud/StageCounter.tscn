@@ -1,9 +1,9 @@
 [gd_scene format=3 uid="uid://b0l0v3v2xr31q"]
 
 [ext_resource type="Texture2D" uid="uid://bx74en8qbsxvg" path="res://textures/skull_icon.png" id="1_5dmxo"]
-[ext_resource type="Script" uid="uid://b6iyyvfdnsoqh" path="res://scripts/hud/StagePosition.cs" id="1_gxcbc"]
+[ext_resource type="Script" uid="uid://b6iyyvfdnsoqh" path="res://scripts/hud/StageCounter.cs" id="1_gxcbc"]
 
-[node name="StagePosition" type="Control" unique_id=1932953148]
+[node name="StageCounter" type="Control" unique_id=1932953148]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0

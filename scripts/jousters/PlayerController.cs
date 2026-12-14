@@ -11,6 +11,12 @@ public partial class PlayerController : Node
 
     private Jouster _jouster = null;
 
+    private const float _runbackDuration = 0.5f;
+    private float _runbackTimer = 0f;
+    private const int _runbackThreshold = 4;
+    private int _runbackCounter = 0;
+    private bool _runbackPressed = false;
+
     public override void _Ready()
     {
         _jouster = GetNode<Jouster>(_jousterPath);
@@ -21,6 +27,8 @@ public partial class PlayerController : Node
     {
         _jouster.WishDirection = GetDirection(); // left/right
         _jouster.WishFlapping = IsFlapPressed(); // up pressed
+
+        if (_jouster.AtPodium) HandleRunbackInput((float)delta);
     }
 
     public override void _Input(InputEvent @event)
@@ -68,6 +76,31 @@ public partial class PlayerController : Node
             case 2:
                 Event.Trigger(Route.Player2_GotKill);
                 break;
+        }
+    }
+
+    private void HandleRunbackInput(float delta)
+    {
+        if (!_jouster.AtPodium || !_jouster.IsEnabled)
+            return;
+
+        if (_runbackTimer > 0f)
+            _runbackTimer -= delta;
+        else if (_runbackCounter != 0)
+            _runbackCounter = 0;
+
+        string flapAction = $"player_{_playerIndex}_flap";
+        if (Input.IsActionJustReleased(flapAction))
+        {
+            GD.Print($"Runback incremented ({_runbackCounter})");
+            _runbackCounter += 1;
+            _runbackTimer = _runbackDuration;
+        }
+        
+        if (_runbackCounter >= _runbackThreshold)
+        {
+            GetTree().Paused = false;
+            GetTree().ChangeSceneToFile("uid://bev31b44jfrni");
         }
     }
 

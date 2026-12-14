@@ -2,7 +2,7 @@ using Godot;
 
 namespace Jousting;
 
-public partial class StagePosition : Control
+public partial class StageCounter : Control
 {
     [Export] private int _stagesOnEachSide = 2;
     [Export] private int _stepDistance = 16;
