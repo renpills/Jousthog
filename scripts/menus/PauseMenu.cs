@@ -64,6 +64,12 @@ public partial class PauseMenu : Control
         _optionsMenu.Visible = true;
     }
 
+    private void PressedRestart()
+    {
+        GetTree().Paused = false;
+        GetTree().ChangeSceneToFile("uid://bev31b44jfrni");
+    }
+
     private void PressedForfeit()
     {
         GetTree().Paused = false;

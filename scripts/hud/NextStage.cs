@@ -40,8 +40,9 @@ public partial class NextStage : Control
         _arrowL2 = GetNode<AnimatedSprite2D>(_arrowL2Path);
 
         SetVisibilityRight(false);
-        SetVisibilityLeft(false);
         StopAnimationRight();
+        
+        SetVisibilityLeft(false);
         StopAnimationLeft();
     }
 
@@ -62,10 +63,10 @@ public partial class NextStage : Control
         Visible = true;
         
         SetVisibilityRight(false);
-        PlayAnimationRight();
+        StopAnimationRight();
 
         SetVisibilityLeft(true);
-        StopAnimationLeft();
+        PlayAnimationLeft();
     }
 
     private void On_Player2_Died()
@@ -73,10 +74,10 @@ public partial class NextStage : Control
         Visible = true;
 
         SetVisibilityRight(true);
-        StopAnimationRight();
+        PlayAnimationRight();
 
         SetVisibilityLeft(false);
-        PlayAnimationLeft();
+        StopAnimationLeft();
     }
 
     private void On_Players_Died()

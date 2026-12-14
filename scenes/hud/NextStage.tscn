@@ -31,7 +31,8 @@ text = "NEXT STAGE"
 [node name="ArrowR1" type="AnimatedSprite2D" parent="." unique_id=2017255377]
 position = Vector2(192, 31)
 sprite_frames = ExtResource("3_3m0rt")
-frame_progress = 0.94169545
+frame = 1
+frame_progress = 0.73053163
 
 [node name="ArrowR2" type="AnimatedSprite2D" parent="." unique_id=1316347499]
 position = Vector2(216, 31)

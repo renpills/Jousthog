@@ -9,6 +9,7 @@
 [ext_resource type="PackedScene" uid="uid://iuj8hq4c51do" path="res://scenes/hud/NextStage.tscn" id="4_gnmmn"]
 [ext_resource type="PackedScene" uid="uid://dflt15dgdratj" path="res://scenes/hud/KillCounter.tscn" id="6_2hsy7"]
 [ext_resource type="PackedScene" uid="uid://b0l0v3v2xr31q" path="res://scenes/hud/StagePosition.tscn" id="7_jri1q"]
+[ext_resource type="PackedScene" uid="uid://ck5xc54bhv82u" path="res://scenes/hud/VictoryText.tscn" id="8_k0kx6"]
 [ext_resource type="PackedScene" uid="uid://nssxr1gl5yy2" path="res://scenes/stages/Stage1a.tscn" id="8_xbw1n"]
 [ext_resource type="PackedScene" uid="uid://l266xftwj0q1" path="res://scenes/stages/Podium.tscn" id="9_2hsy7"]
 [ext_resource type="PackedScene" uid="uid://c0s6axarxge8b" path="res://scenes/stages/Stage1b.tscn" id="9_hsn8a"]
@@ -48,9 +49,12 @@ visible = false
 
 [node name="NextStage" parent="Hud" unique_id=1021109696 instance=ExtResource("4_gnmmn")]
 
+[node name="StagePosition" parent="Hud" unique_id=1932953148 instance=ExtResource("7_jri1q")]
+
 [node name="KillCounter" parent="Hud" unique_id=711045739 instance=ExtResource("6_2hsy7")]
 
-[node name="StagePosition" parent="Hud" unique_id=1932953148 instance=ExtResource("7_jri1q")]
+[node name="VictoryText" parent="Hud" unique_id=821235480 node_paths=PackedStringArray("_killCounter") instance=ExtResource("8_k0kx6")]
+_killCounter = NodePath("../KillCounter")
 
 [node name="Camera" type="Camera2D" parent="." unique_id=34696004]
 position = Vector2(128, 96)

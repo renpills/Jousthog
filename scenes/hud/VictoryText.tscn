@@ -1,0 +1,102 @@
+[gd_scene format=3 uid="uid://ck5xc54bhv82u"]
+
+[ext_resource type="Theme" uid="uid://dtbos068khwld" path="res://theme/menu_theme.tres" id="1_b0jek"]
+[ext_resource type="Script" uid="uid://cfogrtyys541p" path="res://scripts/hud/VictoryText.cs" id="2_4cmv8"]
+[ext_resource type="Texture2D" uid="uid://bx74en8qbsxvg" path="res://textures/skull_icon.png" id="3_4cmv8"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_gyt51"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_bg3va"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_7tuyn"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_2ou5a"]
+
+[node name="VictoryText" type="Control" unique_id=821235480]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_b0jek")
+script = ExtResource("2_4cmv8")
+
+[node name="Container" type="VBoxContainer" parent="." unique_id=537502656]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 0.28
+anchor_right = 0.5
+anchor_bottom = 0.28
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Winner" type="Label" parent="Container" unique_id=1833910333]
+layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxEmpty_gyt51")
+text = "Player # wins!"
+
+[node name="Control" type="Control" parent="Container" unique_id=1542568013]
+custom_minimum_size = Vector2(0, 12)
+layout_mode = 2
+
+[node name="Score" type="Label" parent="Container" unique_id=2030220406]
+layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxEmpty_bg3va")
+text = "SCORE"
+horizontal_alignment = 1
+
+[node name="Player1" type="HBoxContainer" parent="Container" unique_id=467999602]
+layout_mode = 2
+theme_override_constants/separation = 8
+alignment = 1
+
+[node name="Name" type="Label" parent="Container/Player1" unique_id=737017938]
+layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxEmpty_bg3va")
+text = "P1"
+
+[node name="Kills" type="Label" parent="Container/Player1" unique_id=1030408712]
+layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxEmpty_bg3va")
+text = "00"
+
+[node name="Icon" type="TextureRect" parent="Container/Player1" unique_id=1624581665]
+layout_mode = 2
+texture = ExtResource("3_4cmv8")
+expand_mode = 3
+stretch_mode = 3
+
+[node name="Player2" type="HBoxContainer" parent="Container" unique_id=697991530]
+layout_mode = 2
+theme_override_constants/separation = 8
+alignment = 1
+
+[node name="Name" type="Label" parent="Container/Player2" unique_id=544568599]
+layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxEmpty_7tuyn")
+text = "P2"
+
+[node name="Kills" type="Label" parent="Container/Player2" unique_id=1733916427]
+layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxEmpty_7tuyn")
+text = "00"
+
+[node name="Icon" type="TextureRect" parent="Container/Player2" unique_id=1516530431]
+layout_mode = 2
+texture = ExtResource("3_4cmv8")
+expand_mode = 3
+stretch_mode = 3
+
+[node name="Label" type="Label" parent="." unique_id=1130720037]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 0.84
+anchor_right = 0.5
+anchor_bottom = 0.84
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/normal = SubResource("StyleBoxEmpty_2ou5a")
+text = "* press FLAP to runback"

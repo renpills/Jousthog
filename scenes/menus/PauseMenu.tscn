@@ -41,6 +41,11 @@ layout_mode = 2
 size_flags_horizontal = 4
 text = "Options"
 
+[node name="Restart" type="Button" parent="VBoxContainer" unique_id=2048914338]
+layout_mode = 2
+size_flags_horizontal = 4
+text = "Restart"
+
 [node name="Forfeit" type="Button" parent="VBoxContainer" unique_id=38835786]
 layout_mode = 2
 size_flags_horizontal = 4

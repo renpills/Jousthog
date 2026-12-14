@@ -243,7 +243,7 @@ public partial class Jouster : CharacterBody2D, IKillable
     {
         var bodies = _attackHitbox.GetOverlappingBodies();
         Jouster other = null;
-        
+
         foreach (Node2D body in bodies)
         {
             if (body is Jouster jouster && jouster != this)
@@ -338,12 +338,17 @@ public partial class Jouster : CharacterBody2D, IKillable
 
     private void ProcessSpriteAnimation()
     {
-        string nextAnimation = GetAnimationName();
-        if (_sprite.Animation != nextAnimation)
-            _sprite.Play(nextAnimation);
+        SetAnimation(GetAnimation());
+        
     }
 
-    private string GetAnimationName()
+    public void SetAnimation(string animName)
+    {
+        if (_sprite.Animation != animName)
+            _sprite.Play(animName);
+    }
+
+    private string GetAnimation()
     {
         if (_isOnFloor)
         {

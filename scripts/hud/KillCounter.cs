@@ -13,8 +13,8 @@ public partial class KillCounter : Control
     private Label _player1Label = null;
     private Label _player2Label = null;
 
-    private int _player1KillCount = 0;
-    private int _player2KillCount = 0;
+    public int Player1KillCount { get; private set; } = 0;
+    public int Player2KillCount { get; private set; } = 0;
 
     public override void _EnterTree()
     {
@@ -29,8 +29,8 @@ public partial class KillCounter : Control
         _player1Label = GetNode<Label>(_player1LabelPath);
         _player2Label = GetNode<Label>(_player2LabelPath);
 
-        _player1KillCount = 0;
-        _player2KillCount = 0;
+        Player1KillCount = 0;
+        Player2KillCount = 0;
     }
     
     public override void _ExitTree()
@@ -43,14 +43,14 @@ public partial class KillCounter : Control
 
     private void On_Player1_GotKill()
     {
-        _player1KillCount++;
-        _player1Label.Text = _player1KillCount.ToString("D2");
+        Player1KillCount++;
+        _player1Label.Text = Player1KillCount.ToString("D2");
     }
 
     private void On_Player2_GotKill()
     {
-        _player2KillCount++;
-        _player2Label.Text = _player2KillCount.ToString("D2");
+        Player2KillCount++;
+        _player2Label.Text = Player2KillCount.ToString("D2");
     }
 
     private void On_Stage_Leave(int position)

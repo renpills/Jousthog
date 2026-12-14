@@ -1,0 +1,54 @@
+using Godot;
+using Jousting;
+using System;
+
+public partial class VictoryText : Control
+{
+    [Export] private int _stagesOnEachSide = 2;
+    [Export] private KillCounter _killCounter = null;
+
+    [ExportGroup("Node Paths")]
+    [Export] private NodePath _winnerPath = "Container/Winner";
+    [Export] private NodePath _p1KillsPath = "Container/Player1/Kills";
+    [Export] private NodePath _p2KillsPath = "Container/Player2/Kills";
+
+    private Label _winner = null;
+    private Label _p1Kills = null;
+    private Label _p2Kills = null;
+
+    public override void _EnterTree()
+    {
+        Event.Listen(Route.Stage_Enter, Callable.From<int>(On_Stage_Enter));
+    }
+
+    public override void _Ready()
+    {
+        _winner = GetNode<Label>(_winnerPath);
+        _p1Kills = GetNode<Label>(_p1KillsPath);
+        _p2Kills = GetNode<Label>(_p2KillsPath);
+
+        Visible = false;
+    }
+
+    public override void _ExitTree()
+    {
+        Event.Forget(Route.Stage_Enter, Callable.From<int>(On_Stage_Enter));
+    }
+
+    private void On_Stage_Enter(int position)
+    {
+        if (Mathf.Abs(position) <= _stagesOnEachSide)
+        {
+            Visible = false;
+            return;
+        }
+
+        Visible = true;
+
+        // positive = right win (p1) // negative = left win (p2)
+        _winner.Text = position > 0 ? "Player 1 wins!" : "Player 2 wins!";
+        
+        _p1Kills.Text = _killCounter.Player1KillCount.ToString("00");
+        _p2Kills.Text = _killCounter.Player2KillCount.ToString("00");
+    }
+}

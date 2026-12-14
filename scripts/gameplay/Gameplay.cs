@@ -95,12 +95,12 @@ public partial class Gameplay : Node2D
         {
             // Player 1 wins
             SetPlayerPodium(_player1, _podiumRight.Spawnpoint1.GlobalPosition);
-            SetPlayerPodium(_player2, _podiumLeft.Spawnpoint2.GlobalPosition);
+            SetPlayerPodium(_player2, _podiumRight.Spawnpoint2.GlobalPosition);
         }
         else if (stage == 0)
         {
             // Player 2 wins
-            SetPlayerPodium(_player2, _podiumRight.Spawnpoint1.GlobalPosition);
+            SetPlayerPodium(_player2, _podiumLeft.Spawnpoint1.GlobalPosition);
             SetPlayerPodium(_player1, _podiumLeft.Spawnpoint2.GlobalPosition);
         }
     }
@@ -110,6 +110,8 @@ public partial class Gameplay : Node2D
         int stage = _centerStage + position;
         if (stage < 0 || stage >= _stages.Count)
         {
+            _player1.Enable();
+            _player2.Enable();
             return;
         }
 
@@ -122,13 +124,13 @@ public partial class Gameplay : Node2D
         {
             // Going to the left
             // Player 1 died
-            SpawnPlayer(_player1, _stages[stage].Spawnpoint1.GlobalPosition, 1, invulnerable: 3f);
+            SpawnPlayer(_player1, _stages[stage].Spawnpoint1.GlobalPosition, 1);
         }
         else if (_stagePosition < position)
         {
             // Going to the right
             // Player 2 died
-            SpawnPlayer(_player2, _stages[stage].Spawnpoint2.GlobalPosition, -1, invulnerable: 3f);
+            SpawnPlayer(_player2, _stages[stage].Spawnpoint2.GlobalPosition, -1);
         }
 
         _stagePosition = position;
@@ -137,8 +139,8 @@ public partial class Gameplay : Node2D
     private async void SpawnBothPlayers(int stageIndex)
     {
         await ToSignal(GetTree().CreateTimer(1f), SceneTreeTimer.SignalName.Timeout);
-        SpawnPlayer(_player1, _stages[stageIndex].Spawnpoint1.GlobalPosition, 1, invulnerable: 2f);
-        SpawnPlayer(_player2, _stages[stageIndex].Spawnpoint2.GlobalPosition, -1, invulnerable: 2f);
+        SpawnPlayer(_player1, _stages[stageIndex].Spawnpoint1.GlobalPosition, 1);
+        SpawnPlayer(_player2, _stages[stageIndex].Spawnpoint2.GlobalPosition, -1);
     }
 
     private static void SpawnPlayer(Jouster player, Vector2 spawnpoint, int direction, float invulnerable = 2f)
@@ -153,11 +155,11 @@ public partial class Gameplay : Node2D
 
     private static void SetPlayerPodium(Jouster player, Vector2 podium)
     {
-        player.AtPodium = true;
         player.Visible = true;
         player.GlobalPosition = podium;
         player.Velocity = Vector2.Zero;
-        player.Enable();
+        player.AtPodium = true;
+        player.SetAnimation("grounded");
     }
 
 }
