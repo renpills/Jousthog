@@ -46,7 +46,7 @@ The default control scheme:
 
  - [Visual Studio Code](https://code.visualstudio.com/)
 
- - [Aseprite Editor](https://www.aseprite.org/)
+ - [Aseprite](https://www.aseprite.org/)
 
  - [Bfxr](https://www.bfxr.net/)
 
