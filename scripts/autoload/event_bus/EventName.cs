@@ -1,6 +1,9 @@
 namespace Jousting;
 
-public enum Route
+/// <summary>
+/// 
+/// </summary>
+public enum EventName
 {
     Game_Started,       // Emitted when the countdown timer has elapsed
     Game_Paused,        // Emitted when a player pauses the game

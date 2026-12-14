@@ -27,8 +27,8 @@ public partial class Gameplay : Node2D
     {
         _config ??= new();
 
-        Event.Listen(Route.Stage_Enter, Callable.From<int>(On_Stage_Enter));
-        Event.Listen(Route.Stage_Leave, Callable.From<int>(On_Stage_Leave));
+        EventBus.Connect(EventName.Stage_Enter, Callable.From<int>(On_Stage_Enter));
+        EventBus.Connect(EventName.Stage_Leave, Callable.From<int>(On_Stage_Leave));
     }
 
     public override async void _Ready()
@@ -57,20 +57,20 @@ public partial class Gameplay : Node2D
 
     public override void _ExitTree()
     {
-        Event.Forget(Route.Stage_Enter, Callable.From<int>(On_Stage_Enter));
-        Event.Forget(Route.Stage_Leave, Callable.From<int>(On_Stage_Leave));
+        EventBus.Disconnect(EventName.Stage_Enter, Callable.From<int>(On_Stage_Enter));
+        EventBus.Disconnect(EventName.Stage_Leave, Callable.From<int>(On_Stage_Leave));
     }
 
     private void On_Player1_Died()
     {
         if (_player2.IsEnabled)
         {
-            Event.Trigger(Route.Player1_Died);
+            EventBus.Trigger(EventName.Player1_Died);
         }
         else
         {
             SpawnBothPlayers(_centerStage + _stagePosition);
-            Event.Trigger(Route.Players_Died);
+            EventBus.Trigger(EventName.Players_Died);
         }
     }
 
@@ -78,12 +78,12 @@ public partial class Gameplay : Node2D
     {
         if (_player1.IsEnabled)
         {
-            Event.Trigger(Route.Player2_Died);
+            EventBus.Trigger(EventName.Player2_Died);
         }
         else
         {
             SpawnBothPlayers(_centerStage + _stagePosition);
-            Event.Trigger(Route.Players_Died);
+            EventBus.Trigger(EventName.Players_Died);
         }
     }
 

@@ -16,8 +16,8 @@ public partial class StageCounter : Control
 
     public override void _EnterTree()
     {
-        Event.Listen(Route.Stage_Leave, Callable.From<int>(On_Stage_Leave));
-        Event.Listen(Route.Stage_Enter, Callable.From<int>(On_Stage_Enter));
+        EventBus.Connect(EventName.Stage_Leave, Callable.From<int>(On_Stage_Leave));
+        EventBus.Connect(EventName.Stage_Enter, Callable.From<int>(On_Stage_Enter));
     }
 
     public override void _Ready()
@@ -28,8 +28,8 @@ public partial class StageCounter : Control
 
     public override void _ExitTree()
     {
-        Event.Forget(Route.Stage_Leave, Callable.From<int>(On_Stage_Leave));
-        Event.Forget(Route.Stage_Enter, Callable.From<int>(On_Stage_Enter));
+        EventBus.Disconnect(EventName.Stage_Leave, Callable.From<int>(On_Stage_Leave));
+        EventBus.Disconnect(EventName.Stage_Enter, Callable.From<int>(On_Stage_Enter));
     }
 
     private void On_Stage_Leave(int position)

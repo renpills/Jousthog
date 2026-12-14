@@ -19,14 +19,12 @@ public partial class NextStage : Control
 
     public override void _EnterTree()
     {
-        Event.Listen(Route.Player1_Died, Callable.From(On_Player1_Died));
-        Event.Listen(Route.Player2_Died, Callable.From(On_Player2_Died));
-        Event.Listen(Route.Players_Died, Callable.From(On_Players_Died));
-
-        Event.Listen(Route.Stage_Leave, Callable.From<int>(On_Stage_Leave));
-
-        Event.Listen(Route.Game_Paused, Callable.From(On_Game_Paused));
-        Event.Listen(Route.Game_Resumed, Callable.From(On_Game_Resumed));
+        EventBus.Connect(EventName.Player1_Died, Callable.From(On_Player1_Died));
+        EventBus.Connect(EventName.Player2_Died, Callable.From(On_Player2_Died));
+        EventBus.Connect(EventName.Players_Died, Callable.From(On_Players_Died));
+        EventBus.Connect(EventName.Stage_Leave, Callable.From<int>(On_Stage_Leave));
+        EventBus.Connect(EventName.Game_Paused, Callable.From(On_Game_Paused));
+        EventBus.Connect(EventName.Game_Resumed, Callable.From(On_Game_Resumed));
     }
 
     public override void _Ready()
@@ -48,14 +46,12 @@ public partial class NextStage : Control
 
     public override void _ExitTree()
     {
-        Event.Forget(Route.Player1_Died, Callable.From(On_Player1_Died));
-        Event.Forget(Route.Player2_Died, Callable.From(On_Player2_Died));
-        Event.Forget(Route.Players_Died, Callable.From(On_Players_Died));
-
-        Event.Forget(Route.Stage_Leave, Callable.From<int>(On_Stage_Leave));
-
-        Event.Forget(Route.Game_Paused, Callable.From(On_Game_Paused));
-        Event.Forget(Route.Game_Resumed, Callable.From(On_Game_Resumed));
+        EventBus.Disconnect(EventName.Player1_Died, Callable.From(On_Player1_Died));
+        EventBus.Disconnect(EventName.Player2_Died, Callable.From(On_Player2_Died));
+        EventBus.Disconnect(EventName.Players_Died, Callable.From(On_Players_Died));
+        EventBus.Disconnect(EventName.Stage_Leave, Callable.From<int>(On_Stage_Leave));
+        EventBus.Disconnect(EventName.Game_Paused, Callable.From(On_Game_Paused));
+        EventBus.Disconnect(EventName.Game_Resumed, Callable.From(On_Game_Resumed));
     }
 
     private void On_Player1_Died()

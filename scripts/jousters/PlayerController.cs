@@ -34,7 +34,7 @@ public partial class PlayerController : Node
     public override void _Input(InputEvent @event)
     {
         if (IsInputEventEscape(@event) || IsInputEventStart(@event))
-            Event.Trigger(Route.Game_Paused);
+            EventBus.Trigger(EventName.Game_Paused);
     }
 
     private static bool IsInputEventEscape(InputEvent evt)
@@ -71,10 +71,10 @@ public partial class PlayerController : Node
         switch (_playerIndex)
         {
             case 1:
-                Event.Trigger(Route.Player1_GotKill);
+                EventBus.Trigger(EventName.Player1_GotKill);
                 break;
             case 2:
-                Event.Trigger(Route.Player2_GotKill);
+                EventBus.Trigger(EventName.Player2_GotKill);
                 break;
         }
     }

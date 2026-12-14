@@ -27,9 +27,9 @@ public partial class Camera : Camera2D
 
     public override void _EnterTree()
     {
-        Event.Listen(Route.Player1_Died, Callable.From(On_Player1_Died));
-        Event.Listen(Route.Player2_Died, Callable.From(On_Player2_Died));
-        Event.Listen(Route.Players_Died, Callable.From(On_Players_Died));
+        EventBus.Connect(EventName.Player1_Died, Callable.From(On_Player1_Died));
+        EventBus.Connect(EventName.Player2_Died, Callable.From(On_Player2_Died));
+        EventBus.Connect(EventName.Players_Died, Callable.From(On_Players_Died));
     }
 
     public override void _Ready()
@@ -43,8 +43,8 @@ public partial class Camera : Camera2D
 
     public override void _ExitTree()
     {
-        Event.Forget(Route.Player1_Died, Callable.From(On_Player1_Died));
-        Event.Forget(Route.Player2_Died, Callable.From(On_Player2_Died));
+        EventBus.Disconnect(EventName.Player1_Died, Callable.From(On_Player1_Died));
+        EventBus.Disconnect(EventName.Player2_Died, Callable.From(On_Player2_Died));
     }
 
     private void On_Player1_Died() => _gameState = State.AwaitExitLeft;
@@ -97,7 +97,7 @@ public partial class Camera : Camera2D
             return;
         }
 
-        Event.Trigger(Route.Stage_Leave, _currentStage);
+        EventBus.Trigger(EventName.Stage_Leave, _currentStage);
 
         jouster.Disable();
 
@@ -120,7 +120,7 @@ public partial class Camera : Camera2D
 
         jouster.Enable();
         
-        Event.Trigger(Route.Stage_Enter, _currentStage);
+        EventBus.Trigger(EventName.Stage_Enter, _currentStage);
         GD.Print($"Entered stage {_currentStage}");
     }
 

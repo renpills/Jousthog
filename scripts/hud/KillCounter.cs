@@ -18,10 +18,10 @@ public partial class KillCounter : Control
 
     public override void _EnterTree()
     {
-        Event.Listen(Route.Player1_GotKill, Callable.From(On_Player1_GotKill));
-        Event.Listen(Route.Player2_GotKill, Callable.From(On_Player2_GotKill));
-        Event.Listen(Route.Stage_Enter, Callable.From<int>(On_Stage_Enter));
-        Event.Listen(Route.Stage_Leave, Callable.From<int>(On_Stage_Leave));
+        EventBus.Connect(EventName.Player1_GotKill, Callable.From(On_Player1_GotKill));
+        EventBus.Connect(EventName.Player2_GotKill, Callable.From(On_Player2_GotKill));
+        EventBus.Connect(EventName.Stage_Enter, Callable.From<int>(On_Stage_Enter));
+        EventBus.Connect(EventName.Stage_Leave, Callable.From<int>(On_Stage_Leave));
     }
 
     public override void _Ready()
@@ -35,10 +35,10 @@ public partial class KillCounter : Control
     
     public override void _ExitTree()
     {
-        Event.Forget(Route.Player1_GotKill, Callable.From(On_Player1_GotKill));
-        Event.Forget(Route.Player2_GotKill, Callable.From(On_Player2_GotKill));
-        Event.Forget(Route.Stage_Enter, Callable.From<int>(On_Stage_Enter));
-        Event.Forget(Route.Stage_Leave, Callable.From<int>(On_Stage_Leave));
+        EventBus.Disconnect(EventName.Player1_GotKill, Callable.From(On_Player1_GotKill));
+        EventBus.Disconnect(EventName.Player2_GotKill, Callable.From(On_Player2_GotKill));
+        EventBus.Disconnect(EventName.Stage_Enter, Callable.From<int>(On_Stage_Enter));
+        EventBus.Disconnect(EventName.Stage_Leave, Callable.From<int>(On_Stage_Leave));
     }
 
     private void On_Player1_GotKill()

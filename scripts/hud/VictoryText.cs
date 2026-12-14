@@ -1,6 +1,6 @@
 using Godot;
-using Jousting;
-using System;
+
+namespace Jousting;
 
 public partial class VictoryText : Control
 {
@@ -18,7 +18,7 @@ public partial class VictoryText : Control
 
     public override void _EnterTree()
     {
-        Event.Listen(Route.Stage_Enter, Callable.From<int>(On_Stage_Enter));
+        EventBus.Connect(EventName.Stage_Enter, Callable.From<int>(On_Stage_Enter));
     }
 
     public override void _Ready()
@@ -32,7 +32,7 @@ public partial class VictoryText : Control
 
     public override void _ExitTree()
     {
-        Event.Forget(Route.Stage_Enter, Callable.From<int>(On_Stage_Enter));
+        EventBus.Disconnect(EventName.Stage_Enter, Callable.From<int>(On_Stage_Enter));
     }
 
     private void On_Stage_Enter(int position)
