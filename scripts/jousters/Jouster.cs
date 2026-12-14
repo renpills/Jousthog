@@ -243,6 +243,7 @@ public partial class Jouster : CharacterBody2D, IKillable
     {
         var bodies = _attackHitbox.GetOverlappingBodies();
         Jouster other = null;
+        
         foreach (Node2D body in bodies)
         {
             if (body is Jouster jouster && jouster != this)

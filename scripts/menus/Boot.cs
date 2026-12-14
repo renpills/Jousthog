@@ -30,6 +30,12 @@ public partial class Boot : Control
         StartBootSequence();
     }
 
+    public override void _Input(InputEvent @event)
+    {
+        if (@event.IsPressed() && !@event.IsEcho())
+            LoadTitleScene();
+    }
+
     #region Loading
     private void LoadCsvFile()
     {
@@ -77,9 +83,10 @@ public partial class Boot : Control
             await Time(duration);
         }
 
+        GD.Print("Sequence ended");
         _output.Text = "";
 
-        GetTree().ChangeSceneToFile(_scenePath);
+        LoadTitleScene();
     }
     #endregion
 
@@ -94,6 +101,11 @@ public partial class Boot : Control
         {
             await ToSignal(GetTree(), SceneTree.SignalName.ProcessFrame);
         }
+    }
+
+    private void LoadTitleScene()
+    {
+        GetTree().ChangeSceneToFile(_scenePath);
     }
     #endregion
 

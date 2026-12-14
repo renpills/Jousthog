@@ -28,6 +28,7 @@ public partial class Gameplay : Node2D
         _config ??= new();
 
         Event.Listen(Route.Stage_Enter, Callable.From<int>(On_Stage_Enter));
+        Event.Listen(Route.Stage_Leave, Callable.From<int>(On_Stage_Leave));
     }
 
     public override async void _Ready()
@@ -43,8 +44,8 @@ public partial class Gameplay : Node2D
         _player1 = _player1Scene.Instantiate<Jouster>();
         _player2 = _player2Scene.Instantiate<Jouster>();
 
-        _player1.Died += () => Event.Trigger(Route.Player1_Died);
-        _player2.Died += () => Event.Trigger(Route.Player2_Died);
+        _player1.Died += On_Player1_Died;
+        _player2.Died += On_Player2_Died;
 
         AddChild(_player1);
         AddChild(_player2);
@@ -57,11 +58,39 @@ public partial class Gameplay : Node2D
     public override void _ExitTree()
     {
         Event.Forget(Route.Stage_Enter, Callable.From<int>(On_Stage_Enter));
+        Event.Forget(Route.Stage_Leave, Callable.From<int>(On_Stage_Leave));
+    }
+
+    private void On_Player1_Died()
+    {
+        if (_player2.IsEnabled)
+        {
+            Event.Trigger(Route.Player1_Died);
+        }
+        else
+        {
+            SpawnBothPlayers(_centerStage + _stagePosition);
+            Event.Trigger(Route.Players_Died);
+        }
+    }
+
+    private void On_Player2_Died()
+    {
+        if (_player1.IsEnabled)
+        {
+            Event.Trigger(Route.Player2_Died);
+        }
+        else
+        {
+            SpawnBothPlayers(_centerStage + _stagePosition);
+            Event.Trigger(Route.Players_Died);
+        }
     }
 
     private void On_Stage_Leave(int position)
     {
         int stage = _centerStage + position;
+        GD.Print($"currentStage={stage} right=0 left={_stages.Count-1}");
         if (stage == _stages.Count - 1)
         {
             // Player 1 wins
@@ -103,6 +132,13 @@ public partial class Gameplay : Node2D
         }
 
         _stagePosition = position;
+    }
+
+    private async void SpawnBothPlayers(int stageIndex)
+    {
+        await ToSignal(GetTree().CreateTimer(1f), SceneTreeTimer.SignalName.Timeout);
+        SpawnPlayer(_player1, _stages[stageIndex].Spawnpoint1.GlobalPosition, 1, invulnerable: 2f);
+        SpawnPlayer(_player2, _stages[stageIndex].Spawnpoint2.GlobalPosition, -1, invulnerable: 2f);
     }
 
     private static void SpawnPlayer(Jouster player, Vector2 spawnpoint, int direction, float invulnerable = 2f)

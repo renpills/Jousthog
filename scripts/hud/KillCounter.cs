@@ -4,6 +4,8 @@ namespace Jousting;
 
 public partial class KillCounter : Control
 {
+    [Export] private int _stagesOnEachSide = 2;
+
     [ExportGroup("Node Paths")]
     [Export] private NodePath _player1LabelPath = "Player1";
     [Export] private NodePath _player2LabelPath = "Player2";
@@ -18,6 +20,8 @@ public partial class KillCounter : Control
     {
         Event.Listen(Route.Player1_GotKill, Callable.From(On_Player1_GotKill));
         Event.Listen(Route.Player2_GotKill, Callable.From(On_Player2_GotKill));
+        Event.Listen(Route.Stage_Enter, Callable.From<int>(On_Stage_Enter));
+        Event.Listen(Route.Stage_Leave, Callable.From<int>(On_Stage_Leave));
     }
 
     public override void _Ready()
@@ -33,6 +37,8 @@ public partial class KillCounter : Control
     {
         Event.Forget(Route.Player1_GotKill, Callable.From(On_Player1_GotKill));
         Event.Forget(Route.Player2_GotKill, Callable.From(On_Player2_GotKill));
+        Event.Forget(Route.Stage_Enter, Callable.From<int>(On_Stage_Enter));
+        Event.Forget(Route.Stage_Leave, Callable.From<int>(On_Stage_Leave));
     }
 
     private void On_Player1_GotKill()
@@ -45,6 +51,19 @@ public partial class KillCounter : Control
     {
         _player2KillCount++;
         _player2Label.Text = _player2KillCount.ToString("D2");
+    }
+
+    private void On_Stage_Leave(int position)
+    {
+        Visible = false;
+    }
+
+    private void On_Stage_Enter(int position)
+    {
+        if (Mathf.Abs(position) > _stagesOnEachSide)
+            return;
+
+        Visible = true;
     }
 
 }

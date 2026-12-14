@@ -21,6 +21,7 @@ public partial class NextStage : Control
     {
         Event.Listen(Route.Player1_Died, Callable.From(On_Player1_Died));
         Event.Listen(Route.Player2_Died, Callable.From(On_Player2_Died));
+        Event.Listen(Route.Players_Died, Callable.From(On_Players_Died));
 
         Event.Listen(Route.Stage_Leave, Callable.From<int>(On_Stage_Leave));
 
@@ -48,11 +49,12 @@ public partial class NextStage : Control
     {
         Event.Forget(Route.Player1_Died, Callable.From(On_Player1_Died));
         Event.Forget(Route.Player2_Died, Callable.From(On_Player2_Died));
+        Event.Forget(Route.Players_Died, Callable.From(On_Players_Died));
 
         Event.Forget(Route.Stage_Leave, Callable.From<int>(On_Stage_Leave));
 
-        Event.Listen(Route.Game_Paused, Callable.From(On_Game_Paused));
-        Event.Listen(Route.Game_Resumed, Callable.From(On_Game_Resumed));
+        Event.Forget(Route.Game_Paused, Callable.From(On_Game_Paused));
+        Event.Forget(Route.Game_Resumed, Callable.From(On_Game_Resumed));
     }
 
     private void On_Player1_Died()
@@ -75,6 +77,11 @@ public partial class NextStage : Control
 
         SetVisibilityLeft(false);
         PlayAnimationLeft();
+    }
+
+    private void On_Players_Died()
+    {
+        On_Stage_Leave(0);
     }
 
     private void On_Stage_Leave(int stage)

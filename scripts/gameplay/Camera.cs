@@ -29,6 +29,7 @@ public partial class Camera : Camera2D
     {
         Event.Listen(Route.Player1_Died, Callable.From(On_Player1_Died));
         Event.Listen(Route.Player2_Died, Callable.From(On_Player2_Died));
+        Event.Listen(Route.Players_Died, Callable.From(On_Players_Died));
     }
 
     public override void _Ready()
@@ -48,6 +49,7 @@ public partial class Camera : Camera2D
 
     private void On_Player1_Died() => _gameState = State.AwaitExitLeft;
     private void On_Player2_Died() => _gameState = State.AwaitExitRight;
+    private void On_Players_Died() => _gameState = State.Jousting;
 
     private void BodyOutOfBounds(Node2D body)
     {
