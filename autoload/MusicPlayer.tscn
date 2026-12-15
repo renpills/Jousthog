@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://cjx55qjiehufh"]
+
+[ext_resource type="Script" uid="uid://d8sp0nufs16a" path="res://scripts/autoload/music_player/MusicPlayer.cs" id="1_0cr2e"]
+
+[node name="MusicPlayer" type="Node" unique_id=633229932]
+script = ExtResource("1_0cr2e")

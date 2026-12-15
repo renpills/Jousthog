@@ -10,6 +10,9 @@ public partial class Gameplay : Node2D
     // private static PackedScene _cpu1Scene = GD.Load<PackedScene>("");
     // private static PackedScene _cpu2Scene = GD.Load<PackedScene>("");
 
+    [Export] private AudioStream _musicTrack = null;
+    [Export] private AudioStream _victoryTrack = null;
+
     [Export] private GameConfig _config = null;
 
     [Export] private Array<Stage> _stages = [];
@@ -53,6 +56,7 @@ public partial class Gameplay : Node2D
         SpawnPlayer(_player1, _stages[_centerStage].Spawnpoint1.GlobalPosition, 1);
         SpawnPlayer(_player2, _stages[_centerStage].Spawnpoint2.GlobalPosition, -1);
 
+        MusicPlayer.Play(_musicTrack);
     }
 
     public override void _ExitTree()
@@ -96,12 +100,16 @@ public partial class Gameplay : Node2D
             // Player 1 wins
             SetPlayerPodium(_player1, _podiumRight.Spawnpoint1.GlobalPosition);
             SetPlayerPodium(_player2, _podiumRight.Spawnpoint2.GlobalPosition);
+
+            MusicPlayer.Play(_victoryTrack, looping: false);
         }
         else if (stage == 0)
         {
             // Player 2 wins
             SetPlayerPodium(_player2, _podiumLeft.Spawnpoint1.GlobalPosition);
             SetPlayerPodium(_player1, _podiumLeft.Spawnpoint2.GlobalPosition);
+
+            MusicPlayer.Play(_victoryTrack, looping: false);
         }
     }
 

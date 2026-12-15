@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://csg36m1o3utc5"]
+
+[ext_resource type="Script" uid="uid://cmdrxj28w1te1" path="res://scripts/autoload/sound_player/SoundPlayer.cs" id="1_shcjb"]
+
+[node name="SoundPlayer" type="Node" unique_id=1431270771]
+script = ExtResource("1_shcjb")
+_poolSize2D = 16

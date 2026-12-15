@@ -18,7 +18,13 @@ public partial class Jouster : CharacterBody2D, IKillable
     [Export] private int _jumpSpeed = 80;
     [Export] private int _clankForce = 80;
 
-    [ExportGroup("Animation Settings")]
+    [ExportGroup("Sound Settings")]
+    [Export] private int _stepDistance = 28;
+    [Export] private AudioStream _walkSound = null;
+    [Export] private AudioStream _flapSound = null;
+    [Export] private AudioStream _deathSound = null;
+
+    [ExportGroup("Sprite Settings")]
     [Export] private float _skiddingThreshold = 0.9f;
 
     [ExportSubgroup("Animation Names")]
@@ -67,6 +73,9 @@ public partial class Jouster : CharacterBody2D, IKillable
     private bool _isOnFloor = true;
     private bool _isLanding = false;
     private Vector2 _velocity = Vector2.Zero;
+
+    // Footstep
+    private int _stepCounter = 0;
 
     // Out of bounds
     private bool _outOfBounds = false;
@@ -151,6 +160,8 @@ public partial class Jouster : CharacterBody2D, IKillable
         MoveAndSlide();
         ForcePhysicsUpdate();
 
+        ProcessFootstepSounds(delta);
+        
         Attack();
 
         ProcessSpriteAnimation();
@@ -222,6 +233,8 @@ public partial class Jouster : CharacterBody2D, IKillable
 
         _velocity.Y = -_jumpSpeed;
         _canJump = false;
+
+        SoundPlayer.PlayOnNode(_flapSound, this);
     }
     #endregion
 
@@ -232,6 +245,8 @@ public partial class Jouster : CharacterBody2D, IKillable
         Disable();
 
         _sprite.Play("death");
+
+        SoundPlayer.PlayOnNode(_deathSound, this);
         
         await ToSignal(_sprite, AnimatedSprite2D.SignalName.AnimationFinished);
 
@@ -297,6 +312,25 @@ public partial class Jouster : CharacterBody2D, IKillable
     }
     #endregion
 
+    #region Footsteps
+    private void ProcessFootstepSounds(double delta)
+    {
+        float speed = Mathf.Abs(Velocity.X);
+
+        if (!_isOnFloor || WishDirection == 0 || speed < 1f)
+        {
+            _stepCounter = 0;
+            return;
+        }
+
+        _stepCounter += Mathf.RoundToInt(speed * delta);
+        if (_stepCounter < _stepDistance) return;
+        
+        _stepCounter -= _stepDistance;
+        SoundPlayer.PlayOnNode(_walkSound, this);
+    }
+    #endregion
+
     #region Sprite/Shape
     private void InitializeCollisionShape()
     {
@@ -332,7 +366,7 @@ public partial class Jouster : CharacterBody2D, IKillable
 
     private void InitializeSpriteAnimation()
     {
-        _sprite.Play("grounded");
+        _sprite.Play(_animationNameGrounded);
     }
 
     private void ProcessSpriteAnimation()
@@ -387,4 +421,5 @@ public partial class Jouster : CharacterBody2D, IKillable
         }
     }
     #endregion
+
 }

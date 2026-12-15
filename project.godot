@@ -22,6 +22,8 @@ config/icon="res://icon.svg"
 ConfigSettings="*uid://bri175tgd06mu"
 EventBus="*uid://dgyr2xiqxha27"
 ObjectPool="*uid://c6kmjbdpikjx4"
+SoundPlayer="*uid://csg36m1o3utc5"
+MusicPlayer="*uid://cjx55qjiehufh"
 
 [display]
 

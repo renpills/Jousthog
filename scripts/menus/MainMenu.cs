@@ -4,6 +4,7 @@ namespace Jousting;
 
 public partial class MainMenu : Control
 {
+    [Export] private AudioStream _musicTrack = null;
     [Export] private GameConfig _gameConfig = null;
     [Export] private OptionsMenu _optionsMenu = null;
 
@@ -89,6 +90,8 @@ public partial class MainMenu : Control
         _goBack.Pressed += PressedGoBack;
 
         _multiplayer.GrabFocus();
+
+        MusicPlayer.Play(_musicTrack);
     }
     #endregion
 
