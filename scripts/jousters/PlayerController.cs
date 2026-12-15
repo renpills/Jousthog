@@ -1,6 +1,6 @@
 using Godot;
 
-namespace Jousting;
+namespace Jousthog;
 
 public partial class PlayerController : Node
 {

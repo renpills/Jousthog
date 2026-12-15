@@ -1,6 +1,6 @@
 using Godot;
 
-namespace Jousting;
+namespace Jousthog;
 
 [GlobalClass]
 public partial class Jouster : CharacterBody2D, IKillable

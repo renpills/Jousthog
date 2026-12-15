@@ -2,7 +2,7 @@ using System.Collections.Generic;
 using System.Threading.Tasks;
 using Godot;
 
-namespace Jousting;
+namespace Jousthog;
 
 public partial class Boot : Control
 {

@@ -1,6 +1,6 @@
 using Godot;
 
-namespace Jousting;
+namespace Jousthog;
 
 [GlobalClass, Tool]
 public partial class PlayerSpawnpoint : Node2D

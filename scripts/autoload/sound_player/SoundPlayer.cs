@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 using Godot;
 
-namespace Jousting;
+namespace Jousthog;
 
 public partial class SoundPlayer : Node
 {

@@ -1,7 +1,7 @@
 using System;
 using Godot;
 
-namespace Jousting;
+namespace Jousthog;
 
 [GlobalClass]
 public partial class RebindButton : Button

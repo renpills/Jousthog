@@ -1,7 +1,7 @@
 using Godot;
 using Godot.Collections;
 
-namespace Jousting;
+namespace Jousthog;
 
 public partial class Gameplay : Node2D
 {

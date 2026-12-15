@@ -2,7 +2,7 @@ using System;
 using Godot;
 using Godot.Collections;
 
-namespace Jousting;
+namespace Jousthog;
 
 public partial class OptionsMenu : Control
 {

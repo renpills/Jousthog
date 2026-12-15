@@ -1,4 +1,4 @@
-namespace Jousting;
+namespace Jousthog;
 
 public enum InputDevice
 {

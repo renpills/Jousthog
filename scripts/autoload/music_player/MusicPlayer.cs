@@ -1,5 +1,7 @@
 using Godot;
 
+namespace Jousthog;
+
 public partial class MusicPlayer : Node
 {
 	[Export] private bool _playWhilePaused = false;

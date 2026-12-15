@@ -1,6 +1,6 @@
 using Godot;
 
-namespace Jousting;
+namespace Jousthog;
 
 public static class InputSerializer
 {
