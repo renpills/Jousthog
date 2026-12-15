@@ -19,7 +19,8 @@ public partial class Jouster : CharacterBody2D, IKillable
     [Export] private int _clankForce = 80;
 
     [ExportGroup("Sound Settings")]
-    [Export] private int _stepDistance = 28;
+    [Export] private float _stepIntervalMin = 0.167f;
+    [Export] private float _stepIntervalMax = 0.334f;
     [Export] private AudioStream _walkSound = null;
     [Export] private AudioStream _flapSound = null;
     [Export] private AudioStream _deathSound = null;
@@ -75,7 +76,7 @@ public partial class Jouster : CharacterBody2D, IKillable
     private Vector2 _velocity = Vector2.Zero;
 
     // Footstep
-    private int _stepCounter = 0;
+    private float _stepCounter = 0;
 
     // Out of bounds
     private bool _outOfBounds = false;
@@ -317,16 +318,19 @@ public partial class Jouster : CharacterBody2D, IKillable
     {
         float speed = Mathf.Abs(Velocity.X);
 
-        if (!_isOnFloor || WishDirection == 0 || speed < 1f)
+        if (!_isOnFloor || WishDirection == 0 || speed <= 0f)
         {
-            _stepCounter = 0;
+            _stepCounter = _stepIntervalMax;
             return;
         }
 
-        _stepCounter += Mathf.RoundToInt(speed * delta);
-        if (_stepCounter < _stepDistance) return;
+        float t = Mathf.Clamp(Mathf.InverseLerp(0f, _maximumSpeed, speed), 0f, 1f);
+        float stepInterval = Mathf.Lerp(_stepIntervalMax, _stepIntervalMin, t);
+
+        _stepCounter += (float)delta;
+        if (_stepCounter < stepInterval) return;
         
-        _stepCounter -= _stepDistance;
+        _stepCounter -= stepInterval;
         SoundPlayer.PlayOnNode(_walkSound, this);
     }
     #endregion
@@ -373,6 +377,9 @@ public partial class Jouster : CharacterBody2D, IKillable
     {
         SetAnimation(GetAnimation());
         
+        float speed = Mathf.Abs(Velocity.X);
+        float t = Mathf.Clamp(Mathf.InverseLerp(0f, _maximumSpeed, speed), 0f, 1f);
+        _sprite.SpeedScale = Mathf.Lerp(1f, 2f, t);
     }
 
     public void SetAnimation(string animName)

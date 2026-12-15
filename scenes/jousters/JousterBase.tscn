@@ -3,6 +3,9 @@
 [ext_resource type="Script" uid="uid://h16j230qrhn8" path="res://scripts/jousters/Jouster.cs" id="1_6etss"]
 [ext_resource type="Shader" uid="uid://b3erhyeovbt1m" path="res://shaders/sprite_blink.gdshader" id="2_r0qp7"]
 [ext_resource type="SpriteFrames" uid="uid://d3by14uulox24" path="res://resources/sprites/enemy_joust_w.tres" id="2_xr8cj"]
+[ext_resource type="AudioStream" uid="uid://b3dq2j33xsbak" path="res://sounds/Walk.wav" id="2_y37xq"]
+[ext_resource type="AudioStream" uid="uid://cxqsak65250tk" path="res://sounds/Flap.wav" id="3_hnlsb"]
+[ext_resource type="AudioStream" uid="uid://cpesuynxlyfy2" path="res://sounds/Death.wav" id="4_i0pik"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_bg3va"]
 size = Vector2(8, 24)
@@ -19,6 +22,9 @@ size = Vector2(4, 8)
 [node name="JousterBase" type="CharacterBody2D" unique_id=368579454]
 collision_layer = 2
 script = ExtResource("1_6etss")
+_walkSound = ExtResource("2_y37xq")
+_flapSound = ExtResource("3_hnlsb")
+_deathSound = ExtResource("4_i0pik")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=543347717]
 shape = SubResource("RectangleShape2D_bg3va")

@@ -2,14 +2,11 @@ using Godot;
 
 public partial class MusicPlayer : Node
 {
-	public static MusicPlayer Singleton { get; private set; } = null;
-
 	[Export] private bool _playWhilePaused = false;
 
 	private static AudioStreamPlayer _player = null;
 
-	public static AudioStream CurrentTrack => _player?.Stream;
-	public static bool IsPlaying => _player != null && _player.Playing;
+	public static MusicPlayer Singleton { get; private set; } = null;
 
 	public override void _EnterTree()
 	{
@@ -32,8 +29,6 @@ public partial class MusicPlayer : Node
 
 		_player = new() { Bus = "Music" };
 		AddChild(_player);
-
-		_player.Finished += OnFinished;
 	}
 
 	public override void _ExitTree()
@@ -44,21 +39,16 @@ public partial class MusicPlayer : Node
 		Singleton = null;
 	}
 
-	private void OnFinished()
-	{
-		if (_player.Stream != null)
-			_player.Play();
-	}
-
 	public static void Play(AudioStream stream, bool looping = true, float volumeDb = 0f)
 	{
 		if (stream == null)
+		{
+			GD.PushError("Stream is null");
 			return;
+		}
 		
 		if (_player.Stream == stream && _player.Playing)
 			return;
-		
-		_player.Stop();
 
 		if (looping) ToggleLooping(stream, true);
 		else ToggleLooping(stream, false);
@@ -79,13 +69,13 @@ public partial class MusicPlayer : Node
 		switch (stream)
 		{
 			case AudioStreamOggVorbis ogg:
-				ogg.Loop = true;
+				ogg.Loop = toggled;
 				break;
 			case AudioStreamMP3 mp3:
-				mp3.Loop = true;
+				mp3.Loop = toggled;
 				break;
 			case AudioStreamWav wav:
-				wav.LoopMode = AudioStreamWav.LoopModeEnum.Forward;
+				wav.LoopMode = toggled ? AudioStreamWav.LoopModeEnum.Forward : AudioStreamWav.LoopModeEnum.Disabled;
 				break;
 		}
 	}

@@ -22,6 +22,7 @@ script = ExtResource("1_bq0a7")
 
 [node name="BootSound" type="AudioStreamPlayer" parent="." unique_id=684483089]
 stream = ExtResource("3_wfhjv")
+volume_db = 20.0
 
 [node name="Background" type="ColorRect" parent="." unique_id=522325513]
 layout_mode = 1

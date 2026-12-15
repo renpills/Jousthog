@@ -13,7 +13,7 @@ dest_files=["res://.godot/imported/Walk.wav-54541eff465a6678b983a1536c37b209.sam
 [params]
 
 force/8_bit=false
-force/mono=false
+force/mono=true
 force/max_rate=false
 force/max_rate_hz=44100
 edit/trim=false

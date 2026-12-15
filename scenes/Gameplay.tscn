@@ -1,11 +1,13 @@
 [gd_scene format=3 uid="uid://bev31b44jfrni"]
 
 [ext_resource type="Script" uid="uid://dhjxx25cw0j7w" path="res://scripts/gameplay/Gameplay.cs" id="1_75vxi"]
+[ext_resource type="AudioStream" uid="uid://qu4k6dccxfh3" path="res://sounds/Music.wav" id="2_2np8k"]
 [ext_resource type="Resource" uid="uid://ddiujjvb8701g" path="res://resources/game_configs/active_config.tres" id="2_4rwr5"]
 [ext_resource type="Script" uid="uid://b4axowedp6l7p" path="res://scripts/gameplay/Camera.cs" id="2_5sdaa"]
 [ext_resource type="PackedScene" uid="uid://n18run1q625s" path="res://scenes/stages/Stage0.tscn" id="2_75vxi"]
 [ext_resource type="PackedScene" uid="uid://d3xmvhs24m6r0" path="res://scenes/menus/PauseMenu.tscn" id="2_jfxgp"]
 [ext_resource type="PackedScene" uid="uid://d4m7xi14cfxyt" path="res://scenes/menus/OptionsMenu.tscn" id="3_gnmmn"]
+[ext_resource type="AudioStream" uid="uid://cjjfjkh33kjui" path="res://sounds/Victory.wav" id="3_o1p1e"]
 [ext_resource type="PackedScene" uid="uid://iuj8hq4c51do" path="res://scenes/hud/NextStage.tscn" id="4_gnmmn"]
 [ext_resource type="PackedScene" uid="uid://dflt15dgdratj" path="res://scenes/hud/KillCounter.tscn" id="6_2hsy7"]
 [ext_resource type="PackedScene" uid="uid://b0l0v3v2xr31q" path="res://scenes/hud/StageCounter.tscn" id="7_jri1q"]
@@ -31,6 +33,8 @@ size = Vector2(288, 28)
 
 [node name="Gameplay" type="Node2D" unique_id=1752682602 node_paths=PackedStringArray("_stages", "_podiumLeft", "_podiumRight")]
 script = ExtResource("1_75vxi")
+_musicTrack = ExtResource("2_2np8k")
+_victoryTrack = ExtResource("3_o1p1e")
 _config = ExtResource("2_4rwr5")
 _stages = [NodePath("Stage2b"), NodePath("Stage1b"), NodePath("Stage0"), NodePath("Stage1a"), NodePath("Stage2a")]
 _podiumLeft = NodePath("PodiumL")
