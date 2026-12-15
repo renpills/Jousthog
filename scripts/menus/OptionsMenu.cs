@@ -123,8 +123,12 @@ public partial class OptionsMenu : Control
     private void OpenRebindsPage()
     {
         _inputDevice.Selected = 1;
+        foreach (var rebindButton in _rebindButtons)
+            rebindButton.RefreshDevice();
+            
         _settings.Visible = false;
         _rebinds.Visible = true;
+
         _goBack.GrabFocus();
     }
 

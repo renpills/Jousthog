@@ -34,19 +34,29 @@ layout_mode = 2
 [node name="Resume" type="Button" parent="VBoxContainer" unique_id=2122786652]
 layout_mode = 2
 size_flags_horizontal = 4
+focus_neighbor_left = NodePath(".")
+focus_neighbor_top = NodePath("../Forfeit")
+focus_neighbor_right = NodePath(".")
 text = "Resume"
 
 [node name="Options" type="Button" parent="VBoxContainer" unique_id=2035858754]
 layout_mode = 2
 size_flags_horizontal = 4
+focus_neighbor_left = NodePath(".")
+focus_neighbor_right = NodePath(".")
 text = "Options"
 
 [node name="Restart" type="Button" parent="VBoxContainer" unique_id=2048914338]
 layout_mode = 2
 size_flags_horizontal = 4
+focus_neighbor_left = NodePath(".")
+focus_neighbor_right = NodePath(".")
 text = "Restart"
 
 [node name="Forfeit" type="Button" parent="VBoxContainer" unique_id=38835786]
 layout_mode = 2
 size_flags_horizontal = 4
+focus_neighbor_left = NodePath(".")
+focus_neighbor_right = NodePath(".")
+focus_neighbor_bottom = NodePath("../Resume")
 text = "Forfeit"

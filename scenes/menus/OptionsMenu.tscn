@@ -46,6 +46,9 @@ size_flags_horizontal = 3
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
+focus_neighbor_left = NodePath(".")
+focus_neighbor_top = NodePath("../../../SetToDefaults")
+focus_neighbor_right = NodePath(".")
 selected = 0
 item_count = 6
 popup/item_0/text = "1x"
@@ -137,6 +140,8 @@ layout_mode = 2
 [node name="RebindInputs" type="Button" parent="Settings" unique_id=1272334416]
 layout_mode = 2
 size_flags_horizontal = 4
+focus_neighbor_left = NodePath(".")
+focus_neighbor_right = NodePath(".")
 text = "Rebind Inputs"
 
 [node name="Spacer_3" type="Control" parent="Settings" unique_id=1380023090]
@@ -146,11 +151,16 @@ layout_mode = 2
 [node name="SaveAndReturn" type="Button" parent="Settings" unique_id=1136351144]
 layout_mode = 2
 size_flags_horizontal = 4
+focus_neighbor_left = NodePath(".")
+focus_neighbor_right = NodePath(".")
 text = "Save and return"
 
 [node name="SetToDefaults" type="Button" parent="Settings" unique_id=1732888720]
 layout_mode = 2
 size_flags_horizontal = 4
+focus_neighbor_left = NodePath(".")
+focus_neighbor_right = NodePath(".")
+focus_neighbor_bottom = NodePath("../ResolutionScale/HBoxContainer/OptionButton")
 text = "Set to defaults"
 
 [node name="Rebinds" type="VBoxContainer" parent="." unique_id=466567688]
@@ -167,6 +177,9 @@ text = "-Controls-"
 custom_minimum_size = Vector2(84, 0)
 layout_mode = 2
 size_flags_horizontal = 4
+focus_neighbor_left = NodePath(".")
+focus_neighbor_top = NodePath("../Reset")
+focus_neighbor_right = NodePath(".")
 selected = 0
 item_count = 2
 popup/item_0/text = "Keyboard"
@@ -189,6 +202,8 @@ vertical_alignment = 1
 
 [node name="RebindButton" type="Button" parent="Rebinds/Player1_Right" unique_id=2032684048]
 layout_mode = 2
+focus_neighbor_left = NodePath(".")
+focus_neighbor_right = NodePath(".")
 text = "Unbound"
 script = ExtResource("4_rf3ep")
 _inputAction = "player_1_right"
@@ -205,6 +220,8 @@ vertical_alignment = 1
 
 [node name="RebindButton" type="Button" parent="Rebinds/Player1_Left" unique_id=380498442]
 layout_mode = 2
+focus_neighbor_left = NodePath(".")
+focus_neighbor_right = NodePath(".")
 text = "Unbound"
 script = ExtResource("4_rf3ep")
 _inputAction = "player_1_left"
@@ -221,6 +238,8 @@ vertical_alignment = 1
 
 [node name="RebindButton" type="Button" parent="Rebinds/Player1_Flap" unique_id=593214472]
 layout_mode = 2
+focus_neighbor_left = NodePath(".")
+focus_neighbor_right = NodePath(".")
 text = "Unbound"
 script = ExtResource("4_rf3ep")
 _inputAction = "player_1_flap"
@@ -241,6 +260,8 @@ vertical_alignment = 1
 
 [node name="RebindButton" type="Button" parent="Rebinds/Player2_Right" unique_id=1137306099]
 layout_mode = 2
+focus_neighbor_left = NodePath(".")
+focus_neighbor_right = NodePath(".")
 text = "Unbound"
 script = ExtResource("4_rf3ep")
 _inputAction = "player_2_right"
@@ -257,6 +278,8 @@ vertical_alignment = 1
 
 [node name="RebindButton" type="Button" parent="Rebinds/Player2_Left" unique_id=1018304767]
 layout_mode = 2
+focus_neighbor_left = NodePath(".")
+focus_neighbor_right = NodePath(".")
 text = "Unbound"
 script = ExtResource("4_rf3ep")
 _inputAction = "player_2_left"
@@ -273,6 +296,8 @@ vertical_alignment = 1
 
 [node name="RebindButton" type="Button" parent="Rebinds/Player2_Flap" unique_id=1831434069]
 layout_mode = 2
+focus_neighbor_left = NodePath(".")
+focus_neighbor_right = NodePath(".")
 text = "Unbound"
 script = ExtResource("4_rf3ep")
 _inputAction = "player_2_flap"
@@ -285,9 +310,14 @@ layout_mode = 2
 [node name="GoBack" type="Button" parent="Rebinds" unique_id=929877574]
 layout_mode = 2
 size_flags_horizontal = 4
+focus_neighbor_left = NodePath(".")
+focus_neighbor_right = NodePath(".")
 text = "Go back"
 
 [node name="Reset" type="Button" parent="Rebinds" unique_id=49341036]
 layout_mode = 2
 size_flags_horizontal = 4
+focus_neighbor_left = NodePath(".")
+focus_neighbor_right = NodePath(".")
+focus_neighbor_bottom = NodePath("../InputDevice")
 text = "Reset"

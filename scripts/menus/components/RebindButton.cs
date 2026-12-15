@@ -62,7 +62,7 @@ public partial class RebindButton : Button
             return;
         }
 
-        InputEvent inputEvent = null;
+        InputEvent inputEvent;
         if (_selectedDevice == 0)
             inputEvent = CaptureKeyboard(@event);
         else
@@ -78,6 +78,11 @@ public partial class RebindButton : Button
     #endregion
 
     #region Updating
+    public void RefreshDevice()
+    {
+        DeviceChanged(_device.Selected);
+    }
+
     private void DeviceChanged(long selected)
     {
         _selectedDevice = (int)selected;
