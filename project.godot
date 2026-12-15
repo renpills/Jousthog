@@ -10,7 +10,7 @@ config_version=5
 
 [application]
 
-config/name="Jousting"
+config/name="Jousthog"
 config/version="1.0"
 run/main_scene="uid://c3t7vcortg3po"
 config/features=PackedStringArray("4.7", "C#", "GL Compatibility")
@@ -29,8 +29,6 @@ MusicPlayer="*uid://cjx55qjiehufh"
 
 window/size/viewport_width=256
 window/size/viewport_height=192
-window/size/window_width_override=1024
-window/size/window_height_override=768
 window/stretch/mode="viewport"
 window/stretch/scale_mode="integer"
 

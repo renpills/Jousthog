@@ -57,7 +57,7 @@ popup/item_2/id = 0
 popup/item_3/text = "4x"
 popup/item_3/id = 0
 popup/item_4/text = "5x"
-popup/item_4/id = 4
+popup/item_4/id = 0
 popup/item_5/text = "6x"
 popup/item_5/id = 5
 

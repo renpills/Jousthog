@@ -9,7 +9,7 @@ public partial class ConfigSettings : Node
     public static ConfigSettings Singleton { get; private set; } = null;
 
     // Resolution settings
-    public const int DefaultResolutionScale = 2;
+    public const int DefaultResolutionScale = 3;
     public static int ResolutionScale { get; private set; } = DefaultResolutionScale;
     public static readonly Vector2I BaseResolution = new(256, 192);
     public static readonly string[] ResolutionScales = ["1x", "2x", "3x", "4x", "5x", "6x"];
@@ -45,15 +45,15 @@ public partial class ConfigSettings : Node
     #region Setters
     public static void SetResolutionScale(int value)
     {
-        if (value < 0 || value >= ResolutionScales.Length)
+        if (value < 1 || value > ResolutionScales.Length)
         {
-            GD.PushError($"Issue setting resolution scale, value must be between 0 and {ResolutionScales.Length - 1} inclusive.");
+            GD.PushError($"Issue setting resolution scale, value must be between 1 and {ResolutionScales.Length} inclusive.");
             return;
         }
 
         ResolutionScale = value;
 
-        if (Engine.IsEditorHint())
+        if (!Engine.IsEmbeddedInEditor())
             DisplayServer.WindowSetSize(BaseResolution * ResolutionScale);
     }
 
