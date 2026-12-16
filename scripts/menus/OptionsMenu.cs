@@ -157,6 +157,11 @@ public partial class OptionsMenu : Control
         _resolutionScale.Selected = ConfigSettings.DefaultResolutionScale;
         _soundVolume.Value = ConfigSettings.DefaultSoundVolume;
         _musicVolume.Value = ConfigSettings.DefaultMusicVolume;
+        
+        ConfigSettings.SetResolutionScale(ConfigSettings.DefaultResolutionScale);
+        ConfigSettings.SetSoundVolume(ConfigSettings.DefaultSoundVolume);
+        ConfigSettings.SetMusicVolume(ConfigSettings.DefaultMusicVolume);
+
         foreach (RebindButton rebindButton in _rebindButtons)
             rebindButton.SetToDefault();
     }

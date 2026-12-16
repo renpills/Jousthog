@@ -97,6 +97,8 @@ public partial class Gameplay : Node2D
         GD.Print($"currentStage={stage} right=0 left={_stages.Count-1}");
         if (stage == _stages.Count - 1)
         {
+            if (!_player1.IsEnabled) return;
+
             // Player 1 wins
             SetPlayerPodium(_player1, _podiumRight.Spawnpoint1.GlobalPosition);
             SetPlayerPodium(_player2, _podiumRight.Spawnpoint2.GlobalPosition);
@@ -105,6 +107,8 @@ public partial class Gameplay : Node2D
         }
         else if (stage == 0)
         {
+            if (!_player2.IsEnabled) return;
+
             // Player 2 wins
             SetPlayerPodium(_player2, _podiumLeft.Spawnpoint1.GlobalPosition);
             SetPlayerPodium(_player1, _podiumLeft.Spawnpoint2.GlobalPosition);
