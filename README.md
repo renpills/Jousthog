@@ -1,4 +1,4 @@
-# Jousting
+# Jousthog
 
 Jousthog by Red P.\
 Made with Godot .NET 4.7.2
