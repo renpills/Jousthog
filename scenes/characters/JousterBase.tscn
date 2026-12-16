@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://d03fcck24wj8j"]
 
-[ext_resource type="Script" uid="uid://h16j230qrhn8" path="res://scripts/jousters/Jouster.cs" id="1_6etss"]
+[ext_resource type="Script" uid="uid://h16j230qrhn8" path="res://scripts/characters/Jouster.cs" id="1_6etss"]
 [ext_resource type="Shader" uid="uid://b3erhyeovbt1m" path="res://shaders/sprite_blink.gdshader" id="2_r0qp7"]
 [ext_resource type="SpriteFrames" uid="uid://d3by14uulox24" path="res://resources/sprites/enemy_joust_w.tres" id="2_xr8cj"]
 [ext_resource type="AudioStream" uid="uid://b3dq2j33xsbak" path="res://sounds/Walk.wav" id="2_y37xq"]

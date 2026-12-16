@@ -1,0 +1,67 @@
+[gd_scene format=3 uid="uid://d0bsy30oean2x"]
+
+[ext_resource type="Script" uid="uid://ci1ql03kaila1" path="res://scripts/characters/EnemyBird.cs" id="1_2gyti"]
+[ext_resource type="Texture2D" uid="uid://bl51a2r4yldhk" path="res://textures/enemy_bird.png" id="2_ytjsx"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bg3va"]
+size = Vector2(12, 4)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_q6ord"]
+atlas = ExtResource("2_ytjsx")
+region = Rect2(0, 0, 24, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kh215"]
+atlas = ExtResource("2_ytjsx")
+region = Rect2(24, 0, 24, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ojcup"]
+atlas = ExtResource("2_ytjsx")
+region = Rect2(48, 0, 24, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_q0378"]
+atlas = ExtResource("2_ytjsx")
+region = Rect2(72, 0, 24, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_7tuyn"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_q6ord")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kh215")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ojcup")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_q0378")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_q6ord")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kh215")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ojcup")
+}],
+"loop": 0,
+"name": &"flap",
+"speed": 6.0
+}]
+
+[node name="EnemyBird" type="Area2D" unique_id=1823566981]
+script = ExtResource("1_2gyti")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1295561447]
+shape = SubResource("RectangleShape2D_bg3va")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1333825736]
+sprite_frames = SubResource("SpriteFrames_7tuyn")
+animation = &"flap"
