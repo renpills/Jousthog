@@ -7,8 +7,8 @@ public partial class Gameplay : Node2D
 {
     private static PackedScene _player1Scene = GD.Load<PackedScene>("uid://bl3ckmj8dgxps");
     private static PackedScene _player2Scene = GD.Load<PackedScene>("uid://brpfnwb48gfq1");
-    // private static PackedScene _cpu1Scene = GD.Load<PackedScene>("");
-    // private static PackedScene _cpu2Scene = GD.Load<PackedScene>("");
+    private static PackedScene _cpu1Scene = GD.Load<PackedScene>("uid://csqd2fi0buhws");
+    private static PackedScene _cpu2Scene = GD.Load<PackedScene>("uid://bix61vd44xbyq");
 
     [Export] private AudioStream _musicTrack = null;
     [Export] private AudioStream _victoryTrack = null;
@@ -44,8 +44,16 @@ public partial class Gameplay : Node2D
 
         _centerStage = ((_stages.Count + 1) / 2) - 1;
 
-        _player1 = _player1Scene.Instantiate<Jouster>();
-        _player2 = _player2Scene.Instantiate<Jouster>();
+
+        if (_config.HumanPlayer1)
+            _player1 = _player1Scene.Instantiate<Jouster>();
+        else
+            _player1 = _cpu1Scene.Instantiate<Jouster>();
+        
+        if (_config.HumanPlayer2)
+            _player2 = _player2Scene.Instantiate<Jouster>();
+        else
+            _player2 = _cpu2Scene.Instantiate<Jouster>();
 
         _player1.Died += On_Player1_Died;
         _player2.Died += On_Player2_Died;

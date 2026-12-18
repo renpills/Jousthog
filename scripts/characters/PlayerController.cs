@@ -6,7 +6,7 @@ public partial class PlayerController : Node
 {
     [Export] private int _playerIndex = 0;
 
-    [ExportGroup("Node Paths")]
+    [ExportGroup("Node paths")]
     [Export] private NodePath _jousterPath = "..";
 
     private Jouster _jouster = null;
@@ -21,6 +21,8 @@ public partial class PlayerController : Node
     {
         _jouster = GetNode<Jouster>(_jousterPath);
         _jouster.KilledAnotherJouster += IncreaseKillCount;
+
+        _jouster.AddToGroup("Players");
     }
 
     public override void _PhysicsProcess(double delta)

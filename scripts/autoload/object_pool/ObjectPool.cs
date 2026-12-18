@@ -202,9 +202,17 @@ public partial class ObjectPool : Node
     {
         Node node = objectPool.Scene.Instantiate();
         node.SetMeta("object_pool_key", key);
-        objectPool.Parent.AddChild(node);
 
-        DisableObject(node);
+        if (objectPool.Parent.IsNodeReady())
+        {
+            objectPool.Parent.AddChild(node);
+            DisableObject(node);
+        }
+        else
+        {
+            objectPool.Parent.CallDeferred(Node.MethodName.AddChild, node);
+            Singleton.CallDeferred(MethodName.DisableObject, node);
+        }
 
         if (enqueue)
             objectPool.PooledObjects.Enqueue(node);

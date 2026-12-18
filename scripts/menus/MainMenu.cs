@@ -64,8 +64,6 @@ public partial class MainMenu : Control
         _singleplayer.Pressed += PressedSingleplayer;
         _options.Pressed += PressedOptions;
         _quit.Pressed += PressedQuitGame;
-        
-        _singleplayer.Disabled = true;
 
         if (_optionsMenu == null)
         {

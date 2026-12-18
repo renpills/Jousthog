@@ -118,6 +118,7 @@ public partial class Jouster : CharacterBody2D, IKillable
     #region Lifecycle
     public override void _Ready()
     {
+        AddToGroup("Jousters");
         AddToGroup("Wrappable");
 
         _collider = GetNode<CollisionShape2D>(_colliderPath);

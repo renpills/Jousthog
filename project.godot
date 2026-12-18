@@ -41,6 +41,12 @@ project/assembly_name="Jousthog"
 naming/node_name_num_separator=2
 naming/scene_name_casing=0
 
+[global_group]
+
+Players=""
+Wrappable=""
+Jousters=""
+
 [input]
 
 ui_accept={

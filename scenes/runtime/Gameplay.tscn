@@ -15,9 +15,11 @@
 [ext_resource type="PackedScene" uid="uid://nssxr1gl5yy2" path="res://scenes/stages/Stage1a.tscn" id="8_xbw1n"]
 [ext_resource type="PackedScene" uid="uid://l266xftwj0q1" path="res://scenes/stages/Podium.tscn" id="9_2hsy7"]
 [ext_resource type="PackedScene" uid="uid://c0s6axarxge8b" path="res://scenes/stages/Stage1b.tscn" id="9_hsn8a"]
-[ext_resource type="Script" uid="uid://cx5u3seo681r6" path="res://scripts/gameplay/Lava.cs" id="9_jri1q"]
+[ext_resource type="Script" uid="uid://cx5u3seo681r6" path="res://scripts/gameplay/LavaArea.cs" id="9_jri1q"]
 [ext_resource type="PackedScene" uid="uid://djr1m2rw750a5" path="res://scenes/stages/Stage2b.tscn" id="10_4j5yk"]
 [ext_resource type="PackedScene" uid="uid://cp5qetyeu0vbm" path="res://scenes/stages/Stage2a.tscn" id="11_l501g"]
+[ext_resource type="Script" uid="uid://ohv5yypquvy4" path="res://scripts/gameplay/BirdArea.cs" id="13_cyr7h"]
+[ext_resource type="PackedScene" uid="uid://d0bsy30oean2x" path="res://scenes/characters/EnemyBird.tscn" id="14_0ues8"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_bg3va"]
 size = Vector2(64, 224)
@@ -30,6 +32,9 @@ size = Vector2(48, 224)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_7tuyn"]
 size = Vector2(288, 28)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ppo46"]
+size = Vector2(288, 48)
 
 [node name="Gameplay" type="Node2D" unique_id=1752682602 node_paths=PackedStringArray("_stages", "_podiumLeft", "_podiumRight")]
 script = ExtResource("1_75vxi")
@@ -67,57 +72,65 @@ _killCounter = NodePath("../KillCounter")
 position = Vector2(128, 96)
 script = ExtResource("2_5sdaa")
 
-[node name="Area2D_1" type="Area2D" parent="Camera" unique_id=532627373]
+[node name="Area1" type="Area2D" parent="Camera" unique_id=532627373]
 position = Vector2(-176, 0)
 collision_layer = 0
 collision_mask = 2
 monitorable = false
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Camera/Area2D_1" unique_id=1814287915]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Camera/Area1" unique_id=1814287915]
 shape = SubResource("RectangleShape2D_bg3va")
 
-[node name="Area2D_2" type="Area2D" parent="Camera" unique_id=811235657]
+[node name="Area2" type="Area2D" parent="Camera" unique_id=811235657]
 position = Vector2(176, 0)
 collision_layer = 0
 collision_mask = 2
 monitorable = false
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Camera/Area2D_2" unique_id=1081514442]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Camera/Area2" unique_id=1081514442]
 shape = SubResource("RectangleShape2D_bg3va")
 
-[node name="StaticBody2D_1" type="StaticBody2D" parent="Camera" unique_id=2087082662]
+[node name="StaticBody1" type="StaticBody2D" parent="Camera" unique_id=2087082662]
 position = Vector2(0, -136)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Camera/StaticBody2D_1" unique_id=1263327414]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Camera/StaticBody1" unique_id=1263327414]
 shape = SubResource("RectangleShape2D_2ou5a")
 
-[node name="StaticBody2D_2" type="StaticBody2D" parent="Camera" unique_id=1123084091]
+[node name="StaticBody2" type="StaticBody2D" parent="Camera" unique_id=1123084091]
 position = Vector2(0, 136)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Camera/StaticBody2D_2" unique_id=937293241]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Camera/StaticBody2" unique_id=937293241]
 shape = SubResource("RectangleShape2D_2ou5a")
 
-[node name="StaticBody2D_3" type="StaticBody2D" parent="Camera" unique_id=1094540496]
+[node name="StaticBody3" type="StaticBody2D" parent="Camera" unique_id=1094540496]
 position = Vector2(-232, 0)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Camera/StaticBody2D_3" unique_id=133793577]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Camera/StaticBody3" unique_id=133793577]
 shape = SubResource("RectangleShape2D_5sdaa")
 
-[node name="StaticBody2D_4" type="StaticBody2D" parent="Camera" unique_id=926986344]
+[node name="StaticBody4" type="StaticBody2D" parent="Camera" unique_id=926986344]
 position = Vector2(232, 0)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Camera/StaticBody2D_4" unique_id=1986333129]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Camera/StaticBody4" unique_id=1986333129]
 shape = SubResource("RectangleShape2D_5sdaa")
 
-[node name="Lava" type="Area2D" parent="Camera" unique_id=201552533]
+[node name="LavaArea" type="Area2D" parent="Camera" unique_id=201552533]
 position = Vector2(0, 98)
 collision_layer = 0
 collision_mask = 2
 monitorable = false
 script = ExtResource("9_jri1q")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Camera/Lava" unique_id=1565835444]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Camera/LavaArea" unique_id=1565835444]
 shape = SubResource("RectangleShape2D_7tuyn")
+
+[node name="BirdArea" type="Area2D" parent="Camera" unique_id=1704194019]
+position = Vector2(0, -88)
+script = ExtResource("13_cyr7h")
+_enemyBird = ExtResource("14_0ues8")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Camera/BirdArea" unique_id=1925928211]
+shape = SubResource("RectangleShape2D_ppo46")
 
 [node name="PodiumL" parent="." unique_id=1933529778 instance=ExtResource("9_2hsy7")]
 position = Vector2(-768, 0)

@@ -7,8 +7,8 @@ public partial class Camera : Camera2D
     [Export] private float _transitionTime = 2f;
 
     [ExportGroup("Node Paths")]
-    [Export] private NodePath _offScreenLeftPath = "Area2D_1";
-    [Export] private NodePath _offScreenRightPath = "Area2D_2";
+    [Export] private NodePath _offScreenLeftPath = "Area1";
+    [Export] private NodePath _offScreenRightPath = "Area2";
 
     private Area2D _offScreenLeft = null;
     private Area2D _offScreenRight = null;

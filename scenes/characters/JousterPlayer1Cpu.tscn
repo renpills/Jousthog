@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://csqd2fi0buhws"]
+
+[ext_resource type="PackedScene" uid="uid://d03fcck24wj8j" path="res://scenes/characters/JousterBase.tscn" id="1_p86am"]
+[ext_resource type="Script" uid="uid://cnlniep4xjk1t" path="res://scripts/characters/PlayerComputer.cs" id="2_e5oux"]
+[ext_resource type="Shader" uid="uid://b3erhyeovbt1m" path="res://shaders/sprite_blink.gdshader" id="3_hrn7c"]
+[ext_resource type="SpriteFrames" uid="uid://vlhp0o5r4pp4" path="res://resources/sprites/player_joust_y.tres" id="4_f7lbb"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_13dte"]
+resource_local_to_scene = true
+shader = ExtResource("3_hrn7c")
+shader_parameter/active = false
+shader_parameter/speed = 2.0
+
+[node name="JousterPlayerAI" unique_id=368579454 instance=ExtResource("1_p86am")]
+
+[node name="PlayerComputer" type="Node" parent="." index="0" unique_id=1728931201]
+script = ExtResource("2_e5oux")
+
+[node name="AnimatedSprite2D" parent="." index="2" unique_id=53577229]
+material = SubResource("ShaderMaterial_13dte")
+sprite_frames = ExtResource("4_f7lbb")

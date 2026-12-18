@@ -5,7 +5,7 @@
 [ext_resource type="Shader" uid="uid://b3erhyeovbt1m" path="res://shaders/sprite_blink.gdshader" id="3_43b1v"]
 [ext_resource type="SpriteFrames" uid="uid://bsv5aj3hvn2a0" path="res://resources/sprites/player_joust_c.tres" id="3_unhgn"]
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_43b1v"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_7nhy6"]
 resource_local_to_scene = true
 shader = ExtResource("3_43b1v")
 shader_parameter/active = false
@@ -18,5 +18,5 @@ script = ExtResource("2_e7ixl")
 _playerIndex = 2
 
 [node name="AnimatedSprite2D" parent="." index="2" unique_id=53577229]
-material = SubResource("ShaderMaterial_43b1v")
+material = SubResource("ShaderMaterial_7nhy6")
 sprite_frames = ExtResource("3_unhgn")
