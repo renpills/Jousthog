@@ -87,7 +87,7 @@ public partial class MainMenu : Control
         _cpuVsCpu.Pressed += PressedCpuVsCpu;
         _goBack.Pressed += PressedGoBack;
 
-        _multiplayer.GrabFocus();
+        _singleplayer.GrabFocus();
 
         MusicPlayer.Play(_musicTrack);
     }
