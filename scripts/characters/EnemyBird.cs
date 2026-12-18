@@ -46,7 +46,7 @@ public partial class EnemyBird : Area2D, IPooledObject
 
     public override void _ExitTree()
     {
-        EventBus.Connect(EventName.Stage_Leave, Callable.From<int>(On_Stage_Leave));
+        EventBus.Disconnect(EventName.Stage_Leave, Callable.From<int>(On_Stage_Leave));
     }
 
     public override void _Ready()
