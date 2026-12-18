@@ -89,6 +89,7 @@ public partial class MainMenu : Control
 
         _singleplayer.GrabFocus();
 
+        MusicPlayer.Stop();
         MusicPlayer.Play(_musicTrack);
     }
     #endregion
