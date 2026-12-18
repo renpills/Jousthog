@@ -39,6 +39,16 @@ public partial class EnemyBird : Area2D, IPooledObject
         Monitoring = false;
     }
 
+    public override void _EnterTree()
+    {
+        EventBus.Connect(EventName.Stage_Leave, Callable.From<int>(On_Stage_Leave));
+    }
+
+    public override void _ExitTree()
+    {
+        EventBus.Connect(EventName.Stage_Leave, Callable.From<int>(On_Stage_Leave));
+    }
+
     public override void _Ready()
     {
         BodyEntered += On_BodyEntered;
@@ -150,6 +160,13 @@ public partial class EnemyBird : Area2D, IPooledObject
     private void On_BodyEntered(Node2D body)
     {
         if (body is IKillable killable) killable.Kill();
+    }
+
+    private void On_Stage_Leave(int position)
+    {
+        if (!IsProcessing()) return;
+
+        ObjectPool.Destroy(this);
     }
 
     private Rect2 GetVisibleWorldRect()

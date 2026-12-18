@@ -7,11 +7,11 @@ public partial class BirdArea : Area2D
 	[Export] private PackedScene _enemyBird = null;
 
 	[ExportGroup("Random spawning")]
-	[Export] private double _randomMinimum = 4.0;
-	[Export] private double _randomMaximum = 10.0;
+	[Export] private double _randomMinimum = 2.0;
+	[Export] private double _randomMaximum = 8.0;
 
 	[ExportGroup("Linger spawning")]
-	[Export] private double _lingerDuration = 3.0;
+	[Export] private double _lingerDuration = 1.5;
 
 	private double _randomTimer = 0.0;
 	private double _lingerTimer = 0.0;

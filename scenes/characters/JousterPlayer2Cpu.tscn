@@ -15,6 +15,7 @@ shader_parameter/speed = 2.0
 
 [node name="PlayerComputer" type="Node" parent="." index="0" unique_id=1728931201]
 script = ExtResource("2_wudf8")
+_playerIndex = 2
 
 [node name="AnimatedSprite2D" parent="." index="2" unique_id=53577229]
 material = SubResource("ShaderMaterial_cjnbv")

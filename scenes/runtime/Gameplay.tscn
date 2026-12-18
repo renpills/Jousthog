@@ -22,19 +22,19 @@
 [ext_resource type="PackedScene" uid="uid://d0bsy30oean2x" path="res://scenes/characters/EnemyBird.tscn" id="14_0ues8"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_bg3va"]
-size = Vector2(64, 224)
+size = Vector2(64, 212)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_2ou5a"]
 size = Vector2(512, 48)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_5sdaa"]
-size = Vector2(48, 224)
+size = Vector2(48, 212)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_7tuyn"]
 size = Vector2(288, 28)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ppo46"]
-size = Vector2(288, 48)
+size = Vector2(288, 36)
 
 [node name="Gameplay" type="Node2D" unique_id=1752682602 node_paths=PackedStringArray("_stages", "_podiumLeft", "_podiumRight")]
 script = ExtResource("1_75vxi")
@@ -73,7 +73,7 @@ position = Vector2(128, 96)
 script = ExtResource("2_5sdaa")
 
 [node name="Area1" type="Area2D" parent="Camera" unique_id=532627373]
-position = Vector2(-176, 0)
+position = Vector2(-176, 6)
 collision_layer = 0
 collision_mask = 2
 monitorable = false
@@ -82,7 +82,7 @@ monitorable = false
 shape = SubResource("RectangleShape2D_bg3va")
 
 [node name="Area2" type="Area2D" parent="Camera" unique_id=811235657]
-position = Vector2(176, 0)
+position = Vector2(176, 6)
 collision_layer = 0
 collision_mask = 2
 monitorable = false
@@ -91,7 +91,7 @@ monitorable = false
 shape = SubResource("RectangleShape2D_bg3va")
 
 [node name="StaticBody1" type="StaticBody2D" parent="Camera" unique_id=2087082662]
-position = Vector2(0, -136)
+position = Vector2(0, -124)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Camera/StaticBody1" unique_id=1263327414]
 shape = SubResource("RectangleShape2D_2ou5a")
@@ -103,13 +103,13 @@ position = Vector2(0, 136)
 shape = SubResource("RectangleShape2D_2ou5a")
 
 [node name="StaticBody3" type="StaticBody2D" parent="Camera" unique_id=1094540496]
-position = Vector2(-232, 0)
+position = Vector2(-232, 6)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Camera/StaticBody3" unique_id=133793577]
 shape = SubResource("RectangleShape2D_5sdaa")
 
 [node name="StaticBody4" type="StaticBody2D" parent="Camera" unique_id=926986344]
-position = Vector2(232, 0)
+position = Vector2(232, 6)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Camera/StaticBody4" unique_id=1986333129]
 shape = SubResource("RectangleShape2D_5sdaa")
@@ -125,7 +125,7 @@ script = ExtResource("9_jri1q")
 shape = SubResource("RectangleShape2D_7tuyn")
 
 [node name="BirdArea" type="Area2D" parent="Camera" unique_id=1704194019]
-position = Vector2(0, -88)
+position = Vector2(0, -82)
 script = ExtResource("13_cyr7h")
 _enemyBird = ExtResource("14_0ues8")
 
