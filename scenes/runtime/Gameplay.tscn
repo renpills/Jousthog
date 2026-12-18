@@ -9,6 +9,7 @@
 [ext_resource type="PackedScene" uid="uid://d4m7xi14cfxyt" path="res://scenes/menus/OptionsMenu.tscn" id="3_gnmmn"]
 [ext_resource type="AudioStream" uid="uid://cjjfjkh33kjui" path="res://sounds/Victory.wav" id="3_o1p1e"]
 [ext_resource type="PackedScene" uid="uid://iuj8hq4c51do" path="res://scenes/hud/NextStage.tscn" id="4_gnmmn"]
+[ext_resource type="Script" uid="uid://d3ti27j5vyyqw" path="res://scripts/gameplay/Pause.cs" id="5_2d6ma"]
 [ext_resource type="PackedScene" uid="uid://dflt15dgdratj" path="res://scenes/hud/KillCounter.tscn" id="6_2hsy7"]
 [ext_resource type="PackedScene" uid="uid://b0l0v3v2xr31q" path="res://scenes/hud/StageCounter.tscn" id="7_jri1q"]
 [ext_resource type="PackedScene" uid="uid://ck5xc54bhv82u" path="res://scenes/hud/VictoryText.tscn" id="8_k0kx6"]
@@ -44,6 +45,9 @@ _config = ExtResource("2_4rwr5")
 _stages = [NodePath("Stage2b"), NodePath("Stage1b"), NodePath("Stage0"), NodePath("Stage1a"), NodePath("Stage2a")]
 _podiumLeft = NodePath("PodiumL")
 _podiumRight = NodePath("PodiumR")
+
+[node name="Pause" type="Node" parent="." unique_id=821416411]
+script = ExtResource("5_2d6ma")
 
 [node name="Menu" type="CanvasLayer" parent="." unique_id=690543807]
 layer = 10

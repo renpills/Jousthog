@@ -311,6 +311,7 @@ public partial class Jouster : CharacterBody2D, IKillable
 
         float force = Mathf.Max(speed, _clankForce) * -Direction;
         Velocity = new Vector2(force, Velocity.Y);
+        SetDirection(Direction * -1);
     }
     #endregion
 
